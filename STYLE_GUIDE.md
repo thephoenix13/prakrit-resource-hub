@@ -199,10 +199,10 @@ Keep them distinct on purpose — do not bleed the marketing white/sans look int
 | Page | Route | Status |
 |---|---|---|
 | Landing | `/` | ✅ Redesigned (reference) |
-| JoinWaitlist | `/join-waitlist` | ⬜ To restyle |
-| PrakritGPT | `/prakrit-gpt` | ⬜ To restyle |
-| Auth | `/auth` | ⬜ To restyle |
-| DoctorAuth | `/doctor/auth` | ⬜ To restyle |
+| JoinWaitlist | `/join-waitlist` | ✅ Restyled |
+| PrakritGPT | `/prakrit-gpt` | ✅ Restyled |
+| Auth | `/auth` | ✅ Restyled |
+| DoctorAuth | `/doctor/auth` | ✅ Restyled |
 
 ---
 
