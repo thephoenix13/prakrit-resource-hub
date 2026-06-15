@@ -2,74 +2,208 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Milestone: 55,000 users — Prakrit AI</title>
+<title>55,000 Users — prakrit.ai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --forest:#0d3b2e; --terracotta:#c85b2a; --sand:#f6f4f0; }
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-200:#a8dccb; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-light:#d97445; --terra-50:#fdf4ef; --terra-100:#fce8db;
+    --sand:#f6f4f0; --sand-2:#efece5; --ink:#1a1714; --charcoal:#2e2a25; --muted:#6b655c; --line:#e3ded4;
+  }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1080px; height:1080px; overflow:hidden; background:#fff; font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
-  .slide { width:1080px; height:1080px; padding:88px 90px 80px; position:relative; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; background:var(--forest); color:var(--sand); }
+  html, body {
+    width:1080px; height:1080px; overflow:hidden;
+    font-family:"DM Sans",-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased; letter-spacing:-.005em;
+  }
 
-  /* sparkline */
-  .spark { position:absolute; left:0; right:0; top:280px; width:1080px; height:340px; opacity:.09; z-index:0; pointer-events:none; }
+  .slide {
+    width:1080px; height:1080px;
+    background:
+      radial-gradient(90% 60% at 88% 8%,  var(--green-50) 0%, transparent 60%),
+      radial-gradient(70% 50% at 6%  94%, var(--terra-50) 0%, transparent 55%),
+      #fff;
+    display:grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 72px 80px 64px;
+    position:relative;
+    overflow:hidden;
+  }
 
-  /* top meta bar */
-  .meta { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; font-size:19px; letter-spacing:2.5px; text-transform:uppercase; font-weight:500; opacity:.65; }
-  .series { display:flex; align-items:center; gap:14px; }
-  .dot { width:10px; height:10px; border-radius:50%; background:var(--terracotta); display:inline-block; }
+  /* subtle grid texture */
+  .slide::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 54px 54px;
+    opacity:.18;
+    pointer-events:none;
+  }
 
-  /* centre number block */
-  .body { position:relative; z-index:1; flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:0; }
-  .eyebrow { font-size:26px; letter-spacing:7px; text-transform:uppercase; font-weight:600; opacity:.75; margin-bottom:4px; }
-  .big-number { font-family:'DM Serif Display',serif; font-size:246px; line-height:.88; color:var(--terracotta); letter-spacing:-6px; }
-  .sub { font-size:38px; line-height:1.35; font-weight:500; max-width:800px; margin-top:18px; opacity:.92; }
-  .sub em { color:var(--terracotta); font-style:normal; }
+  /* ── TOP BAR ── */
+  .top {
+    position:relative; z-index:1;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .logo {
+    display:inline-flex; align-items:center; gap:.55rem;
+    font-weight:800; font-size:1.15rem; color:var(--green-800);
+  }
+  .logo .mark {
+    width:32px; height:32px; border-radius:8px;
+    background:var(--green-800); display:grid; place-items:center;
+    color:#fff; font-size:.95rem;
+  }
+  .logo .ai { color:var(--terra); }
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.18em;
+    font-size:.75rem; font-weight:700; color:var(--terra);
+    background:var(--terra-50); border:1px solid var(--terra-100);
+    padding:.35rem .9rem; border-radius:999px;
+  }
 
-  /* bottom panel */
-  .panel { position:relative; z-index:1; background:var(--terracotta); color:var(--sand); border-radius:22px; padding:34px 46px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-  .panel-left { text-align:left; }
-  .panel-kicker { font-size:16px; letter-spacing:4px; text-transform:uppercase; font-weight:600; opacity:.9; margin-bottom:6px; }
-  .panel-title { font-family:'DM Serif Display',serif; font-size:38px; line-height:1.15; }
-  .panel-right { text-align:right; flex-shrink:0; }
-  .panel-since { font-size:16px; letter-spacing:3px; text-transform:uppercase; font-weight:600; opacity:.85; }
-  .panel-brand { font-size:15px; letter-spacing:2.5px; text-transform:uppercase; font-weight:700; margin-top:10px; opacity:.95; }
-  .panel-brand .b { margin-right:7px; }
+  /* ── CENTRE ── */
+  .body {
+    position:relative; z-index:1;
+    display:flex; flex-direction:column;
+    justify-content:center;
+    gap:0;
+  }
+
+  .since {
+    font-size:.82rem; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .since::before {
+    content:''; display:block;
+    width:28px; height:2px; background:var(--terra); border-radius:2px;
+  }
+
+  .number-row {
+    display:flex; align-items:baseline; gap:14px; line-height:1;
+  }
+  .big {
+    font-size:200px; font-weight:900; color:var(--green-800);
+    letter-spacing:-.05em; line-height:.88;
+  }
+  .plus {
+    font-size:80px; font-weight:900; color:var(--terra);
+    letter-spacing:-.03em; align-self:flex-start; margin-top:20px;
+  }
+
+  .tagline {
+    font-size:2rem; font-weight:800; color:var(--green-800);
+    letter-spacing:-.025em; line-height:1.15;
+    margin-top:20px; max-width:16ch;
+  }
+  .tagline .accent { color:var(--terra); }
+
+  .sub {
+    font-size:1.15rem; color:var(--muted); line-height:1.55;
+    margin-top:14px; max-width:38ch; font-weight:500;
+  }
+
+  /* ── BOTTOM STRIP ── */
+  .bottom {
+    position:relative; z-index:1;
+    display:flex; align-items:stretch; gap:16px;
+  }
+
+  .pill {
+    flex:1; background:#fff;
+    border:1px solid var(--line); border-radius:16px;
+    padding:20px 22px;
+    display:flex; flex-direction:column; gap:5px;
+  }
+  .pill .p-label {
+    font-size:.72rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:.12em; color:var(--muted);
+  }
+  .pill .p-value {
+    font-size:1.12rem; font-weight:800; color:var(--green-800);
+    letter-spacing:-.01em;
+  }
+
+  .pill.featured {
+    background:var(--green-800); border-color:var(--green-800);
+    flex:1.4;
+  }
+  .pill.featured .p-label { color:var(--green-200); }
+  .pill.featured .p-value { color:#fff; }
+
+  /* ── DECORATIVE ARC ── */
+  .arc {
+    position:absolute; right:-60px; top:50px;
+    width:480px; height:480px;
+    border:1.5px solid var(--green-100);
+    border-radius:50%; z-index:0;
+    pointer-events:none;
+  }
+  .arc2 {
+    position:absolute; right:30px; top:130px;
+    width:300px; height:300px;
+    border:1px solid var(--terra-100);
+    border-radius:50%; z-index:0;
+    pointer-events:none;
+  }
 </style>
 </head>
 <body>
-
 <div class="slide">
 
-  <svg class="spark" viewBox="0 0 1080 340" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <polyline points="0,318 100,290 200,302 320,248 440,264 560,185 660,200 780,118 900,68 1080,12"
-      fill="none" stroke="#f6f4f0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
+  <div class="arc"></div>
+  <div class="arc2"></div>
 
-  <div class="meta">
-    <span class="series"><span class="dot"></span>Milestone</span>
-    <span>June 2026</span>
-  </div>
-
-  <div class="body">
-    <div class="eyebrow">We just crossed</div>
-    <div class="big-number">55,000</div>
-    <p class="sub">families on Prakrit AI — <em>and growing</em><br>every single day.</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-left">
-      <div class="panel-kicker">What's coming</div>
-      <div class="panel-title">Voice · WhatsApp · Doctor Network<br>Sakhi · and a lot more</div>
+  <!-- TOP -->
+  <div class="top">
+    <div class="logo">
+      <div class="mark">p</div>
+      prakrit<span class="ai">.ai</span>
     </div>
-    <div class="panel-right">
-      <div class="panel-since">Since Mar 20, 2026</div>
-      <div class="panel-brand"><span class="b">●</span>prakrit.ai</div>
+    <div class="eyebrow">Milestone · June 2026</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+    <div class="since">Since March 20, 2026</div>
+
+    <div class="number-row">
+      <div class="big">55,000</div>
+      <div class="plus">+</div>
+    </div>
+
+    <div class="tagline">
+      families on<br>Prakrit <span class="accent">AI</span><br>— and growing.
+    </div>
+
+    <div class="sub">
+      Families decoding reports, tracking medications,<br>
+      sharing records with doctors — in Hindi &amp; English.
+    </div>
+  </div>
+
+  <!-- BOTTOM PILLS -->
+  <div class="bottom">
+    <div class="pill featured">
+      <div class="p-label">What's coming</div>
+      <div class="p-value">Voice · WhatsApp · Doctor Network · Sakhi</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">Platform</div>
+      <div class="p-value">Web + WhatsApp</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">Doctors onboard</div>
+      <div class="p-value">12 · 60+ in talks</div>
     </div>
   </div>
 
 </div>
-
 </body>
 </html>
