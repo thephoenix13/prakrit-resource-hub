@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Milestone: 55,000 users — Prakrit AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root { --forest:#0d3b2e; --terracotta:#c85b2a; --sand:#f6f4f0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1080px; overflow:hidden; background:#fff; font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .slide { width:1080px; height:1080px; padding:88px 90px 80px; position:relative; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; background:var(--forest); color:var(--sand); }
+
+  /* sparkline */
+  .spark { position:absolute; left:0; right:0; top:280px; width:1080px; height:340px; opacity:.09; z-index:0; pointer-events:none; }
+
+  /* top meta bar */
+  .meta { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; font-size:19px; letter-spacing:2.5px; text-transform:uppercase; font-weight:500; opacity:.65; }
+  .series { display:flex; align-items:center; gap:14px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--terracotta); display:inline-block; }
+
+  /* centre number block */
+  .body { position:relative; z-index:1; flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:0; }
+  .eyebrow { font-size:26px; letter-spacing:7px; text-transform:uppercase; font-weight:600; opacity:.75; margin-bottom:4px; }
+  .big-number { font-family:'DM Serif Display',serif; font-size:246px; line-height:.88; color:var(--terracotta); letter-spacing:-6px; }
+  .sub { font-size:38px; line-height:1.35; font-weight:500; max-width:800px; margin-top:18px; opacity:.92; }
+  .sub em { color:var(--terracotta); font-style:normal; }
+
+  /* bottom panel */
+  .panel { position:relative; z-index:1; background:var(--terracotta); color:var(--sand); border-radius:22px; padding:34px 46px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .panel-left { text-align:left; }
+  .panel-kicker { font-size:16px; letter-spacing:4px; text-transform:uppercase; font-weight:600; opacity:.9; margin-bottom:6px; }
+  .panel-title { font-family:'DM Serif Display',serif; font-size:38px; line-height:1.15; }
+  .panel-right { text-align:right; flex-shrink:0; }
+  .panel-since { font-size:16px; letter-spacing:3px; text-transform:uppercase; font-weight:600; opacity:.85; }
+  .panel-brand { font-size:15px; letter-spacing:2.5px; text-transform:uppercase; font-weight:700; margin-top:10px; opacity:.95; }
+  .panel-brand .b { margin-right:7px; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+
+  <svg class="spark" viewBox="0 0 1080 340" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="0,318 100,290 200,302 320,248 440,264 560,185 660,200 780,118 900,68 1080,12"
+      fill="none" stroke="#f6f4f0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="meta">
+    <span class="series"><span class="dot"></span>Milestone</span>
+    <span>June 2026</span>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">We just crossed</div>
+    <div class="big-number">55,000</div>
+    <p class="sub">families on Prakrit AI — <em>and growing</em><br>every single day.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-left">
+      <div class="panel-kicker">What's coming</div>
+      <div class="panel-title">Voice · WhatsApp · Doctor Network<br>Sakhi · and a lot more</div>
+    </div>
+    <div class="panel-right">
+      <div class="panel-since">Since Mar 20, 2026</div>
+      <div class="panel-brand"><span class="b">●</span>prakrit.ai</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
