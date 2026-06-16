@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Society Onboarding Playbook — Prakrit AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --green-800:#0d3b2e; --green-700:#145040; --green-50:#edf8f3; --green-100:#d6f0e7; --green-200:#a8dccb;
+    --terra:#c85b2a; --terra-50:#fdf4ef; --terra-100:#fce8db;
+    --sand:#f6f4f0; --muted:#6b655c; --line:#e3ded4; --ink:#1a1714;
+    --amber:#d97706; --amber-50:#fffbeb; --amber-100:#fef3c7;
+    --red:#dc2626; --red-50:#fef2f2; --red-100:#fee2e2;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { font-family:"DM Sans",sans-serif; font-size:14px; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
+  body { max-width:210mm; margin:0 auto; }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    width:210mm; min-height:297mm;
+    background:
+      radial-gradient(80% 50% at 90% 10%, var(--green-50) 0%, transparent 60%),
+      radial-gradient(60% 40% at 5% 90%, var(--terra-50) 0%, transparent 55%),
+      #fff;
+    display:flex; flex-direction:column;
+    padding:14mm 14mm 12mm;
+    page-break-after:always;
+    position:relative; overflow:hidden;
+  }
+  .cover::before {
+    content:''; position:absolute; inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:14mm 14mm; opacity:.1; pointer-events:none;
+  }
+  .cover-logo { display:flex; align-items:center; gap:3mm; position:relative; z-index:1; }
+  .cover-mark { width:11mm; height:11mm; border-radius:2.5mm; background:var(--green-800); display:grid; place-items:center; color:#fff; font-size:5.5mm; font-weight:800; }
+  .cover-brand { font-size:7mm; font-weight:800; color:var(--green-800); }
+  .cover-brand span { color:var(--terra); }
+  .cover-body { flex:1; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1; padding:20mm 0 10mm; }
+  .cover-chip { display:inline-flex; font-size:2.8mm; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); background:var(--terra-50); border:1px solid var(--terra-100); padding:1.5mm 3.5mm; border-radius:999px; margin-bottom:5mm; width:fit-content; }
+  .cover h1 { font-size:16mm; font-weight:900; color:var(--green-800); letter-spacing:-.035em; line-height:1; }
+  .cover h1 em { font-style:normal; display:block; color:var(--terra); }
+  .cover-sub { font-size:4.5mm; color:var(--muted); line-height:1.6; margin-top:5mm; max-width:120mm; font-weight:500; }
+  .cover-divider { width:20mm; height:.8mm; background:var(--terra); border-radius:1mm; margin:8mm 0; }
+  .cover-meta { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5mm; }
+  .cover-meta-item .label { font-size:2.8mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:1mm; }
+  .cover-meta-item .value { font-size:4mm; font-weight:800; color:var(--green-800); }
+  .cover-footer { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:flex-end; padding-top:8mm; border-top:1px solid var(--line); }
+  .cover-footer-note { font-size:3mm; color:var(--muted); }
+  .cover-footer-note strong { color:var(--green-800); }
+  .version-chip { font-size:2.6mm; font-weight:700; font-family:"DM Mono",monospace; color:var(--muted); background:var(--sand); border:1px solid var(--line); padding:1mm 2.5mm; border-radius:3mm; }
+
+  /* ── INNER PAGES ── */
+  .page {
+    width:210mm; min-height:297mm;
+    padding:12mm 14mm;
+    page-break-after:always;
+    position:relative;
+  }
+  .page-header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding-bottom:5mm; margin-bottom:7mm; border-bottom:1.5px solid var(--line);
+  }
+  .page-logo { display:flex; align-items:center; gap:2mm; }
+  .page-mark { width:7mm; height:7mm; border-radius:1.5mm; background:var(--green-800); display:grid; place-items:center; color:#fff; font-size:3.5mm; font-weight:800; }
+  .page-brand { font-size:4mm; font-weight:800; color:var(--green-800); }
+  .page-brand span { color:var(--terra); }
+  .page-section-label { font-size:2.6mm; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+
+  /* typography */
+  .section-eyebrow { font-size:2.6mm; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--terra); margin-bottom:2mm; display:flex; align-items:center; gap:2mm; }
+  .section-eyebrow::before { content:''; display:block; width:5mm; height:.5mm; background:var(--terra); border-radius:1mm; }
+  h2 { font-size:8mm; font-weight:900; color:var(--green-800); letter-spacing:-.025em; line-height:1.1; margin-bottom:3mm; }
+  h2 em { font-style:normal; color:var(--terra); }
+  h3 { font-size:4.5mm; font-weight:800; color:var(--green-800); letter-spacing:-.01em; margin-bottom:2mm; }
+  p { font-size:3.3mm; color:var(--muted); line-height:1.65; margin-bottom:3mm; }
+  p:last-child { margin-bottom:0; }
+
+  /* cards */
+  .card { background:#fff; border:1px solid var(--line); border-radius:4mm; padding:5mm; margin-bottom:3.5mm; }
+  .card-green { background:var(--green-50); border-color:var(--green-100); }
+  .card-terra { background:var(--terra-50); border-color:var(--terra-100); }
+  .card-amber { background:var(--amber-50); border-color:var(--amber-100); }
+  .card-red { background:var(--red-50); border-color:var(--red-100); }
+  .card h3 { margin-bottom:2mm; }
+
+  /* phase header */
+  .phase-header {
+    display:flex; align-items:center; gap:4mm;
+    background:var(--green-800); color:#fff;
+    border-radius:4mm; padding:5mm 6mm; margin-bottom:5mm;
+  }
+  .phase-num { font-size:8mm; font-weight:900; color:var(--green-200); line-height:1; letter-spacing:-.03em; min-width:12mm; }
+  .phase-title { font-size:5.5mm; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+  .phase-subtitle { font-size:3mm; color:var(--green-200); margin-top:.5mm; font-weight:500; }
+
+  /* steps */
+  .steps { display:flex; flex-direction:column; gap:3mm; }
+  .step { display:flex; gap:3.5mm; align-items:flex-start; }
+  .step-num { width:7mm; height:7mm; border-radius:50%; background:var(--green-800); color:#fff; font-size:3mm; font-weight:800; display:grid; place-items:center; flex-shrink:0; margin-top:.5mm; }
+  .step-body h4 { font-size:3.5mm; font-weight:800; color:var(--green-800); margin-bottom:.8mm; }
+  .step-body p { font-size:3mm; color:var(--muted); line-height:1.55; margin:0; }
+
+  /* checklist */
+  .checklist { list-style:none; display:flex; flex-direction:column; gap:1.8mm; }
+  .checklist li { display:flex; align-items:flex-start; gap:2.5mm; font-size:3mm; color:var(--ink); line-height:1.5; }
+  .checklist li::before { content:'☐'; font-size:3.5mm; color:var(--green-800); flex-shrink:0; margin-top:-.2mm; }
+
+  /* script box */
+  .script {
+    background:var(--sand); border-left:3px solid var(--green-800);
+    border-radius:0 3mm 3mm 0; padding:4mm 5mm; margin:3mm 0;
+  }
+  .script-label { font-size:2.5mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--green-800); margin-bottom:2mm; }
+  .script p { font-size:3.2mm; color:var(--ink); line-height:1.7; font-style:italic; margin:0; }
+
+  /* objection table */
+  .obj-grid { display:flex; flex-direction:column; gap:2.5mm; }
+  .obj-row { display:grid; grid-template-columns:1fr 1.6fr; gap:3mm; }
+  .obj-q { background:var(--red-50); border:1px solid var(--red-100); border-radius:3mm; padding:3mm 4mm; font-size:3mm; color:var(--red); font-weight:600; line-height:1.5; }
+  .obj-a { background:var(--green-50); border:1px solid var(--green-100); border-radius:3mm; padding:3mm 4mm; font-size:3mm; color:var(--green-800); line-height:1.55; }
+
+  /* 2-col */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:3.5mm; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; }
+
+  /* kpi card */
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:4mm; padding:4mm 5mm; text-align:center; }
+  .kpi-num { font-size:8mm; font-weight:900; color:var(--green-800); letter-spacing:-.03em; line-height:1; }
+  .kpi-num span { color:var(--terra); font-size:6mm; }
+  .kpi-label { font-size:2.6mm; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.1em; margin-top:1mm; }
+
+  /* tag */
+  .tag { display:inline-block; font-size:2.5mm; font-weight:700; padding:.8mm 2.5mm; border-radius:999px; letter-spacing:.05em; }
+  .tag-green { background:var(--green-50); color:var(--green-800); border:1px solid var(--green-100); }
+  .tag-terra { background:var(--terra-50); color:var(--terra); border:1px solid var(--terra-100); }
+  .tag-amber { background:var(--amber-50); color:var(--amber); border:1px solid var(--amber-100); }
+
+  /* timeline */
+  .timeline { display:flex; align-items:stretch; gap:0; margin:4mm 0; }
+  .tl-item { flex:1; position:relative; }
+  .tl-item:not(:last-child)::after { content:'→'; position:absolute; right:-2.5mm; top:3.5mm; font-size:3.5mm; color:var(--terra); font-weight:800; z-index:1; }
+  .tl-box { background:#fff; border:1.5px solid var(--line); border-radius:3.5mm; padding:3mm 4mm; margin-right:5mm; height:100%; }
+  .tl-item:last-child .tl-box { margin-right:0; background:var(--green-800); border-color:var(--green-800); }
+  .tl-item:last-child .tl-title { color:#fff; }
+  .tl-item:last-child .tl-sub { color:var(--green-200); }
+  .tl-num { font-size:2.5mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--terra); margin-bottom:.8mm; }
+  .tl-item:last-child .tl-num { color:var(--green-200); }
+  .tl-title { font-size:3.2mm; font-weight:800; color:var(--green-800); line-height:1.2; }
+  .tl-sub { font-size:2.6mm; color:var(--muted); margin-top:.5mm; }
+
+  /* page num */
+  .page-num { position:absolute; bottom:8mm; right:14mm; font-size:2.8mm; color:var(--muted); font-family:"DM Mono",monospace; }
+
+  @media print {
+    html, body { width:210mm; }
+    .page, .cover { page-break-after:always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     COVER
+══════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <div class="cover-mark">p</div>
+    <div class="cover-brand">prakrit<span>.ai</span></div>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-chip">Ground Team · Internal Use Only</div>
+    <h1>Society<br>Onboarding<br><em>Playbook</em></h1>
+    <p class="cover-sub">
+      A step-by-step guide for approaching housing societies,
+      running demos with chairmen, and converting residents
+      at booth and door-to-door events.
+    </p>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Target</div>
+        <div class="value">Housing Societies</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Approach</div>
+        <div class="value">Booth + Door-to-Door</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Product</div>
+        <div class="value">prakrit.ai (Free)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-footer-note">
+      Questions? Contact your team lead or write to <strong>team@prakrit.ai</strong>
+    </div>
+    <div class="version-chip">v1.0 · Jun 2026</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 2 — HOW THIS WORKS + OVERVIEW
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Overview</div>
+  </div>
+
+  <div class="section-eyebrow">The Big Picture</div>
+  <h2>What we're <em>doing</em></h2>
+  <p>We are signing up families — not individuals — onto Prakrit AI. Every housing society is a cluster of families who share a common community, trust each other, and respond well to peer recommendations. Our job is to earn the trust of the society leadership first, then make it easy for residents to join.</p>
+  <p>This playbook covers the full cycle: from finding the right society to follow-up after the event. Read it once end-to-end before your first visit.</p>
+
+  <div style="margin:5mm 0;">
+    <div class="section-eyebrow">The 5-Phase Cycle</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 1</div>
+          <div class="tl-title">Identify &amp; Prepare</div>
+          <div class="tl-sub">Research the society</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 2</div>
+          <div class="tl-title">Chairman Meeting</div>
+          <div class="tl-sub">Demo + get a date</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 3</div>
+          <div class="tl-title">Pre-Event</div>
+          <div class="tl-sub">Announce, prepare</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 4</div>
+          <div class="tl-title">Onboarding Day</div>
+          <div class="tl-sub">Booth / door-to-door</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 5</div>
+          <div class="tl-title">Follow-Up</div>
+          <div class="tl-sub">Thank, report, repeat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-eyebrow" style="margin-top:5mm;">What You Carry — Always</div>
+  <h3>Your kit for every visit</h3>
+  <div class="two-col">
+    <div class="card card-green">
+      <h3>Physical Materials</h3>
+      <ul class="checklist">
+        <li>5–10 printed A4 flyers (Prakrit AI flyer)</li>
+        <li>Visiting card with your name + prakrit.ai</li>
+        <li>Small printed QR code card</li>
+        <li>Pen + small notepad</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>On Your Phone / Tablet</h3>
+      <ul class="checklist">
+        <li>Prakrit AI app or website loaded and ready</li>
+        <li>Demo account with sample data pre-loaded</li>
+        <li>Screenshot/recording as backup if internet is slow</li>
+        <li>WhatsApp message template (copy-paste ready)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card-amber" style="margin-top:3mm;">
+    <h3>One Rule: Never Start Cold</h3>
+    <p style="margin:0;">Always do 2 minutes of prep before approaching a society. Know the society name, approximate size, and one sentence about why Prakrit specifically helps their demographic. A 55+ resident base needs a different opening than a young families building.</p>
+  </div>
+
+  <div class="page-num">2</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 3 — PHASE 1 + 2
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Phase 1 &amp; 2</div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">01</div>
+    <div>
+      <div class="phase-title">Identify &amp; Prepare</div>
+      <div class="phase-subtitle">Before you walk in anywhere</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:5mm;">
+    <div>
+      <h3>Prioritise societies like this</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Size: 50+ flats</h4>
+            <p>Smaller societies aren't worth a full event. Target 50 flats minimum for a booth day.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Demographics: Families &amp; seniors</h4>
+            <p>Look for societies with families or a visible senior population — they have the highest need for health record management.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Active WhatsApp group</h4>
+            <p>If the society has an active residents' WhatsApp group, onboarding announcements spread fast with zero extra effort.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Finding the chairman</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>The watchman / security desk</h4>
+            <p>Ask for the "Secretary Sahab" or "Chairman Sahab." They'll direct you or take a message.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Notice board</h4>
+            <p>Most societies post committee member names and phone numbers on the notice board near the gate.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Call first if possible</h4>
+            <p>A 30-second call ("I'd like to show you a free health app for your residents — 10 minutes?") gets a much warmer reception than a cold walk-in.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">02</div>
+    <div>
+      <div class="phase-title">The Chairman Meeting</div>
+      <div class="phase-subtitle">Your goal: get a date, not just a "yes"</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Open with the problem, not the product (2 min)</h4>
+        <p>Don't pitch immediately. Ask: "Do residents here ever come to you with questions about their health reports or medicines?" Let them talk. Then frame Prakrit as the answer.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Run the demo (10 min)</h4>
+        <p>Show three things only: upload a report → read the explanation, add a family member, ask the AI a health question. Keep it under 10 minutes. Don't go into every feature.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Make it a win for them too</h4>
+        <p>Chairmen care about their residents' wellbeing and their own standing. Say: "When residents see this came through the society, it reflects well on the committee's initiative."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Close with a specific ask</h4>
+        <p>Don't leave without a date. "Can we do this weekend at the gate, or would a Sunday evening work better?" Two options — not an open-ended question.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">3</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 4 — DEMO SCRIPT + OBJECTIONS
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Chairman Meeting — Scripts &amp; Objections</div>
+  </div>
+
+  <div class="section-eyebrow">What to Say</div>
+  <h2>The Opening <em>Script</em></h2>
+
+  <div class="script">
+    <div class="script-label">Opening (when meeting the chairman)</div>
+    <p>"Namaste sir/ma'am. I'm from Prakrit AI — it's a free health companion app built for Indian families. We've been growing in this area and wanted to offer your residents access. It helps with lab report explanations, medication tracking, and health records — all in one place, free of cost. Can I show you how it works? It'll take 10 minutes."</p>
+  </div>
+
+  <div class="script" style="margin-top:3mm;">
+    <div class="script-label">If they say "We already have a doctor in the society"</div>
+    <p>"That's great — Prakrit doesn't replace your doctor at all. It helps residents come better prepared to their doctor. When they understand their own reports, the consultation becomes more useful. We've seen doctors actually prefer patients who use apps like this."</p>
+  </div>
+
+  <div class="script" style="margin-top:3mm;">
+    <div class="script-label">Closing the chairman — getting the date</div>
+    <p>"We'd love to set up a small booth for residents — just a table near the entrance for 2–3 hours. Your residents sign up, we help them get started, and we're done. We handle everything. Would this Saturday work, or is Sunday morning better for your building?"</p>
+  </div>
+
+  <div style="margin-top:5mm;">
+    <div class="section-eyebrow">Handling Pushback</div>
+    <h2>Common <em>Objections</em></h2>
+    <div class="obj-grid">
+      <div class="obj-row">
+        <div class="obj-q">"Is this paid? What's the catch?"</div>
+        <div class="obj-a">Completely free for residents. We're in the growth phase — our goal is to get families using it. No hidden charges, no subscription.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-q">"What about data privacy? Health data is sensitive."</div>
+        <div class="obj-a">Data is encrypted and stored securely. We don't share it with anyone — not insurance companies, not pharma. Residents control their own data and can delete it anytime.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-q">"Our residents are not tech-savvy."</div>
+        <div class="obj-a">That's exactly who we designed this for. No app to download — it works in any phone browser. Our team will be there to help each resident sign up personally.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-q">"We don't want to disturb residents."</div>
+        <div class="obj-a">Absolutely — we'll take a small spot near the gate or common area. Nobody is pressured. Residents who are curious will come to us; we don't approach door-to-door without your go-ahead.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-q">"We need to discuss in committee first."</div>
+        <div class="obj-a">Of course. Can I leave a flyer and my number? I can also share a quick summary you can forward to the committee on WhatsApp — makes it easy for them to review.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 5 — PHASE 3: PRE-EVENT
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Phase 3</div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">03</div>
+    <div>
+      <div class="phase-title">Pre-Event Preparation</div>
+      <div class="phase-subtitle">The 48 hours before the booth day</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:4mm;">
+    <div>
+      <h3>48 hours before</h3>
+      <ul class="checklist">
+        <li>Confirm date, time, and location with chairman</li>
+        <li>Ask chairman to post announcement in society WhatsApp group</li>
+        <li>Drop flyers at the notice board (with chairman's permission)</li>
+        <li>Confirm your team size — minimum 2 people per booth</li>
+        <li>Charge all devices and test the demo flow</li>
+        <li>Print 30–50 flyers for the event day</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Day of event — carry this</h3>
+      <ul class="checklist">
+        <li>Folding table + 2 chairs (if society doesn't provide)</li>
+        <li>Printed banner or standee if available</li>
+        <li>Phone/tablet with Prakrit loaded</li>
+        <li>Stack of flyers</li>
+        <li>Printed QR code (large, laminated if possible)</li>
+        <li>Notebook to log signups (name + phone for follow-up)</li>
+        <li>Mobile hotspot as backup for internet</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Templates — Copy and Send</div>
+  <h3>WhatsApp announcement (for chairman to post)</h3>
+  <div class="script">
+    <div class="script-label">WhatsApp Group Message</div>
+    <p>Dear Residents,<br><br>
+    Our society is hosting a free health app registration session this [Day], [Date] from [Time] at [Location].<br><br>
+    Prakrit AI is a free platform that helps you understand your lab reports, track family medications, and manage health records — all in one place. Over 55,000 families are already using it.<br><br>
+    Our team will be present to help you get started in just 5 minutes. No download needed — works on any phone.<br><br>
+    — [Society Name] Residents' Committee</p>
+  </div>
+
+  <div style="margin-top:4mm;">
+    <h3>Notice board slip (print and pin)</h3>
+    <div class="card" style="max-width:130mm;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div style="flex:1;">
+          <div style="font-size:2.8mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--terra); margin-bottom:1.5mm;">Free Health App — Registration</div>
+          <div style="font-size:5mm; font-weight:900; color:var(--green-800); letter-spacing:-.02em; margin-bottom:2mm;">Prakrit AI</div>
+          <div style="font-size:3mm; color:var(--muted); line-height:1.6;">
+            📅 Date: _______________<br>
+            🕐 Time: _______________<br>
+            📍 Location: Near Society Gate<br><br>
+            Free · No download needed · All phones
+          </div>
+        </div>
+        <div style="flex-shrink:0; margin-left:5mm; text-align:center;">
+          <div id="qr-notice" style="width:22mm; height:22mm; background:#fff; border:1px solid var(--line); border-radius:2mm; padding:1.5mm; display:grid; place-items:center;"></div>
+          <div style="font-size:2.3mm; color:var(--muted); margin-top:1mm; font-weight:700; text-transform:uppercase; letter-spacing:.1em;">Scan to preview</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">5</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 6 — PHASE 4: ONBOARDING DAY
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Phase 4</div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">04</div>
+    <div>
+      <div class="phase-title">Onboarding Day</div>
+      <div class="phase-subtitle">Booth setup, resident conversations, live signups</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>Booth Setup (Option A)</h3>
+      <p style="font-size:3mm;">Best for: larger societies, 100+ flats. Set up near the gate during morning exit (8–10am) or evening return (6–8pm).</p>
+      <div class="steps" style="margin-top:3mm;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Arrive 20 minutes early</h4>
+            <p>Set up table, chairs, standee, and QR print. Be ready before the foot traffic starts.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Roles: one talker, one helper</h4>
+            <p>One person engages people walking by. One person sits with residents who stop and helps them sign up on their phone.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>The 90-second hook</h4>
+            <p>Lead with a question: "Do you have elderly parents at home? Do you track their medications?" — then show the app in 60 seconds.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Help them sign up live</h4>
+            <p>Don't just give a flyer. Sit with them and complete the registration on their phone. A done signup is 10x better than a flyer they'll forget.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Door-to-Door (Option B)</h3>
+      <p style="font-size:3mm;">Best for: smaller societies or when the chairman agrees to let you do a floor-by-floor visit. Always have the chairman's explicit approval first.</p>
+      <div class="steps" style="margin-top:3mm;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Best timing</h4>
+            <p>Weekday evenings 6–8pm or Saturday morning 9–11am. Never afternoon — people are sleeping or away.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>The door opening</h4>
+            <p>"Namaste — I'm from Prakrit AI, your society chairman approved our visit today. It's a free health app — 5 minutes of your time?"</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>If they say not now</h4>
+            <p>Hand flyer, say "No problem — scan this whenever you like, it's free." Don't push. Log the flat number to follow up via WhatsApp broadcast.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Work floor by floor</h4>
+            <p>Go systematically — one floor at a time. Two team members per wing. Log each flat: Signed Up / Interested / Not Home / Not Interested.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-terra" style="margin-top:4mm;">
+    <h3>The 3-Minute Resident Conversation</h3>
+    <div class="script" style="margin-top:2mm;">
+      <div class="script-label">When a resident stops at your booth</div>
+      <p>"This is Prakrit AI — it's a free health companion for families. You can upload any lab report and it explains every value in plain language. You can track medicines for your parents, add family members. 55,000 families are using it. Takes 2 minutes to set up on your phone — want me to show you right now?"</p>
+    </div>
+  </div>
+
+  <div class="page-num">6</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 7 — PHASE 5 + KPIs
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Phase 5 &amp; Targets</div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">05</div>
+    <div>
+      <div class="phase-title">Follow-Up</div>
+      <div class="phase-subtitle">After the event — close the loop</div>
+    </div>
+  </div>
+
+  <div class="steps" style="margin-bottom:6mm;">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Thank the chairman (same day)</h4>
+        <p>Send a WhatsApp message with your signup count and a thank you. Chairmen who feel appreciated are your best source of referrals to neighbouring societies.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Share a short report</h4>
+        <p>"We registered 47 families from your society today. Thank you for the opportunity — we'd love to come back for a follow-up session next month as we roll out new features."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Follow up with pending residents</h4>
+        <p>For residents who were interested but didn't sign up, share the prakrit.ai link via the society WhatsApp group (ask chairman to forward). Don't cold-message individuals.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Ask for a referral</h4>
+        <p>"Do you know of any other societies nearby we could visit? Even a name or a contact would help." One good referral saves 3 cold visits.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Log everything in your report</h4>
+        <p>Society name, flats, date, signups, chairman contact, notes on what worked or didn't. Submit to your team lead by end of day.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Targets</div>
+  <h2>Weekly <em>KPIs</em></h2>
+  <div class="three-col" style="margin-bottom:5mm;">
+    <div class="kpi">
+      <div class="kpi-num">5<span>+</span></div>
+      <div class="kpi-label">Societies approached</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">3<span>+</span></div>
+      <div class="kpi-label">Chairman meetings held</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">2<span>+</span></div>
+      <div class="kpi-label">Events confirmed</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">30<span>%</span></div>
+      <div class="kpi-label">Conversion at booth</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">50<span>+</span></div>
+      <div class="kpi-label">Signups per event</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">1<span>+</span></div>
+      <div class="kpi-label">Referral per society</div>
+    </div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>What "30% conversion" means in practice</h3>
+    <p style="margin:0;">A society with 100 flats → ~200 residents present at a booth day → you talk to 60–70 → 50 sign up. This is realistic. If you're below 30%, the problem is usually the hook — go back to the 3-minute script on the previous page.</p>
+  </div>
+
+  <div class="page-num">7</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 8 — DAILY REPORTING + DO's & DON'Ts
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Daily Reporting &amp; Rules</div>
+  </div>
+
+  <div class="section-eyebrow">End of Day Report</div>
+  <h2>What to <em>log</em> every day</h2>
+  <div class="script" style="margin-bottom:5mm;">
+    <div class="script-label">Daily report format — send to team lead on WhatsApp</div>
+    <p>
+      📍 Societies visited: [names]<br>
+      👤 Chairman meetings: [count] — Outcomes: [date confirmed / follow-up needed / declined]<br>
+      🎪 Events held today: [society name] — Signups: [count]<br>
+      ⚡ Notable: [anything unusual — great response, new referral, objection you couldn't handle]<br>
+      📅 Tomorrow's plan: [societies / events scheduled]
+    </p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-eyebrow">Do This</div>
+      <h3 style="color:var(--green-800);">Always</h3>
+      <ul class="checklist" style="margin-top:2mm;">
+        <li>Introduce yourself by name every time</li>
+        <li>Ask permission before sitting down or entering a home</li>
+        <li>Let the chairman announce — don't speak to residents before the chairman has confirmed</li>
+        <li>Help the resident complete signup on their own phone</li>
+        <li>Log every interaction — even declines are useful data</li>
+        <li>Respect a "no" immediately and move on</li>
+        <li>Keep the demo under 10 minutes</li>
+        <li>Leave a flyer even if they don't sign up</li>
+      </ul>
+    </div>
+    <div>
+      <div class="section-eyebrow">Never Do This</div>
+      <h3 style="color:var(--red);">Avoid</h3>
+      <ul class="checklist" style="margin-top:2mm; --list-color:var(--red);">
+        <li>Don't approach residents before chairman approval</li>
+        <li>Don't enter any flat without explicit invitation</li>
+        <li>Don't make medical claims ("this will cure", "this diagnoses")</li>
+        <li>Don't collect anyone's login credentials or passwords</li>
+        <li>Don't promise features that don't exist yet</li>
+        <li>Don't badmouth any other health app or service</li>
+        <li>Don't stay beyond your agreed time slot</li>
+        <li>Don't argue with a chairman or resident — always thank and leave</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4mm; background:var(--green-800); border-color:var(--green-800);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:5mm;">
+      <div>
+        <div style="font-size:3mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--green-200); margin-bottom:2mm;">Questions or a tough situation?</div>
+        <div style="font-size:5mm; font-weight:900; color:#fff; margin-bottom:2mm;">Call your team lead. Don't improvise.</div>
+        <div style="font-size:3mm; color:var(--green-200);">It's better to say "Let me check and get back to you" than to say something wrong. Your credibility is the product's credibility.</div>
+      </div>
+      <div style="flex-shrink:0; text-align:center;">
+        <div id="qr-back" style="background:#fff; border-radius:3mm; padding:2mm; width:28mm; height:28mm; display:grid; place-items:center;"></div>
+        <div style="font-size:2.5mm; font-weight:700; color:var(--green-200); margin-top:1.5mm; text-transform:uppercase; letter-spacing:.1em;">prakrit.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">8</div>
+</div>
+
+<script>
+  // Cover QR not needed — only inner page QRs
+  function makeQR(id, size) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new QRCode(el, {
+      text: "https://prakrit.ai",
+      width: size, height: size,
+      colorDark: "#0d3b2e", colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H,
+    });
+  }
+  makeQR("qr-notice", 80);
+  makeQR("qr-back", 100);
+</script>
+</body>
+</html>
