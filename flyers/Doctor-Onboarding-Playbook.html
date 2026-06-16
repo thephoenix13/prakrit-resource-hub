@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doctor Onboarding Playbook — Prakrit AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --green-800:#0d3b2e; --green-700:#145040; --green-50:#edf8f3; --green-100:#d6f0e7; --green-200:#a8dccb;
+    --terra:#c85b2a; --terra-50:#fdf4ef; --terra-100:#fce8db;
+    --sand:#f6f4f0; --muted:#6b655c; --line:#e3ded4; --ink:#1a1714;
+    --amber:#d97706; --amber-50:#fffbeb; --amber-100:#fef3c7;
+    --red:#dc2626; --red-50:#fef2f2; --red-100:#fee2e2;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { font-family:"DM Sans",sans-serif; font-size:14px; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
+  body { max-width:210mm; margin:0 auto; }
+
+  /* ── COVER ── */
+  .cover {
+    width:210mm; min-height:297mm;
+    background:
+      radial-gradient(80% 50% at 90% 10%, var(--green-50) 0%, transparent 60%),
+      radial-gradient(60% 40% at 5% 90%, var(--terra-50) 0%, transparent 55%),
+      #fff;
+    display:flex; flex-direction:column;
+    padding:14mm 14mm 12mm;
+    page-break-after:always;
+    position:relative; overflow:hidden;
+  }
+  .cover::before {
+    content:''; position:absolute; inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:14mm 14mm; opacity:.1; pointer-events:none;
+  }
+  .cover-logo { display:flex; align-items:center; gap:3mm; position:relative; z-index:1; }
+  .cover-mark { width:11mm; height:11mm; border-radius:2.5mm; background:var(--green-800); display:grid; place-items:center; color:#fff; font-size:5.5mm; font-weight:800; }
+  .cover-brand { font-size:7mm; font-weight:800; color:var(--green-800); }
+  .cover-brand span { color:var(--terra); }
+  .cover-body { flex:1; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1; padding:20mm 0 10mm; }
+  .cover-chip { display:inline-flex; font-size:2.8mm; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); background:var(--terra-50); border:1px solid var(--terra-100); padding:1.5mm 3.5mm; border-radius:999px; margin-bottom:5mm; width:fit-content; }
+  .cover h1 { font-size:16mm; font-weight:900; color:var(--green-800); letter-spacing:-.035em; line-height:1; }
+  .cover h1 em { font-style:normal; display:block; color:var(--terra); }
+  .cover-sub { font-size:4.5mm; color:var(--muted); line-height:1.6; margin-top:5mm; max-width:120mm; font-weight:500; }
+  .cover-divider { width:20mm; height:.8mm; background:var(--terra); border-radius:1mm; margin:8mm 0; }
+  .cover-meta { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5mm; }
+  .cover-meta-item .label { font-size:2.8mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:1mm; }
+  .cover-meta-item .value { font-size:4mm; font-weight:800; color:var(--green-800); }
+  .cover-footer { position:relative; z-index:1; display:flex; justify-content:flex-end; align-items:flex-end; padding-top:8mm; border-top:1px solid var(--line); }
+  .version-chip { font-size:2.6mm; font-weight:700; font-family:"DM Mono",monospace; color:var(--muted); background:var(--sand); border:1px solid var(--line); padding:1mm 2.5mm; border-radius:3mm; }
+
+  /* ── INNER PAGES ── */
+  .page { width:210mm; min-height:297mm; padding:12mm 14mm; page-break-after:always; position:relative; }
+  .page-header { display:flex; justify-content:space-between; align-items:center; padding-bottom:5mm; margin-bottom:7mm; border-bottom:1.5px solid var(--line); }
+  .page-logo { display:flex; align-items:center; gap:2mm; }
+  .page-mark { width:7mm; height:7mm; border-radius:1.5mm; background:var(--green-800); display:grid; place-items:center; color:#fff; font-size:3.5mm; font-weight:800; }
+  .page-brand { font-size:4mm; font-weight:800; color:var(--green-800); }
+  .page-brand span { color:var(--terra); }
+  .page-section-label { font-size:2.6mm; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); }
+
+  .section-eyebrow { font-size:2.6mm; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--terra); margin-bottom:2mm; display:flex; align-items:center; gap:2mm; }
+  .section-eyebrow::before { content:''; display:block; width:5mm; height:.5mm; background:var(--terra); border-radius:1mm; }
+  h2 { font-size:8mm; font-weight:900; color:var(--green-800); letter-spacing:-.025em; line-height:1.1; margin-bottom:3mm; }
+  h2 em { font-style:normal; color:var(--terra); }
+  h3 { font-size:4.5mm; font-weight:800; color:var(--green-800); letter-spacing:-.01em; margin-bottom:2mm; }
+  p { font-size:3.3mm; color:var(--muted); line-height:1.65; margin-bottom:3mm; }
+  p:last-child { margin-bottom:0; }
+
+  .card { background:#fff; border:1px solid var(--line); border-radius:4mm; padding:5mm; margin-bottom:3.5mm; }
+  .card-green { background:var(--green-50); border-color:var(--green-100); }
+  .card-terra { background:var(--terra-50); border-color:var(--terra-100); }
+  .card-amber { background:var(--amber-50); border-color:var(--amber-100); }
+  .card-red { background:var(--red-50); border-color:var(--red-100); }
+  .card h3 { margin-bottom:2mm; }
+
+  .phase-header { display:flex; align-items:center; gap:4mm; background:var(--green-800); color:#fff; border-radius:4mm; padding:5mm 6mm; margin-bottom:5mm; }
+  .phase-num { font-size:8mm; font-weight:900; color:var(--green-200); line-height:1; letter-spacing:-.03em; min-width:12mm; }
+  .phase-title { font-size:5.5mm; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+  .phase-subtitle { font-size:3mm; color:var(--green-200); margin-top:.5mm; font-weight:500; }
+
+  .steps { display:flex; flex-direction:column; gap:3mm; }
+  .step { display:flex; gap:3.5mm; align-items:flex-start; }
+  .step-num { width:7mm; height:7mm; border-radius:50%; background:var(--green-800); color:#fff; font-size:3mm; font-weight:800; display:grid; place-items:center; flex-shrink:0; margin-top:.5mm; }
+  .step-body h4 { font-size:3.5mm; font-weight:800; color:var(--green-800); margin-bottom:.8mm; }
+  .step-body p { font-size:3mm; color:var(--muted); line-height:1.55; margin:0; }
+
+  .checklist { list-style:none; display:flex; flex-direction:column; gap:1.8mm; }
+  .checklist li { display:flex; align-items:flex-start; gap:2.5mm; font-size:3mm; color:var(--ink); line-height:1.5; }
+  .checklist li::before { content:'☐'; font-size:3.5mm; color:var(--green-800); flex-shrink:0; margin-top:-.2mm; }
+
+  .script { background:var(--sand); border-left:3px solid var(--green-800); border-radius:0 3mm 3mm 0; padding:4mm 5mm; margin:3mm 0; }
+  .script-label { font-size:2.5mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--green-800); margin-bottom:2mm; }
+  .script p { font-size:3.2mm; color:var(--ink); line-height:1.7; font-style:italic; margin:0; }
+
+  .obj-grid { display:flex; flex-direction:column; gap:2.5mm; }
+  .obj-row { display:grid; grid-template-columns:1fr 1.6fr; gap:3mm; }
+  .obj-q { background:var(--red-50); border:1px solid var(--red-100); border-radius:3mm; padding:3mm 4mm; font-size:3mm; color:var(--red); font-weight:600; line-height:1.5; }
+  .obj-a { background:var(--green-50); border:1px solid var(--green-100); border-radius:3mm; padding:3mm 4mm; font-size:3mm; color:var(--green-800); line-height:1.55; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:3.5mm; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; }
+
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:4mm; padding:4mm 5mm; text-align:center; }
+  .kpi-num { font-size:8mm; font-weight:900; color:var(--green-800); letter-spacing:-.03em; line-height:1; }
+  .kpi-num span { color:var(--terra); font-size:6mm; }
+  .kpi-label { font-size:2.6mm; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.1em; margin-top:1mm; }
+
+  .timeline { display:flex; align-items:stretch; gap:0; margin:4mm 0; }
+  .tl-item { flex:1; position:relative; }
+  .tl-item:not(:last-child)::after { content:'→'; position:absolute; right:-2.5mm; top:3.5mm; font-size:3.5mm; color:var(--terra); font-weight:800; z-index:1; }
+  .tl-box { background:#fff; border:1.5px solid var(--line); border-radius:3.5mm; padding:3mm 4mm; margin-right:5mm; height:100%; }
+  .tl-item:last-child .tl-box { margin-right:0; background:var(--green-800); border-color:var(--green-800); }
+  .tl-item:last-child .tl-title { color:#fff; }
+  .tl-item:last-child .tl-sub { color:var(--green-200); }
+  .tl-num { font-size:2.5mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--terra); margin-bottom:.8mm; }
+  .tl-item:last-child .tl-num { color:var(--green-200); }
+  .tl-title { font-size:3.2mm; font-weight:800; color:var(--green-800); line-height:1.2; }
+  .tl-sub { font-size:2.6mm; color:var(--muted); margin-top:.5mm; }
+
+  .page-num { position:absolute; bottom:8mm; right:14mm; font-size:2.8mm; color:var(--muted); font-family:"DM Mono",monospace; }
+
+  /* benefit pill */
+  .benefit-row { display:flex; flex-direction:column; gap:2mm; }
+  .benefit { display:flex; gap:3mm; align-items:flex-start; padding:3mm 4mm; background:var(--green-50); border:1px solid var(--green-100); border-radius:3mm; }
+  .benefit-icon { font-size:4mm; flex-shrink:0; margin-top:.3mm; }
+  .benefit-text h4 { font-size:3.3mm; font-weight:800; color:var(--green-800); margin-bottom:.5mm; }
+  .benefit-text p { font-size:2.9mm; color:var(--muted); line-height:1.5; margin:0; }
+
+  @media print {
+    html, body { width:210mm; }
+    .page, .cover { page-break-after:always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════
+     COVER
+══════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <div class="cover-mark">p</div>
+    <div class="cover-brand">prakrit<span>.ai</span></div>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-chip">Ground Team · Doctor Outreach · Internal Use Only</div>
+    <h1>Doctor<br>Onboarding<br><em>Playbook</em></h1>
+    <p class="cover-sub">
+      A step-by-step guide for approaching doctors and clinics,
+      running a focused demo, and enrolling them into
+      the Prakrit AI Doctor Network.
+    </p>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Target</div>
+        <div class="value">Doctors &amp; Clinics</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Ask</div>
+        <div class="value">Join Doctor Network</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Product</div>
+        <div class="value">prakrit.ai (Free)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="version-chip">v1.0 · Jun 2026</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════
+     PAGE 2 — OVERVIEW
+══════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Overview</div>
+  </div>
+
+  <div class="section-eyebrow">Why Doctors</div>
+  <h2>What we're <em>building</em></h2>
+  <p>Prakrit AI is building a Doctor Network — a directory of verified doctors whose patients can share organised health records, lab reports, and medication histories directly with them through the platform. Doctors get better-prepared patients. Patients get a direct digital line to their doctor.</p>
+  <p>Right now we have 12 doctors on the network with 60+ in active discussions. Your job is to add to that number — one meaningful conversation at a time.</p>
+
+  <div style="margin:5mm 0;">
+    <div class="section-eyebrow">The 4-Phase Cycle</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 1</div>
+          <div class="tl-title">Identify &amp; Prepare</div>
+          <div class="tl-sub">Right clinics, right doctors</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 2</div>
+          <div class="tl-title">The Clinic Visit</div>
+          <div class="tl-sub">Reach the doctor</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 3</div>
+          <div class="tl-title">The Demo</div>
+          <div class="tl-sub">Show value in 10 min</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-box">
+          <div class="tl-num">Phase 4</div>
+          <div class="tl-title">Enrol &amp; Follow Up</div>
+          <div class="tl-sub">Profile live, stay in touch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-eyebrow" style="margin-top:5mm;">Why a Doctor Says Yes</div>
+  <h3>The value for the doctor</h3>
+  <div class="benefit-row">
+    <div class="benefit">
+      <div class="benefit-icon">⏱</div>
+      <div class="benefit-text">
+        <h4>Better-prepared patients</h4>
+        <p>Patients who have read their reports and tracked their medications come to consultations with context. Less time re-explaining basics, more time on actual diagnosis.</p>
+      </div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">📂</div>
+      <div class="benefit-text">
+        <h4>Records shared digitally — no paper chase</h4>
+        <p>Patients can share their full health history directly through Prakrit before a visit. No missing reports, no incomplete medication lists.</p>
+      </div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">🔍</div>
+      <div class="benefit-text">
+        <h4>Discoverability in the Doctor Network</h4>
+        <p>A verified profile on Prakrit's Doctor Network puts the doctor in front of 55,000+ families actively looking for trusted healthcare. Free visibility, no ads.</p>
+      </div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">💰</div>
+      <div class="benefit-text">
+        <h4>Completely free to join</h4>
+        <p>No subscription, no listing fee, no commission on consultations. The network is free for doctors during this phase.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">2</div>
+</div>
+
+
+<!-- ══════════════════════════
+     PAGE 3 — PHASE 1 + 2
+══════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Phase 1 &amp; 2</div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">01</div>
+    <div>
+      <div class="phase-title">Identify &amp; Prepare</div>
+      <div class="phase-subtitle">Target the right doctors before walking in</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:5mm;">
+    <div>
+      <h3>Prioritise these specialties</h3>
+      <div class="benefit-row">
+        <div class="benefit">
+          <div class="benefit-icon">🏥</div>
+          <div class="benefit-text">
+            <h4>General Physicians / Family Doctors</h4>
+            <p>Highest volume. See the most patients. Benefit most from Prakrit's record-sharing and medication tracking.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">❤️</div>
+          <div class="benefit-text">
+            <h4>Cardiologists &amp; Diabetologists</h4>
+            <p>Patients have ongoing lab work and multiple medications — exactly what Prakrit tracks. High engagement likelihood.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">👴</div>
+          <div class="benefit-text">
+            <h4>Geriatricians / Senior care</h4>
+            <p>Elderly patients often have family managing their health — Prakrit's family member feature is a direct fit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>What to prepare before the visit</h3>
+      <ul class="checklist">
+        <li>Know the doctor's name and specialty before entering</li>
+        <li>Have Prakrit open on your phone with a demo account ready</li>
+        <li>Carry a printed one-pager (the Prakrit AI flyer)</li>
+        <li>Know the current Doctor Network number: 12 enrolled, 60+ in talks</li>
+        <li>Have a short WhatsApp message drafted to share the link instantly</li>
+      </ul>
+
+      <h3 style="margin-top:4mm;">Where to find doctors</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Standalone clinics near residential areas</h4>
+            <p>Small independent practices are easier to reach — you can usually speak to the doctor directly without a hospital administration layer.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Society-referred doctors</h4>
+            <p>After a society onboarding event, ask the chairman: "Does your society have a doctor the residents trust?" A warm referral converts faster.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Polyclinics and diagnostic centres</h4>
+            <p>Multiple doctors under one roof — efficient for visits. Target the centre manager first for a group introduction.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">02</div>
+    <div>
+      <div class="phase-title">The Clinic Visit</div>
+      <div class="phase-subtitle">Getting past reception to the doctor</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Go during low-traffic hours</h4>
+        <p>Best times: 9–10am before patient rush, or after 6pm in evening clinics. Avoid lunch hours and peak OPD times — the doctor won't have time to listen.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Speak to the receptionist first</h4>
+        <p>Say: "I'm from Prakrit AI — a free health platform for patients. I'd like 5 minutes with the doctor to introduce it. It's not a sales call." Ask for a time slot, not immediate access.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>If turned away — leave material and follow up</h4>
+        <p>Leave a flyer addressed to the doctor. Ask the receptionist's name. Call back in 2 days and reference your earlier visit.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">3</div>
+</div>
+
+
+<!-- ══════════════════════════
+     PAGE 4 — DEMO + OBJECTIONS
+══════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Phase 3 — Scripts &amp; Objections</div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">03</div>
+    <div>
+      <div class="phase-title">The Demo</div>
+      <div class="phase-subtitle">10 minutes. Three things. One ask.</div>
+    </div>
+  </div>
+
+  <div class="section-eyebrow">What to Show</div>
+  <h3>The 10-minute doctor demo</h3>
+  <div class="steps" style="margin-bottom:5mm;">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Show the patient side first (3 min)</h4>
+        <p>Open the app. Upload a sample lab report. Show the decoded explanation. Say: "This is what your patient sees before they walk into your clinic. They arrive knowing what their HbA1c means."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Show record sharing (3 min)</h4>
+        <p>Show how a patient can share their full health history — reports, medications, family members — directly with a doctor. "Instead of the patient carrying a bag of papers, you get this on your screen."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Show the Doctor Network profile (2 min)</h4>
+        <p>Show what a doctor profile looks like on Prakrit — name, specialty, location, and a way for patients to connect. "This is what we'd set up for you — visible to 55,000+ families in this area."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Make the ask (2 min)</h4>
+        <p>"We'd like to add you to our Doctor Network. It's free, takes 5 minutes to set up, and your profile goes live immediately. Can we do that now, or should I come back at a better time?"</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Scripts</div>
+  <div class="script">
+    <div class="script-label">Opening line (in front of the doctor)</div>
+    <p>"Doctor, I'm from Prakrit AI — we've built a free health companion for families that helps them organise their records, track medications, and understand lab reports before they come to you. We also have a Doctor Network where 55,000+ patients can find and connect with verified doctors. I'd love to show you how it works — 10 minutes?"</p>
+  </div>
+
+  <div style="margin-top:4mm;">
+    <div class="section-eyebrow">Objections</div>
+    <h3>What doctors ask</h3>
+    <div class="obj-grid">
+      <div class="obj-row">
+        <div class="obj-q">"I'm already on Practo / other platforms."</div>
+        <div class="obj-a">Prakrit is complementary — it's not a booking platform, it's a health records platform. Your patients organise their records here and share with you. It works alongside whatever you're already using.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-q">"I don't have time to manage another app."</div>
+        <div class="obj-a">You don't manage anything. Patients manage their own records. Your profile just needs to be set up once — we handle that in 5 minutes, right now.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-q">"What if patients ask me questions through the app?"</div>
+        <div class="obj-a">The current version doesn't have a messaging feature between patient and doctor — patients use it to organise records and find doctors. We'll inform you before any messaging feature goes live.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-q">"Is my patient data safe on your platform?"</div>
+        <div class="obj-a">Patient data is encrypted and belongs to the patient. You only see what the patient chooses to share with you. We don't store or share any clinical data beyond what the patient controls.</div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-q">"Will you charge me later?"</div>
+        <div class="obj-a">We will always notify you in advance before any paid tier is introduced. Joining now as a founding network doctor gives you the best terms — no catch, no lock-in.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">4</div>
+</div>
+
+
+<!-- ══════════════════════════
+     PAGE 5 — PHASE 4 + KPIs
+══════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Phase 4 &amp; Targets</div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-num">04</div>
+    <div>
+      <div class="phase-title">Enrol &amp; Follow Up</div>
+      <div class="phase-subtitle">Getting the profile live and keeping the relationship warm</div>
+    </div>
+  </div>
+
+  <div class="steps" style="margin-bottom:6mm;">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Set up the profile in the room</h4>
+        <p>If the doctor agrees, don't leave it for later — open Prakrit, collect name, specialty, clinic address, and phone number and submit the onboarding form on the spot. A profile started in the room is 3× more likely to go live than one left as homework.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Send a WhatsApp confirmation</h4>
+        <p>Before leaving, send a WhatsApp message to the doctor with the prakrit.ai link and a short note: "Your profile is being set up — you'll receive a confirmation within 24 hours. Thank you, Doctor."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>If they say "come back" — fix a specific date</h4>
+        <p>Don't leave without a day and time. "Should I come back Thursday morning around 9am?" A vague "come back later" almost never converts.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Follow up once — then move on</h4>
+        <p>If a doctor hasn't responded after one follow-up visit, send one final WhatsApp and mark them as "Deferred." Don't chase more than twice. Your time is better spent on new doctors.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Ask for a referral</h4>
+        <p>"Is there a colleague in this area you think would find this useful?" Doctors who are happy with Prakrit refer other doctors. One referral from a respected physician carries more weight than five cold visits.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Targets</div>
+  <h2>Weekly <em>KPIs</em></h2>
+  <div class="three-col" style="margin-bottom:5mm;">
+    <div class="kpi">
+      <div class="kpi-num">10<span>+</span></div>
+      <div class="kpi-label">Clinics visited</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">6<span>+</span></div>
+      <div class="kpi-label">Demos given</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">3<span>+</span></div>
+      <div class="kpi-label">Doctors enrolled</div>
+    </div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>What a 3/10 conversion rate means</h3>
+    <p style="margin:0;">Expect rejection at the door often — doctors are busy and gatekept by receptionists. If you get 6 actual demos from 10 clinic visits, and 3 of those doctors enrol, that's a strong week. Quality of the demo matters more than volume of visits.</p>
+  </div>
+
+  <div class="page-num">5</div>
+</div>
+
+
+<!-- ══════════════════════════
+     PAGE 6 — DAILY REPORT + DO's & DON'Ts
+══════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-logo">
+      <div class="page-mark">p</div>
+      <div class="page-brand">prakrit<span>.ai</span></div>
+    </div>
+    <div class="page-section-label">Daily Reporting &amp; Rules</div>
+  </div>
+
+  <div class="section-eyebrow">End of Day Report</div>
+  <h2>What to <em>log</em> every day</h2>
+  <div class="script" style="margin-bottom:5mm;">
+    <div class="script-label">Daily report — send to team lead on WhatsApp</div>
+    <p>
+      📍 Clinics visited: [names + area]<br>
+      👤 Demos given: [count] — Doctor names: [list]<br>
+      ✅ Enrolled today: [doctor name, specialty, clinic]<br>
+      🔄 Follow-up needed: [doctor name, agreed date]<br>
+      ❌ Declined: [count — reason if known]<br>
+      ⚡ Notable: [referral received / objection you couldn't handle / anything unusual]<br>
+      📅 Tomorrow's plan: [clinics / follow-ups]
+    </p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-eyebrow">Always</div>
+      <h3 style="color:var(--green-800);">Do This</h3>
+      <ul class="checklist" style="margin-top:2mm;">
+        <li>Address the doctor as "Doctor" at all times</li>
+        <li>Keep the demo under 10 minutes — respect their time</li>
+        <li>Set up the profile in the room if they agree</li>
+        <li>Send a WhatsApp confirmation before leaving the clinic</li>
+        <li>Log every visit — even if you couldn't get past reception</li>
+        <li>Always leave a flyer with the receptionist</li>
+        <li>Ask for a colleague referral after every successful enrolment</li>
+      </ul>
+    </div>
+    <div>
+      <div class="section-eyebrow">Never</div>
+      <h3 style="color:var(--red);">Avoid</h3>
+      <ul class="checklist" style="margin-top:2mm;">
+        <li>Don't approach a doctor mid-consultation or when patients are present</li>
+        <li>Don't make claims about clinical outcomes ("improves diagnosis")</li>
+        <li>Don't say the app "replaces" anything the doctor currently uses</li>
+        <li>Don't promise specific features not yet live</li>
+        <li>Don't collect any patient data during the demo</li>
+        <li>Don't follow up more than twice with the same doctor</li>
+        <li>Don't leave without a next step — enrolled, date fixed, or flyer left</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4mm; background:var(--green-800); border-color:var(--green-800);">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:5mm;">
+      <div>
+        <div style="font-size:3mm; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--green-200); margin-bottom:2mm;">Tough objection or medical question?</div>
+        <div style="font-size:5mm; font-weight:900; color:#fff; margin-bottom:2mm;">Say "Let me check and get back to you."</div>
+        <div style="font-size:3mm; color:var(--green-200); max-width:110mm;">Never guess on medical or technical claims in front of a doctor. Note the question, call your team lead, and follow up with the correct answer within 24 hours. That honesty builds more trust than a wrong answer.</div>
+      </div>
+      <div style="flex-shrink:0; text-align:center;">
+        <div style="background:#fff; border-radius:4mm; padding:3px; width:116px; height:116px; line-height:0;">
+          <div id="qr-back"></div>
+        </div>
+        <div style="font-size:2.5mm; font-weight:700; color:var(--green-200); margin-top:1.5mm; text-transform:uppercase; letter-spacing:.1em;">prakrit.ai</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">6</div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    new QRCode(document.getElementById("qr-back"), {
+      text: "https://prakrit.ai",
+      width: 110, height: 110,
+      colorDark: "#0d3b2e", colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H,
+    });
+  });
+</script>
+</body>
+</html>
