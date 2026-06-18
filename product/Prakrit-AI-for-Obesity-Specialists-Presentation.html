@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit AI for Obesity Specialists</title>
+<style>
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-700:#b83f1c; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --charcoal:#2e2a25; --muted:#6b655c; --white:#fff;
+    --hero:linear-gradient(135deg,#0d3b2e 0%,#1c6852 50%,#c85b2a 100%);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--charcoal); background:#1a1a1a;
+    -webkit-font-smoothing:antialiased;
+  }
+  .deck { height:100vh; overflow:hidden; }
+  .slide {
+    display:none; height:100vh; width:100vw;
+    padding: clamp(2vh,4vh,5vh) clamp(4vw,6vw,7vw);
+    flex-direction:column; justify-content:center; position:relative;
+    background:var(--sand); overflow:hidden;
+  }
+  .slide.active { display:flex; }
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.15em;
+    font-size: clamp(.65rem,.7vw,.8rem); font-weight:700;
+    color:var(--terra); margin-bottom: clamp(.5rem,.8vh,1rem);
+  }
+  h1 { font-size: clamp(2rem,3.5vw + 1.5vh,3.8rem); line-height:1.05; font-weight:800; color:var(--green-800); letter-spacing:-.02em; }
+  h2 { font-size: clamp(1.4rem,2.2vw + .8vh,2.4rem); line-height:1.1; font-weight:800; color:var(--green-800); letter-spacing:-.01em; margin-bottom: clamp(.6rem,1.2vh,1.2rem); }
+  h3 { font-size: clamp(.85rem,.95vw,1.1rem); font-weight:700; color:var(--green-700); }
+  p { font-size: clamp(.85rem,.95vw,1.1rem); line-height:1.55; color:var(--charcoal); max-width:60ch; }
+  p.lead { font-size: clamp(.95rem,1.15vw,1.3rem); color:var(--muted); }
+  .muted { color:var(--muted); }
+  .pill {
+    display:inline-flex; align-items:center; gap:.4rem; background:var(--green-50);
+    color:var(--green-700); border:1px solid var(--green-100); border-radius:999px;
+    padding:.3rem .85rem; font-size: clamp(.75rem,.8vw,.9rem); font-weight:600;
+  }
+  .pill-soon {
+    display:inline-flex; align-items:center; gap:.4rem; background:#ede9fe;
+    color:#5b21b6; border:1px solid #c4b5fd; border-radius:999px;
+    padding:.3rem .85rem; font-size: clamp(.7rem,.75vw,.85rem); font-weight:700;
+  }
+  /* Title slide */
+  .title-slide { background:var(--hero); color:var(--white); }
+  .title-slide h1 { color:var(--white); font-size: clamp(2.2rem,4vw + 1.5vh,4.2rem); }
+  .title-slide .eyebrow { color:var(--terra-100); }
+  .title-slide p { color:rgba(255,255,255,.9); }
+  .logo-dot { display:inline-flex; align-items:center; gap:.5rem; font-weight:800; font-size: clamp(1rem,1.1vw,1.2rem); color:#fff; margin-bottom:auto; }
+  .logo-dot .mark { width: clamp(26px,2.5vw,32px); height: clamp(26px,2.5vw,32px); border-radius:50%; background:#fff; display:grid; place-items:center; color:var(--green-800); font-size: clamp(.85rem,1vw,1rem); }
+  /* layout helpers */
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap: clamp(1.2rem,2vw,2.2rem); align-items:start; }
+  .cols-3 { display:grid; grid-template-columns:repeat(3,1fr); gap: clamp(.6rem,1.2vw,1.2rem); margin-top: clamp(.4rem,.8vh,.8rem); }
+  .card {
+    background:var(--white); border:1px solid #e8e3da; border-radius:14px;
+    padding: clamp(.8rem,1.2vh,1.3rem) clamp(.8rem,1.1vw,1.2rem);
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .card .ico { font-size: clamp(1.2rem,1.5vw,1.6rem); margin-bottom: clamp(.3rem,.5vh,.6rem); display:block; }
+  .card h3 { margin-bottom: clamp(.2rem,.35vh,.4rem); }
+  .card p { font-size: clamp(.78rem,.88vw,.95rem); color:var(--muted); }
+  /* soon card */
+  .soon-card {
+    background:#faf5ff; border:1px solid #c4b5fd; border-radius:14px;
+    padding: clamp(.8rem,1.2vh,1.3rem) clamp(.8rem,1.1vw,1.2rem);
+    position:relative;
+  }
+  .soon-card .ico { font-size: clamp(1.2rem,1.5vw,1.6rem); margin-bottom: clamp(.3rem,.5vh,.6rem); display:block; }
+  .soon-card h3 { color:#5b21b6; margin-bottom: clamp(.2rem,.35vh,.4rem); }
+  .soon-card p { font-size: clamp(.78rem,.88vw,.95rem); color:#6d28d9; opacity:.8; }
+  .soon-tag {
+    position:absolute; top:.7rem; right:.7rem;
+    background:#5b21b6; color:#fff; font-size: clamp(.55rem,.6vw,.65rem); font-weight:700;
+    padding:.15rem .5rem; border-radius:999px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .step { display:flex; gap: clamp(.8rem,1vw,1.1rem); align-items:flex-start; margin-bottom: clamp(.7rem,1.2vh,1.2rem); }
+  .step .num {
+    flex:none; width: clamp(36px,3.5vw,44px); height: clamp(36px,3.5vw,44px); border-radius:50%;
+    background:var(--green-800); color:#fff;
+    display:grid; place-items:center; font-weight:800; font-size: clamp(.9rem,1.1vw,1.2rem);
+  }
+  .step h3 { margin-bottom:.15rem; }
+  .step p { font-size: clamp(.82rem,.95vw,1rem); color:var(--muted); }
+  ul.feat { list-style:none; margin-top:.4rem; }
+  ul.feat li { font-size: clamp(.85rem,.95vw,1.05rem); padding: clamp(.3rem,.5vh,.5rem) 0 clamp(.3rem,.5vh,.5rem) 1.6rem; position:relative; color:var(--charcoal); }
+  ul.feat li::before { content:"✓"; position:absolute; left:0; color:var(--green-400); font-weight:800; }
+  .badge-row { display:flex; flex-wrap:wrap; gap:.5rem; margin-top: clamp(.7rem,1.2vh,1.2rem); }
+  .cta-slide { background:var(--green-800); color:#fff; align-items:flex-start; }
+  .cta-slide h2 { color:#fff; }
+  .cta-slide p { color:rgba(255,255,255,.9); }
+  .url {
+    display:inline-block; margin-top: clamp(.8rem,1.2vh,1.4rem); background:#fff; color:var(--green-800);
+    font-weight:800; font-size: clamp(1rem,1.2vw,1.3rem); padding: clamp(.5rem,.7vh,.75rem) clamp(1rem,1.3vw,1.4rem);
+    border-radius:10px; font-family:ui-monospace,monospace;
+  }
+  .footnote { position:absolute; bottom:2.5vh; left:6vw; right:6vw; font-size: clamp(.65rem,.7vw,.75rem); color:var(--muted); display:flex; justify-content:space-between; }
+  .title-slide .footnote, .cta-slide .footnote { color:rgba(255,255,255,.7); }
+  .insight-box {
+    background:#fff; border-left:4px solid var(--green-400); border-radius:0 12px 12px 0;
+    padding: clamp(.55rem,.9vh,.9rem) clamp(.7rem,1vw,1.1rem);
+    margin-bottom: clamp(.35rem,.6vh,.7rem);
+  }
+  .insight-box h3 { color:var(--green-700); margin-bottom:.2rem; font-size: clamp(.82rem,.9vw,1rem); }
+  .insight-box p { font-size: clamp(.75rem,.85vw,.92rem); color:var(--muted); }
+  /* nav */
+  .nav { position:fixed; bottom:14px; right:18px; display:flex; gap:7px; z-index:50; }
+  .nav button { background:rgba(255,255,255,.85); border:1px solid #ccc; border-radius:7px; width:34px; height:34px; font-size:1rem; cursor:pointer; }
+  .counter { position:fixed; bottom:20px; left:18px; color:rgba(255,255,255,.6); font-size:.8rem; z-index:50; mix-blend-mode:difference; }
+  @media (max-width:1100px) {
+    .cols-3 { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-height:650px) {
+    .slide { justify-content:flex-start; padding-top:3vh; }
+    h2 { margin-bottom:.5rem; }
+    .step { margin-bottom:.6rem; }
+  }
+  @media print {
+    body { background:#fff; }
+    .deck { height:auto; overflow:visible; }
+    .slide { display:flex !important; page-break-after:always; height:100vh; }
+    .nav,.counter { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1. Title -->
+  <section class="slide title-slide active">
+    <div class="logo-dot"><span class="mark">♥</span> Prakrit AI</div>
+    <div style="margin:auto 0;">
+      <div class="eyebrow">For Obesity &amp; Metabolic Specialists</div>
+      <h1>The full metabolic story —<br/>not just today's weight.</h1>
+      <p class="lead" style="margin-top:1.5rem;max-width:54ch;">
+        Weight history, comorbidities, previous interventions, and live lab trends —
+        everything your patient has been carrying, organised and ready the moment you meet.
+      </p>
+    </div>
+    <div class="footnote"><span>Prakrit AI · Family Health Intelligence</span><span>prakrit.ai/doctor</span></div>
+  </section>
+
+  <!-- 2. The Problem -->
+  <section class="slide">
+    <div class="eyebrow">The problem</div>
+    <h2>Your patient has been struggling<br/>for years. You're starting from scratch.</h2>
+    <div class="cols">
+      <p class="lead">
+        They've seen a GP, tried medications, maybe had a previous bariatric referral.
+        None of that context arrives with them. You don't know what's been tried, what worked,
+        what their weight was two years ago, or what other doctors have prescribed.
+      </p>
+      <div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>What you're working without</h3>
+          <ul class="feat" style="margin-top:.3rem;">
+            <li>Weight trajectory — what they weighed 6, 12, 24 months ago</li>
+            <li>Previous interventions — diets, medications, referrals, surgeries</li>
+            <li>Comorbidity cluster — T2DM, hypertension, PCOS, NAFLD, sleep apnea</li>
+            <li>Medications from other doctors that may be causing weight gain</li>
+            <li>Metabolic labs — HbA1c, lipids, thyroid, fasting insulin — over time</li>
+          </ul>
+        </div>
+        <p class="muted" style="font-size:1.05rem;">Context isn't background in metabolic medicine. It's the diagnosis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The specialist gap -->
+  <section class="slide" style="background:var(--terra-50);">
+    <div class="eyebrow">Why context is clinical</div>
+    <h2>Obesity is a metabolic condition.<br/>The history is the picture.</h2>
+    <div class="cols">
+      <div>
+        <div class="insight-box">
+          <h3>Hidden drivers from other prescribers</h3>
+          <p>Antipsychotics, corticosteroids, antidepressants, and insulin can all drive weight gain. If you don't know what the psychiatrist or GP prescribed, you're treating a symptom with the cause still running.</p>
+        </div>
+        <div class="insight-box">
+          <h3>Trends beat today's reading</h3>
+          <p>An HbA1c of 7.2 means one thing if it was 9.1 six months ago. It means something very different if it was 6.4. Without the trend, you're navigating blind.</p>
+        </div>
+        <div class="insight-box">
+          <h3>Prior referral context</h3>
+          <p>A previous bariatric consult may have noted a contraindication or psychological concern. Not having that note can mean repeating a referral pathway that already reached a dead end.</p>
+        </div>
+      </div>
+      <div>
+        <div class="insight-box">
+          <h3>The comorbidity cluster</h3>
+          <p>T2DM, hypertension, PCOS, NAFLD, and sleep apnea rarely come alone. The combination determines whether a GLP-1 is appropriate, which one, and at what dose.</p>
+        </div>
+        <div class="insight-box">
+          <h3>Post-bariatric complexity</h3>
+          <p>Post-surgical patients need specific monitoring — nutritional deficiencies, dumping syndrome, medication absorption changes. You need the surgical record, not just today's weight.</p>
+        </div>
+        <div class="insight-box">
+          <h3>Behavioural history</h3>
+          <p>What the patient has tried — and what they couldn't sustain — shapes what you recommend next. Prescribing the same approach that failed twice doesn't build trust.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. What Prakrit AI gives you -->
+  <section class="slide">
+    <div class="eyebrow">What it is</div>
+    <h2>A complete metabolic record —<br/>consented, organised, AI-read.</h2>
+    <div class="cols">
+      <p class="lead">
+        Families already use Prakrit AI to keep every member's medical records in one place —
+        documents, medications, conditions, lab results, and an AI that reads and explains them.
+        When your patient stores their full health history there, you get the complete
+        metabolic picture the moment they share a code with you.
+      </p>
+      <p class="lead">
+        No GP referral attachment to chase. No discharge summary buried in email.
+        The patient shares what they already have — organised into a record
+        you can actually use. <strong style="color:var(--green-800);">One code.
+        Thirty seconds. The whole story.</strong>
+      </p>
+    </div>
+    <div class="badge-row">
+      <span class="pill">⚡ Open in 30 seconds</span>
+      <span class="pill">🔒 Patient-consented</span>
+      <span class="pill">🧩 No EMR integration</span>
+      <span class="pill">🏥 Works across hospitals</span>
+      <span class="pill">💸 Free to start</span>
+    </div>
+  </section>
+
+  <!-- 5. What you see -->
+  <section class="slide">
+    <div class="eyebrow">What you see</div>
+    <h2>The whole metabolic record,<br/>organised for a consult.</h2>
+    <div class="cols-3">
+      <div class="card"><span class="ico">📄</span><h3>Referral & GP letters</h3><p>GP notes, specialist referrals, discharge summaries — dated and retrievable.</p></div>
+      <div class="card"><span class="ico">💊</span><h3>Full medication list</h3><p>Current and past medications from all doctors — including those that affect weight.</p></div>
+      <div class="card"><span class="ico">🩸</span><h3>Metabolic lab trends</h3><p>HbA1c, lipids, thyroid, liver enzymes, fasting insulin — tracked over time.</p></div>
+      <div class="card"><span class="ico">⚠️</span><h3>Comorbidity cluster</h3><p>T2DM, PCOS, NAFLD, hypertension, sleep apnea — flagged up front, not buried in notes.</p></div>
+      <div class="card"><span class="ico">🧠</span><h3>AI insights</h3><p>Patterns, drug interactions, and lab flags read across the patient's full record.</p></div>
+      <div class="card"><span class="ico">✨</span><h3>Generate on demand</h3><p>Run a fresh AI analysis during the consult — one click, no upload needed.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Coming soon -->
+  <section class="slide" style="background:#faf5ff;">
+    <div class="eyebrow" style="color:#5b21b6;">On the roadmap</div>
+    <h2 style="color:#3b0764;">Built for how metabolic<br/>medicine actually works.</h2>
+    <div class="cols-3" style="margin-top:.8rem;">
+      <div class="soon-card">
+        <span class="soon-tag">Coming soon</span>
+        <span class="ico">⚖️</span>
+        <h3>Weight trend chart</h3>
+        <p>Patient-logged weight plotted over months. See the arc — not the snapshot — before the patient has said a word.</p>
+      </div>
+      <div class="soon-card">
+        <span class="soon-tag">Coming soon</span>
+        <span class="ico">📊</span>
+        <h3>Metabolic health score</h3>
+        <p>Composite view of HbA1c, lipids, BP, BMI, and waist circumference — tracked over time so you see the direction, not just the number.</p>
+      </div>
+      <div class="soon-card">
+        <span class="soon-tag">Coming soon</span>
+        <span class="ico">🔗</span>
+        <h3>Comorbidity cluster view</h3>
+        <p>All related conditions and their corresponding lab markers in one coordinated panel — see the full metabolic picture without hunting through notes.</p>
+      </div>
+      <div class="soon-card">
+        <span class="soon-tag">Coming soon</span>
+        <span class="ico">🥗</span>
+        <h3>Intervention history</h3>
+        <p>A structured log of every diet, programme, and prior pharmacotherapy the patient has tried — what worked, what was stopped, and why.</p>
+      </div>
+      <div class="soon-card">
+        <span class="soon-tag">Coming soon</span>
+        <span class="ico">🔬</span>
+        <h3>Post-bariatric monitoring</h3>
+        <p>Tailored lab tracking for post-surgical patients — nutrient deficiencies, bone density, and metabolic markers flagged on specialty schedules.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How it works -->
+  <section class="slide">
+    <div class="eyebrow">How it works</div>
+    <h2>Three steps. No logins to anyone's systems.</h2>
+    <div style="margin-top:1rem;">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>The patient generates a share code</h3>
+          <p>In their Prakrit AI app they tap "Share with a doctor" and get a short code (e.g. <strong>PRK-7H2K-9F4Q</strong>). It's time-limited and for one person.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>You enter the code in your portal</h3>
+          <p>Sign in at the doctor portal, type the code, and the patient's full record opens instantly — no waiting, no chasing, no paper.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>You see the full picture — and can ask the AI</h3>
+          <p>Medications, labs, conditions, comorbidities, and AI insights. Run a fresh analysis on the spot — ask about drug interactions, flag gaps in labs, summarise the metabolic picture.</p>
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:1.05rem;margin-top:.5rem;">Ask your patient to download Prakrit AI and start building their record before their first appointment. They arrive with context. You skip the reconstruction phase entirely.</p>
+  </section>
+
+  <!-- 8. Consent & trust -->
+  <section class="slide" style="background:var(--green-50);">
+    <div class="eyebrow">Built on consent</div>
+    <h2>Access you can trust —<br/>and that protects you.</h2>
+    <div class="cols">
+      <ul class="feat">
+        <li><strong>Patient-initiated.</strong> You only ever see a record the patient deliberately shared with you.</li>
+        <li><strong>Time-limited.</strong> The share code expires quickly; access ends automatically.</li>
+        <li><strong>Revocable.</strong> The patient can withdraw access at any moment from their app.</li>
+        <li><strong>Fully logged.</strong> Every view and every AI run is recorded — the patient sees exactly who accessed what.</li>
+        <li><strong>No retention on your side.</strong> You're viewing their record, not downloading it into your system.</li>
+      </ul>
+      <div class="card">
+        <h3 style="margin-bottom:.6rem;">Why this matters for metabolic medicine</h3>
+        <p style="font-size:1.1rem;">
+          Weight and metabolic health are deeply personal.
+          Patients often haven't shared their full history with any single doctor.
+          A consent-first model means they feel in control — and that makes
+          them more likely to share the complete picture, including the records
+          they were embarrassed to bring up with their GP.
+          You get the real context. They retain the trust.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW. You are protected -->
+  <section class="slide" style="background:var(--green-800); color:#fff;">
+    <div class="eyebrow" style="color:var(--terra-100);">Your protection</div>
+    <h2 style="color:#fff;">You are protected.</h2>
+    <div class="cols">
+      <div>
+        <p style="color:rgba(255,255,255,.9); margin-bottom:1.4rem;">
+          prakrit.ai is a viewing tool, not a clinical instrument. When you access a patient's records through this platform, you are reviewing information they have chosen to share with you. You are not prescribing, diagnosing, or taking on clinical responsibility through the app.
+        </p>
+        <p style="color:rgba(255,255,255,.9);">
+          Your legal and professional obligations remain exactly where they have always been — in your direct relationship with your patient, governed by your registration and the applicable law. Nothing that happens on this platform changes that, adds to it, or creates new liability.
+        </p>
+      </div>
+      <ul class="feat" style="color:rgba(255,255,255,.85);">
+        <li><strong style="color:#fff;">Access is patient-initiated.</strong> The patient generates the share code — you never request or extract their data.</li>
+        <li><strong style="color:#fff;">Every access is logged.</strong> The patient can see what was viewed and when. Full transparency, both ways.</li>
+        <li><strong style="color:#fff;">Access expires automatically.</strong> You do not retain records after the visit. Nothing moves into your system.</li>
+        <li><strong style="color:#fff;">No liability via the platform.</strong> You cannot be held liable for actions taken or not taken based on information viewed here.</li>
+      </ul>
+    </div>
+    <div class="footnote" style="color:rgba(255,255,255,.6);">
+      <span>Consent-based. Time-limited. View-only.</span>
+      <span>You practise medicine — we just make sure you have the full picture before you do.</span>
+    </div>
+  </section>
+
+  <!-- 9. Getting started -->
+  <section class="slide" style="background:var(--terra-50);">
+    <div class="eyebrow">Getting started</div>
+    <h2>You can be set up today.</h2>
+    <div style="margin-top:.5rem;">
+      <div class="step"><div class="num" style="background:var(--terra);">1</div><div><h3>Register as a doctor</h3><p>Sign up with your name and medical registration number at the doctor portal. Takes under two minutes.</p></div></div>
+      <div class="step"><div class="num" style="background:var(--terra);">2</div><div><h3>Get verified</h3><p>Our team verifies your registration. This keeps the network trusted for patients sharing sensitive metabolic health records.</p></div></div>
+      <div class="step"><div class="num" style="background:var(--terra);">3</div><div><h3>Ask your next patient to share</h3><p>Direct them to download Prakrit AI and start uploading their records before the appointment. They arrive with a code. You start with context.</p></div></div>
+    </div>
+    <div class="badge-row" style="margin-top:1rem;">
+      <span class="pill">🇮🇳 India-first · DPDP-aligned</span>
+    </div>
+  </section>
+
+  <!-- 10. CTA -->
+  <section class="slide cta-slide">
+    <div class="logo-dot"><span class="mark">♥</span> Prakrit AI</div>
+    <div style="margin:auto 0;">
+      <div class="eyebrow" style="color:var(--terra-100);">Get started</div>
+      <h2>Give every metabolic consult<br/>the full picture.</h2>
+      <p class="lead" style="color:rgba(255,255,255,.92);max-width:50ch;">
+        Register, get verified, and start seeing your patients' complete,
+        consented health history — weight, labs, comorbidities, medications, all of it.
+      </p>
+      <span class="url">prakrit.ai/doctor</span>
+    </div>
+    <div class="footnote"><span>Prakrit AI · Your patient's health, in good hands.</span><span>Consent-based · Time-limited · Revocable · Logged</span></div>
+  </section>
+
+</div>
+
+<div class="counter" id="counter">1 / 10</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <button id="next" aria-label="Next slide">›</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  const counter = document.getElementById('counter');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

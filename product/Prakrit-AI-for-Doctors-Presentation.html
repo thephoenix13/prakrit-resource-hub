@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit AI for Doctors</title>
+<style>
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-700:#b83f1c; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --charcoal:#2e2a25; --muted:#6b655c; --white:#fff;
+    --hero:linear-gradient(135deg,#0d3b2e 0%,#1c6852 50%,#c85b2a 100%);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--charcoal); background:#1a1a1a;
+    -webkit-font-smoothing:antialiased;
+  }
+  .deck { height:100vh; overflow:hidden; }
+  .slide {
+    display:none; height:100vh; width:100vw; padding:5vh 7vw;
+    flex-direction:column; justify-content:center; position:relative;
+    background:var(--sand); overflow:hidden;
+  }
+  .slide.active { display:flex; }
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.18em; font-size:.8rem; font-weight:700;
+    color:var(--terra); margin-bottom:1.2rem;
+  }
+  h1 { font-size:4rem; line-height:1.05; font-weight:800; color:var(--green-800); letter-spacing:-.02em; }
+  h2 { font-size:2.7rem; line-height:1.1; font-weight:800; color:var(--green-800); letter-spacing:-.01em; margin-bottom:1.5rem; }
+  h3 { font-size:1.25rem; font-weight:700; color:var(--green-700); }
+  p { font-size:1.25rem; line-height:1.6; color:var(--charcoal); max-width:60ch; }
+  p.lead { font-size:1.5rem; color:var(--muted); }
+  .muted { color:var(--muted); }
+  .pill {
+    display:inline-flex; align-items:center; gap:.5rem; background:var(--green-50);
+    color:var(--green-700); border:1px solid var(--green-100); border-radius:999px;
+    padding:.4rem 1rem; font-size:.95rem; font-weight:600;
+  }
+  /* Title slide */
+  .title-slide { background:var(--hero); color:var(--white); }
+  .title-slide h1 { color:var(--white); font-size:4.6rem; }
+  .title-slide .eyebrow { color:var(--terra-100); }
+  .title-slide p { color:rgba(255,255,255,.9); }
+  .logo-dot { display:inline-flex; align-items:center; gap:.6rem; font-weight:800; font-size:1.3rem; color:#fff; margin-bottom:auto; }
+  .logo-dot .mark { width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--green-800);font-size:1.1rem; }
+  /* layout helpers */
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:start; }
+  .cols-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:1rem; }
+  .card {
+    background:var(--white); border:1px solid #e8e3da; border-radius:16px; padding:1.6rem 1.5rem;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .card .ico { font-size:1.8rem; margin-bottom:.7rem; display:block; }
+  .card h3 { margin-bottom:.45rem; }
+  .card p { font-size:1.05rem; color:var(--muted); }
+  .step { display:flex; gap:1.2rem; align-items:flex-start; margin-bottom:1.4rem; }
+  .step .num {
+    flex:none; width:48px;height:48px;border-radius:50%; background:var(--green-800); color:#fff;
+    display:grid; place-items:center; font-weight:800; font-size:1.3rem;
+  }
+  .step h3 { margin-bottom:.2rem; }
+  .step p { font-size:1.1rem; color:var(--muted); }
+  ul.feat { list-style:none; margin-top:.5rem; }
+  ul.feat li { font-size:1.2rem; padding:.55rem 0 .55rem 2rem; position:relative; color:var(--charcoal); }
+  ul.feat li::before { content:"✓"; position:absolute; left:0; color:var(--green-400); font-weight:800; }
+  .quote { font-size:2rem; line-height:1.35; font-weight:600; color:var(--green-800); max-width:24ch; }
+  .badge-row { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.5rem; }
+  .cta-slide { background:var(--green-800); color:#fff; align-items:flex-start; }
+  .cta-slide h2 { color:#fff; }
+  .cta-slide p { color:rgba(255,255,255,.9); }
+  .url {
+    display:inline-block; margin-top:1.5rem; background:#fff; color:var(--green-800);
+    font-weight:800; font-size:1.4rem; padding:.8rem 1.6rem; border-radius:12px; font-family:ui-monospace,monospace;
+  }
+  .footnote { position:absolute; bottom:3vh; left:7vw; right:7vw; font-size:.8rem; color:var(--muted); display:flex; justify-content:space-between; }
+  .title-slide .footnote, .cta-slide .footnote { color:rgba(255,255,255,.7); }
+  /* nav */
+  .nav { position:fixed; bottom:18px; right:22px; display:flex; gap:8px; z-index:50; }
+  .nav button { background:rgba(255,255,255,.85); border:1px solid #ccc; border-radius:8px; width:38px;height:38px; font-size:1.1rem; cursor:pointer; }
+  .counter { position:fixed; bottom:24px; left:22px; color:rgba(255,255,255,.6); font-size:.85rem; z-index:50; mix-blend-mode:difference; }
+  @media print {
+    body { background:#fff; }
+    .deck { height:auto; overflow:visible; }
+    .slide { display:flex !important; page-break-after:always; height:100vh; }
+    .nav,.counter { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1. Title -->
+  <section class="slide title-slide active">
+    <div class="logo-dot"><span class="mark">♥</span> Prakrit AI</div>
+    <div style="margin:auto 0;">
+      <div class="eyebrow">For Doctors</div>
+      <h1>The full patient story,<br/>the moment you need it.</h1>
+      <p class="lead" style="margin-top:1.5rem;max-width:52ch;">
+        Your patient's complete health history — records, medications, allergies and AI-read insights —
+        shared with you in seconds, with their consent.
+      </p>
+    </div>
+    <div class="footnote"><span>Prakrit AI · Family Health Intelligence</span><span>prakrit.ai/doctor</span></div>
+  </section>
+
+  <!-- 2. The problem -->
+  <section class="slide">
+    <div class="eyebrow">The problem</div>
+    <h2>Most patients arrive with no history.</h2>
+    <div class="cols">
+      <p class="lead">
+        A new patient sits down. You have ten minutes — and almost no context.
+        Old reports are on paper, buried in email, or sitting on a phone.
+        Medications are recalled from memory. Allergies get missed.
+      </p>
+      <div>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>What you're working without</h3>
+          <ul class="feat" style="margin-top:.3rem;">
+            <li>Past lab reports and how values are trending</li>
+            <li>The patient's current medications and doses</li>
+            <li>Known allergies and chronic conditions</li>
+            <li>What another doctor already advised</li>
+          </ul>
+        </div>
+        <p class="muted" style="font-size:1.05rem;">The information exists. It just isn't in the room with you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What it is -->
+  <section class="slide">
+    <div class="eyebrow">What it is</div>
+    <h2>Prakrit AI puts it in the room.</h2>
+    <div class="cols">
+      <p class="lead">
+        Families already use Prakrit AI to keep every member's medical records in one place —
+        documents, medications, conditions, allergies, and an AI that reads and explains them.
+      </p>
+      <p class="lead">
+        <strong style="color:var(--green-800)">For doctors,</strong> that organised history becomes a record you can open
+        in seconds — only when the patient chooses to share it with you. No integration, no setup,
+        no access to anything the patient hasn't handed you.
+      </p>
+    </div>
+    <div class="badge-row">
+      <span class="pill">⚡ Works in 30 seconds</span>
+      <span class="pill">🔒 Patient-consented</span>
+      <span class="pill">🧩 No integration required</span>
+      <span class="pill">💸 Free to start</span>
+    </div>
+  </section>
+
+  <!-- 4. How it works -->
+  <section class="slide">
+    <div class="eyebrow">How it works</div>
+    <h2>Three steps. No logins to anyone's systems.</h2>
+    <div style="margin-top:1rem;">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>The patient generates a share code</h3>
+          <p>In their Prakrit AI app they tap "Share with a doctor" and get a short code (e.g. <strong>PRK-7H2K-9F4Q</strong>). It's time-limited and for one person.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>You enter the code in your portal</h3>
+          <p>Sign in at the doctor portal, type the code, and the patient's record opens instantly.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>You see the full picture — and can ask the AI</h3>
+          <p>History, medications, allergies, conditions, timeline, and existing AI insights. Generate fresh insights on the spot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. What you get -->
+  <section class="slide">
+    <div class="eyebrow">What you see</div>
+    <h2>The whole record, organised for a consult.</h2>
+    <div class="cols-3">
+      <div class="card"><span class="ico">📄</span><h3>Documents</h3><p>Lab reports, prescriptions and scans, dated and typed.</p></div>
+      <div class="card"><span class="ico">💊</span><h3>Medications</h3><p>Current and past medicines with dosage and frequency.</p></div>
+      <div class="card"><span class="ico">⚠️</span><h3>Allergies & conditions</h3><p>Flagged up front so nothing critical is missed.</p></div>
+      <div class="card"><span class="ico">🕒</span><h3>Health timeline</h3><p>Visits, tests and prescriptions in chronological order.</p></div>
+      <div class="card"><span class="ico">🧠</span><h3>AI insights</h3><p>Trends and risks read across the patient's own data.</p></div>
+      <div class="card"><span class="ico">✨</span><h3>Generate on demand</h3><p>Run a fresh AI analysis during the consult, in one click.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Consent & trust -->
+  <section class="slide" style="background:var(--green-50);">
+    <div class="eyebrow">Built on consent</div>
+    <h2>Access you can trust — and that protects you.</h2>
+    <div class="cols">
+      <ul class="feat">
+        <li><strong>Patient-initiated.</strong> You only ever see a record the patient deliberately shared.</li>
+        <li><strong>Time-limited.</strong> The code expires quickly; access ends automatically.</li>
+        <li><strong>Revocable.</strong> The patient can withdraw access at any moment.</li>
+        <li><strong>Fully logged.</strong> Every view and AI run is recorded for the patient to see.</li>
+      </ul>
+      <div class="card">
+        <h3 style="margin-bottom:.6rem;">Why this matters for you</h3>
+        <p style="font-size:1.1rem;">
+          Clear, recorded, patient-given consent means you're working with information you're meant to have —
+          a cleaner footing than a forwarded PDF or a screenshot on a phone. The patient stays in control of their data,
+          and you get the context you need to decide well.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. You are protected -->
+  <section class="slide" style="background:var(--green-800); color:#fff;">
+    <div class="eyebrow" style="color:var(--terra-100);">Your protection</div>
+    <h2 style="color:#fff;">You are protected.</h2>
+    <div class="cols">
+      <div>
+        <p style="color:rgba(255,255,255,.9); margin-bottom:1.4rem;">
+          prakrit.ai is a viewing tool, not a clinical instrument. When you access a patient's records through this platform, you are reviewing information they have chosen to share with you. You are not prescribing, diagnosing, or taking on clinical responsibility through the app.
+        </p>
+        <p style="color:rgba(255,255,255,.9);">
+          Your legal and professional obligations remain exactly where they have always been — in your direct relationship with your patient, governed by your registration and the applicable law. Nothing that happens on this platform changes that, adds to it, or creates new liability.
+        </p>
+      </div>
+      <ul class="feat" style="color:rgba(255,255,255,.85);">
+        <li><strong style="color:#fff;">Access is patient-initiated.</strong> The patient generates the share code — you never request or extract their data.</li>
+        <li><strong style="color:#fff;">Every access is logged.</strong> The patient can see what was viewed and when. Full transparency, both ways.</li>
+        <li><strong style="color:#fff;">Access expires automatically.</strong> You do not retain records after the visit. Nothing moves into your system.</li>
+        <li><strong style="color:#fff;">No liability via the platform.</strong> You cannot be held liable for actions taken or not taken based on information viewed here.</li>
+      </ul>
+    </div>
+    <div class="footnote" style="color:rgba(255,255,255,.6);">
+      <span>Consent-based. Time-limited. View-only.</span>
+      <span>You practise medicine — we just make sure you have the full picture before you do.</span>
+    </div>
+  </section>
+
+  <!-- 8. Why doctors -->
+  <section class="slide">
+    <div class="eyebrow">Why doctors use it</div>
+    <h2>Better decisions, in less time.</h2>
+    <div class="cols-3">
+      <div class="card"><span class="ico">⏱️</span><h3>Save consult time</h3><p>Stop reconstructing history from scratch every visit.</p></div>
+      <div class="card"><span class="ico">🎯</span><h3>Fewer blind spots</h3><p>Allergies, interactions and trends are visible up front.</p></div>
+      <div class="card"><span class="ico">🔌</span><h3>Zero IT lift</h3><p>No EMR integration, no procurement, no install — just sign in.</p></div>
+      <div class="card"><span class="ico">🔁</span><h3>Continuity of care</h3><p>See what's changed since the last report or visit.</p></div>
+      <div class="card"><span class="ico">🗣️</span><h3>Plain-language data</h3><p>The AI surfaces what's notable so you scan, not dig.</p></div>
+      <div class="card"><span class="ico">📱</span><h3>Patient-friendly</h3><p>Sharing happens on WhatsApp-era tools your patients already use.</p></div>
+    </div>
+  </section>
+
+  <!-- 8. Getting started -->
+  <section class="slide" style="background:var(--terra-50);">
+    <div class="eyebrow">Getting started</div>
+    <h2>You can be set up today.</h2>
+    <div style="margin-top:.5rem;">
+      <div class="step"><div class="num" style="background:var(--terra);">1</div><div><h3>Register as a doctor</h3><p>Sign up with your name and medical registration number at the doctor portal.</p></div></div>
+      <div class="step"><div class="num" style="background:var(--terra);">2</div><div><h3>Get verified</h3><p>Our team verifies your registration. Verification keeps the network trusted for patients.</p></div></div>
+      <div class="step"><div class="num" style="background:var(--terra);">3</div><div><h3>Start accepting share codes</h3><p>Ask a patient to generate a code — and open their record in seconds.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 9. CTA -->
+  <section class="slide cta-slide">
+    <div class="logo-dot"><span class="mark">♥</span> Prakrit AI</div>
+    <div style="margin:auto 0;">
+      <div class="eyebrow" style="color:var(--terra-100);">Get started</div>
+      <h2>Give every consult the full story.</h2>
+      <p class="lead" style="color:rgba(255,255,255,.92);max-width:48ch;">
+        Register, get verified, and start seeing your patients' complete, consented health history today.
+      </p>
+      <span class="url">prakrit.ai/doctor</span>
+    </div>
+    <div class="footnote"><span>Prakrit AI · Your patient's health, in good hands.</span><span>Consent-based · Time-limited · Revocable · Logged</span></div>
+  </section>
+
+</div>
+
+<div class="counter" id="counter">1 / 9</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <button id="next" aria-label="Next slide">›</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  const counter = document.getElementById('counter');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>
