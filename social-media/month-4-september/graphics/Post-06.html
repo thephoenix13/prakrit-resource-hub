@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post 6 — Midnight Reports (11:42pm pull quote)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-deep: #0a3026;
+    --terracotta: #c85b2a;
+    --sand: #f6f4f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    padding: 100px;
+    position: relative;
+    background: var(--forest-deep);
+    color: var(--sand);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(246,244,240,0.07) 1px, transparent 2px),
+      radial-gradient(circle at 78% 8%, rgba(246,244,240,0.05) 1px, transparent 2px),
+      radial-gradient(circle at 88% 64%, rgba(246,244,240,0.06) 1px, transparent 2px),
+      radial-gradient(circle at 22% 78%, rgba(246,244,240,0.05) 1px, transparent 2px),
+      radial-gradient(circle at 55% 32%, rgba(246,244,240,0.04) 1px, transparent 2px);
+    pointer-events: none;
+  }
+
+  .top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .series-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terracotta);
+    margin-top: 16px;
+  }
+
+  .timestamp {
+    font-family: 'DM Serif Display', serif;
+    font-size: 128px;
+    line-height: 1;
+    color: var(--terracotta);
+    letter-spacing: -2px;
+    text-align: right;
+  }
+
+  .timestamp .meridiem {
+    font-size: 56px;
+    margin-left: 8px;
+    opacity: 0.85;
+  }
+
+  .body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 40px;
+    margin-bottom: 20px;
+  }
+
+  h1.quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 68px;
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    max-width: 900px;
+  }
+
+  .source-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--sand);
+    opacity: 0.7;
+  }
+
+  .footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .brand-mark {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  .brand-mark .dot { color: var(--terracotta); margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="stars"></div>
+
+  <div class="top">
+    <div class="series-label">Midnight Reports</div>
+    <div class="timestamp">11:42<span class="meridiem">PM</span></div>
+  </div>
+
+  <div class="body">
+    <h1 class="quote">Documents, Medications, Timeline, Reminders — four features in four minutes, without switching screens once.</h1>
+    <div class="source-label">Hyderabad · A daughter, prepping for tomorrow</div>
+  </div>
+
+  <div class="footer">
+    <div class="brand-mark"><span class="dot">●</span>Prakrit AI</div>
+    <div></div>
+  </div>
+</div>
+
+</body>
+</html>

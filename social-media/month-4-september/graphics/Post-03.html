@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post 3 — Build Log: The Timeline (diagram)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-deep: #0a3026;
+    --terracotta: #c85b2a;
+    --sand: #f6f4f0;
+    --sand-warm: #efebe2;
+    --forest-soft: #1a4a3c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    padding: 90px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .slide-sand { background: var(--sand); color: var(--forest); }
+
+  .label-top {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+
+  .label-top .sep { color: var(--forest); opacity: 0.4; margin: 0 10px; }
+
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 36px;
+  }
+
+  .sources {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .dgm-box {
+    background: white;
+    border: 2px solid var(--forest);
+    border-radius: 14px;
+    padding: 20px 26px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--forest);
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 6px 0 rgba(13,59,46,0.08);
+  }
+
+  .dgm-command {
+    background: var(--forest);
+    color: var(--sand);
+    border: 2px solid var(--forest);
+    border-radius: 14px;
+    padding: 22px 36px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    text-align: center;
+    min-width: 460px;
+    margin: 0 auto;
+  }
+
+  .dgm-arrow-down {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 0.8;
+    color: var(--terracotta);
+    text-align: center;
+  }
+
+  .timeline-ribbon {
+    background: var(--terracotta);
+    color: var(--sand);
+    border-radius: 14px;
+    padding: 24px 36px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 520px;
+    margin: 0 auto;
+  }
+
+  .caption {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    text-align: center;
+    color: var(--forest);
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .brand-mark {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  .brand-mark .dot { color: var(--terracotta); margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="slide slide-sand">
+  <div class="label-top">
+    Build Log <span class="sep">·</span> The Timeline
+  </div>
+
+  <div class="body">
+    <div class="sources">
+      <div class="dgm-box">Lab report</div>
+      <div class="dgm-box">Prescription</div>
+      <div class="dgm-box">Med tracker</div>
+      <div class="dgm-box">Conversation</div>
+    </div>
+    <div class="dgm-arrow-down">↓</div>
+    <div class="dgm-command">Canonical event</div>
+    <div class="dgm-arrow-down">↓</div>
+    <div class="timeline-ribbon">One per-member Timeline</div>
+
+    <div class="caption">4 sources. One chronology.</div>
+  </div>
+
+  <div class="footer">
+    <div class="brand-mark"><span class="dot">●</span>Prakrit AI</div>
+    <div></div>
+  </div>
+</div>
+
+</body>
+</html>

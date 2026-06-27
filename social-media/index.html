@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prakrit AI — 6-Month Social Media Plan · Master Index</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-deep: #0a3026;
+    --terracotta: #c85b2a;
+    --sand: #f6f4f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--forest);
+    color: var(--sand);
+    padding: 100px 60px 80px;
+  }
+  .hero-wrap { max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow .dot {
+    color: var(--terracotta);
+    margin-right: 10px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 88px;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  .hero p {
+    font-size: 22px;
+    line-height: 1.5;
+    max-width: 760px;
+    opacity: 0.9;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(246, 244, 240, 0.2);
+  }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 72px;
+    color: var(--terracotta);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 8px;
+  }
+
+  /* Main body */
+  main { max-width: 1100px; margin: 0 auto; padding: 80px 60px; }
+
+  /* Section title */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+  .section-desc {
+    font-size: 17px;
+    line-height: 1.6;
+    opacity: 0.75;
+    margin-bottom: 48px;
+    max-width: 720px;
+  }
+
+  /* Month cards */
+  .months {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .month-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    align-items: center;
+    gap: 40px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(13, 59, 46, 0.08);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    position: relative;
+  }
+  .month-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(13, 59, 46, 0.12);
+    border-color: rgba(200, 91, 42, 0.4);
+  }
+
+  .month-num {
+    font-family: 'DM Serif Display', serif;
+    color: var(--terracotta);
+    line-height: 1;
+  }
+  .month-num .label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--forest);
+    opacity: 0.5;
+    display: block;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .month-num .number {
+    font-size: 92px;
+  }
+  .month-num .month-name {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    color: var(--forest);
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+
+  .month-body { padding-right: 20px; }
+  .month-theme {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .month-tagline {
+    font-size: 15px;
+    line-height: 1.5;
+    opacity: 0.75;
+    margin-bottom: 16px;
+  }
+  .month-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: var(--forest);
+    opacity: 0.55;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .month-meta .dot {
+    color: var(--terracotta);
+    opacity: 1;
+  }
+
+  .month-arrow {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    color: var(--terracotta);
+    opacity: 0.5;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .month-card:hover .month-arrow {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  /* Highlight launch month */
+  .month-card.launch {
+    background: var(--forest);
+    color: var(--sand);
+    border-color: var(--terracotta);
+  }
+  .month-card.launch .month-num .label { color: var(--sand); opacity: 0.5; }
+  .month-card.launch .month-num .month-name { color: var(--sand); opacity: 0.7; }
+  .month-card.launch .month-meta { color: var(--sand); }
+  .month-card.launch .month-arrow { color: var(--terracotta); opacity: 0.9; }
+  .month-card.launch .badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+
+  /* Series breakdown table */
+  .series-table {
+    margin-top: 96px;
+  }
+  .series-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .series-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    border-left: 4px solid var(--terracotta);
+  }
+  .series-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .series-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.75;
+    margin-bottom: 10px;
+  }
+  .series-card .stat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--terracotta);
+    font-weight: 500;
+  }
+
+  /* How to use */
+  .notes {
+    margin-top: 96px;
+    padding: 48px;
+    background: white;
+    border-radius: 16px;
+    border-left: 4px solid var(--terracotta);
+  }
+  .notes h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    margin-bottom: 24px;
+  }
+  .notes ul { list-style: none; padding-left: 0; }
+  .notes li {
+    padding: 12px 0 12px 28px;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .notes li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+  .notes code {
+    background: var(--sand);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .notes a {
+    color: var(--terracotta);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .notes a:hover { text-decoration: underline; }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding: 32px 60px 48px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--forest);
+    opacity: 0.5;
+  }
+  footer .dot { color: var(--terracotta); opacity: 1; }
+
+  @media (max-width: 720px) {
+    .month-card { grid-template-columns: 1fr; }
+    .month-arrow { display: none; }
+    .hero h1 { font-size: 56px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .series-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-wrap">
+    <div class="hero-eyebrow"><span class="dot">●</span>Prakrit AI · LinkedIn Social Media Plan</div>
+    <h1>Six months.<br>One Family CTO.</h1>
+    <p>The complete content arc — June through November 2026 — with publish-ready post drafts, full carousel and pull-quote graphics, and a per-month production system. Built around Shailesh's personal LinkedIn as the protagonist.</p>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Months</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">104</div>
+        <div class="hero-stat-label">Posts drafted</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">104</div>
+        <div class="hero-stat-label">Graphics built</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">~500</div>
+        <div class="hero-stat-label">Carousel slides</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <h2 class="section-title">The arc</h2>
+  <p class="section-desc">Each month carries a distinct theme that builds on the last. Click any card to open that month's full graphics index. Open the matching <code>posts.md</code> for full drafts.</p>
+
+  <div class="months">
+
+    <a class="month-card" href="month-1-june/graphics/index.html">
+      <div class="month-num">
+        <span class="label">Month One</span>
+        <span class="number">01</span>
+        <span class="month-name">June 2026</span>
+      </div>
+      <div class="month-body">
+        <div class="month-theme">The Family CTO</div>
+        <div class="month-tagline">Indian women as primary health managers. The thesis-establishing month. Sets up every series that follows.</div>
+        <div class="month-meta">
+          <span>16 posts</span>
+          <span class="dot">●</span>
+          <span>16 graphics</span>
+          <span class="dot">●</span>
+          <span>Anchor: "The Family CTO" Founder POV</span>
+        </div>
+      </div>
+      <div class="month-arrow">→</div>
+    </a>
+
+    <a class="month-card" href="month-2-july/graphics/index.html">
+      <div class="month-num">
+        <span class="label">Month Two</span>
+        <span class="number">02</span>
+        <span class="month-name">July 2026</span>
+      </div>
+      <div class="month-body">
+        <div class="month-theme">The Translation Problem</div>
+        <div class="month-tagline">India's health-literacy gap reframed as a systemic translation problem. Launches Lost in Translation and The Other Side of the Stethoscope.</div>
+        <div class="month-meta">
+          <span>16 posts</span>
+          <span class="dot">●</span>
+          <span>16 graphics</span>
+          <span class="dot">●</span>
+          <span>Anchor: "India has a translation problem, not a doctor problem"</span>
+        </div>
+      </div>
+      <div class="month-arrow">→</div>
+    </a>
+
+    <a class="month-card" href="month-3-august/graphics/index.html">
+      <div class="month-num">
+        <span class="label">Month Three</span>
+        <span class="number">03</span>
+        <span class="month-name">August 2026</span>
+      </div>
+      <div class="month-body">
+        <div class="month-theme">Inside the Conversations</div>
+        <div class="month-tagline">Radical transparency on what PrakritGPT gets asked. Data-to-claim posts on usage patterns and Indian health anxiety.</div>
+        <div class="month-meta">
+          <span>16 posts</span>
+          <span class="dot">●</span>
+          <span>16 graphics</span>
+          <span class="dot">●</span>
+          <span>Anchor: "We analyzed 10,000 PrakritGPT conversations"</span>
+        </div>
+      </div>
+      <div class="month-arrow">→</div>
+    </a>
+
+    <a class="month-card" href="month-4-september/graphics/index.html">
+      <div class="month-num">
+        <span class="label">Month Four</span>
+        <span class="number">04</span>
+        <span class="month-name">September 2026</span>
+      </div>
+      <div class="month-body">
+        <div class="month-theme">The Family Health OS</div>
+        <div class="month-tagline">Feature depth, framed as a connected operating system. Family Profiles + Documents + Medications + Timeline + Voice + WhatsApp = one OS.</div>
+        <div class="month-meta">
+          <span>18 posts</span>
+          <span class="dot">●</span>
+          <span>18 graphics</span>
+          <span class="dot">●</span>
+          <span>Anchor: Native voice-demo video</span>
+        </div>
+      </div>
+      <div class="month-arrow">→</div>
+    </a>
+
+    <a class="month-card launch" href="month-5-october/graphics/index.html">
+      <div class="badge">Launch peak</div>
+      <div class="month-num">
+        <span class="label">Month Five</span>
+        <span class="number">05</span>
+        <span class="month-name">October 2026</span>
+      </div>
+      <div class="month-body">
+        <div class="month-theme">WhatsApp Is the Clinic</div>
+        <div class="month-tagline">Production WhatsApp launch. The biggest content month of the year. Three distinct anchor posts — teaser, launch-day video, week-3 data drop.</div>
+        <div class="month-meta">
+          <span>22 posts</span>
+          <span class="dot">●</span>
+          <span>22 graphics</span>
+          <span class="dot">●</span>
+          <span>3 anchors</span>
+        </div>
+      </div>
+      <div class="month-arrow">→</div>
+    </a>
+
+    <a class="month-card" href="month-6-november/graphics/index.html">
+      <div class="month-num">
+        <span class="label">Month Six</span>
+        <span class="number">06</span>
+        <span class="month-name">November 2026</span>
+      </div>
+      <div class="month-body">
+        <div class="month-theme">The Health Stack India Deserves</div>
+        <div class="month-tagline">Year-end retrospective + 2027 forward-look. Founder voice consolidates six months into authority. Closes the women's hormone Decoded arc.</div>
+        <div class="month-meta">
+          <span>16 posts</span>
+          <span class="dot">●</span>
+          <span>16 graphics</span>
+          <span class="dot">●</span>
+          <span>Anchor: "Six months. We see the job."</span>
+        </div>
+      </div>
+      <div class="month-arrow">→</div>
+    </a>
+
+  </div>
+
+  <section class="series-table">
+    <h2 class="section-title">The series</h2>
+    <p class="section-desc">Eight recurring content franchises. Themes change month to month — the series don't. Their visual identity is consistent across all six months.</p>
+
+    <div class="series-grid">
+      <div class="series-card">
+        <h4>Decoded</h4>
+        <p>Weekly Tuesday carousel. One lab marker per week. The savable reference library.</p>
+        <div class="stat">24 markers across 6 months · 7-slide carousels</div>
+      </div>
+      <div class="series-card">
+        <h4>The Family CTO</h4>
+        <p>Caregiver thesis carousels. Real or composite caregiver stories and multi-feature workflows.</p>
+        <div class="stat">9 carousels across the year · profile + listicle layouts</div>
+      </div>
+      <div class="series-card">
+        <h4>Midnight Reports</h4>
+        <p>Monthly long-form. Real (anonymised) stories of PrakritGPT used in the hours when nothing else is open.</p>
+        <div class="stat">7 stories across 6 months · pull-quote graphics with timestamp</div>
+      </div>
+      <div class="series-card">
+        <h4>Build Log</h4>
+        <p>Weekly Wednesday. Build-in-public engineering posts. Diagrams and pull quotes.</p>
+        <div class="stat">~24 logs across the year · technical credibility flywheel</div>
+      </div>
+      <div class="series-card">
+        <h4>Ask PrakritGPT</h4>
+        <p>Biweekly (weekly in Oct). Real (anonymised) questions and data patterns from the assistant.</p>
+        <div class="stat">13 carousels · chat-bubble and big-stat layouts</div>
+      </div>
+      <div class="series-card">
+        <h4>Lost in Translation</h4>
+        <p>Monthly. One medical phrase decoded — what families hear vs. what doctors mean.</p>
+        <div class="stat">5 carousels · launches July, runs monthly through November</div>
+      </div>
+      <div class="series-card">
+        <h4>The Other Side of the Stethoscope</h4>
+        <p>Monthly native video. Practicing doctors on what families systematically misunderstand.</p>
+        <div class="stat">5 interview videos · launches July</div>
+      </div>
+      <div class="series-card">
+        <h4>Founder POV</h4>
+        <p>Weekly Monday opinion. Category-definition posts on Indian healthcare. The brand-authority engine.</p>
+        <div class="stat">~14 long-form posts across 6 months</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="notes">
+    <h3>How to use this</h3>
+    <ul>
+      <li><strong>Open the cards above</strong> to browse each month's graphics. Every month has its own index page with iframe-thumbnails of all carousels and single images.</li>
+      <li><strong>Open <code>posts.md</code></strong> in any month folder for the full publish-ready post drafts — every post has hook, body, CTA, hashtags, and production notes.</li>
+      <li><strong>The master plan</strong> lives at <a href="Prakrit-AI-Social-Media-Plan.md">Prakrit-AI-Social-Media-Plan.md</a>. Read this first if you're new to the system.</li>
+      <li><strong>To export a carousel as a LinkedIn Document post:</strong> Open the carousel file → Chrome → Print → "Save as PDF". Each slide becomes one page. Upload to LinkedIn directly.</li>
+      <li><strong>To screenshot single slides:</strong> Open the carousel, scroll to the slide, use Win+Shift+S (Windows), Cmd+Shift+4 (Mac), or any screenshot tool. Each slide is 1080×1080.</li>
+      <li><strong>Want PNG batch export?</strong> A Puppeteer or Playwright script (~30 lines) can convert every file. Just ask.</li>
+      <li><strong>Production caveats are non-negotiable:</strong> every post's production notes flag clinical-review needs, stats vetting, and composite-vs-real-user decisions. Don't ship anything that hasn't passed those checks.</li>
+      <li><strong>Forbidden topics — confirmed absent from all 110 files:</strong> Apollo 247, Gemini → Claude migration, Anthropic, "migration story" framing. All content uses generic provider/vendor language and infrastructure-only terms like "cutover" and "rollout."</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <span class="dot">●</span> Prakrit AI · Social Media Plan · June – November 2026
+</footer>
+
+</body>
+</html>

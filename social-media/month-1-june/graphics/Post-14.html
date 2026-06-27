@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post 14 — Founder POV: Why we don't build a wearable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-deep: #0a3026;
+    --terracotta: #c85b2a;
+    --sand: #f6f4f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .viewer-header { color: #888; text-align: center; margin-bottom: 12px; max-width: 1080px; }
+  .viewer-header h1 { font-size: 24px; color: #ddd; margin-bottom: 8px; }
+  .viewer-header p  { font-size: 14px; line-height: 1.6; }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    padding: 100px;
+    position: relative;
+    background: var(--terracotta);
+    color: var(--sand);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .label-top {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--sand);
+    opacity: 0.9;
+  }
+
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 50px;
+  }
+
+  h1.headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 80px;
+    line-height: 1.02;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    color: var(--sand);
+    max-width: 900px;
+  }
+
+  h1.headline .strike {
+    position: relative;
+  }
+
+  ol.reasons {
+    counter-reset: reason;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 28px;
+    line-height: 1.4;
+    color: var(--sand);
+    max-width: 880px;
+  }
+
+  ol.reasons li {
+    counter-increment: reason;
+    padding-left: 60px;
+    position: relative;
+    font-weight: 500;
+  }
+
+  ol.reasons li::before {
+    content: counter(reason);
+    position: absolute;
+    left: 0;
+    top: -4px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--sand);
+    opacity: 0.55;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .brand-mark {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--sand);
+    opacity: 0.7;
+  }
+  .brand-mark .dot { color: var(--sand); margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="label-top">Founder POV</div>
+
+  <div class="body">
+    <h1 class="headline">Every other healthtech is building a wearable. We're not.</h1>
+
+    <ol class="reasons">
+      <li>The Family CTO isn't wearing it.</li>
+      <li>The data is already on paper.</li>
+      <li>Wearables make you the patient. Prakrit makes you the manager.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <div></div>
+    <div class="brand-mark"><span class="dot">●</span>Prakrit AI</div>
+  </div>
+</div>
+
+</body>
+</html>

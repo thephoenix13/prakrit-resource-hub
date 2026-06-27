@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post 3 — Build Log: WhatsApp account linking (diagram)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-deep: #0a3026;
+    --terracotta: #c85b2a;
+    --sand: #f6f4f0;
+    --sand-warm: #efebe2;
+    --forest-soft: #1a4a3c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .viewer-header { color: #888; text-align: center; margin-bottom: 12px; max-width: 1080px; }
+  .viewer-header h1 { font-size: 24px; color: #ddd; margin-bottom: 8px; }
+  .viewer-header p  { font-size: 14px; line-height: 1.6; }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    padding: 90px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .slide-sand { background: var(--sand); color: var(--forest); }
+
+  .label-top {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+
+  .label-top .sep { color: var(--forest); opacity: 0.4; margin: 0 10px; }
+
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 60px;
+  }
+
+  .dgm-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    line-height: 1.1;
+    color: var(--forest);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .dgm-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .dgm-box {
+    background: white;
+    border: 2px solid var(--forest);
+    border-radius: 14px;
+    padding: 22px 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    color: var(--forest);
+    font-weight: 500;
+    text-align: center;
+    min-width: 380px;
+    box-shadow: 0 6px 0 rgba(13,59,46,0.08);
+  }
+
+  .dgm-box .icon {
+    margin-right: 10px;
+  }
+
+  .dgm-command {
+    background: var(--forest);
+    color: var(--sand);
+    border: 2px solid var(--forest);
+    border-radius: 14px;
+    padding: 22px 36px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    text-align: center;
+    min-width: 460px;
+  }
+
+  .dgm-arrow-down {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    line-height: 0.8;
+    color: var(--terracotta);
+    text-align: center;
+  }
+
+  .caption {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    text-align: center;
+    color: var(--forest);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .brand-mark {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  .brand-mark .dot { color: var(--terracotta); margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="slide slide-sand">
+  <div class="label-top">
+    Build Log <span class="sep">·</span> WhatsApp account linking
+  </div>
+
+  <div class="body">
+    <div class="dgm-row">
+      <div class="dgm-box"><span class="icon">📱</span>WhatsApp</div>
+      <div class="dgm-arrow-down">↓</div>
+      <div class="dgm-command">link your@email.com</div>
+      <div class="dgm-arrow-down">↓</div>
+      <div class="dgm-box">Webhook</div>
+      <div class="dgm-arrow-down">↓</div>
+      <div class="dgm-box">Linked Account</div>
+    </div>
+
+    <div class="caption">One message. Whole account paired.</div>
+  </div>
+
+  <div class="footer">
+    <div class="brand-mark"><span class="dot">●</span>Prakrit AI</div>
+    <div></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post 12 — Build Log: Voice pipeline (diagram + waveform)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-deep: #0a3026;
+    --terracotta: #c85b2a;
+    --sand: #f6f4f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .viewer-header { color: #888; text-align: center; margin-bottom: 12px; max-width: 1080px; }
+  .viewer-header h1 { font-size: 24px; color: #ddd; margin-bottom: 8px; }
+  .viewer-header p  { font-size: 14px; line-height: 1.6; }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    padding: 80px 90px;
+    position: relative;
+    background: var(--sand);
+    color: var(--forest);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .label-top {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+  .label-top .sep { color: var(--forest); opacity: 0.4; margin: 0 10px; }
+
+  /* Waveform bars across the top */
+  .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    height: 56px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+  }
+
+  .wave-bar {
+    flex: 1;
+    background: var(--terracotta);
+    border-radius: 2px;
+    opacity: 0.85;
+  }
+
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .dgm-step {
+    background: white;
+    border: 2px solid var(--forest);
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    color: var(--forest);
+    font-weight: 500;
+    text-align: center;
+    min-width: 540px;
+    box-shadow: 0 4px 0 rgba(13,59,46,0.08);
+  }
+
+  .dgm-step .meta {
+    color: var(--terracotta);
+    font-size: 17px;
+  }
+
+  .dgm-arrow {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    line-height: 0.8;
+    color: var(--terracotta);
+    text-align: center;
+  }
+
+  .callout {
+    font-family: 'DM Serif Display', serif;
+    font-size: 78px;
+    line-height: 1;
+    color: var(--terracotta);
+    text-align: center;
+    margin-top: 14px;
+    letter-spacing: -1px;
+  }
+
+  .callout-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--forest);
+    opacity: 0.7;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .brand-mark {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+  .brand-mark .dot { color: var(--terracotta); margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div>
+    <div class="label-top">
+      Build Log <span class="sep">·</span> Voice pipeline
+    </div>
+
+    <div class="waveform" id="wave">
+      <!-- bars generated below -->
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="dgm-step">Microphone <span class="meta">(44.1 kHz Float32)</span></div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-step">Resample to 24 kHz</div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-step">Convert to PCM16</div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-step">WebSocket</div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-step">OpenAI Realtime</div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-step">Browser playback</div>
+
+    <div>
+      <div class="callout">~60ms round-trip</div>
+      <div class="callout-label">In good conditions</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand-mark"><span class="dot">●</span>Prakrit AI</div>
+    <div></div>
+  </div>
+</div>
+
+<script>
+  // Generate 80 waveform bars with pseudo-random heights — pre-baked pattern so it's reproducible
+  (function () {
+    var wave = document.getElementById('wave');
+    if (!wave) return;
+    var heights = [22, 38, 14, 46, 28, 52, 18, 34, 42, 24, 16, 48, 30, 12, 40, 26, 50, 20, 36, 32,
+                   18, 44, 28, 12, 38, 22, 46, 30, 16, 42, 24, 50, 14, 34, 28, 40, 20, 36, 26, 48,
+                   32, 14, 42, 24, 38, 18, 46, 30, 22, 36, 16, 50, 28, 12, 44, 32, 20, 40, 26, 48,
+                   18, 34, 22, 38, 30, 14, 44, 24, 40, 28, 16, 42, 32, 20, 36, 26, 50, 18, 34, 22];
+    var html = '';
+    heights.forEach(function (h) {
+      html += '<div class="wave-bar" style="height:' + h + 'px"></div>';
+    });
+    wave.innerHTML = html;
+  })();
+</script>
+
+</body>
+</html>

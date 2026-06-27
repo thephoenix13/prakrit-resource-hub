@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post 8 — Build Log: Family context injection (diagram)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-deep: #0a3026;
+    --terracotta: #c85b2a;
+    --sand: #f6f4f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .viewer-header { color: #888; text-align: center; margin-bottom: 12px; max-width: 1080px; }
+  .viewer-header h1 { font-size: 24px; color: #ddd; margin-bottom: 8px; }
+  .viewer-header p  { font-size: 14px; line-height: 1.6; }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    padding: 70px 90px;
+    position: relative;
+    background: var(--sand);
+    color: var(--forest);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .label-top {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+  .label-top .sep { color: var(--forest); opacity: 0.4; margin: 0 10px; }
+
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .dgm-step {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--forest);
+    text-align: center;
+    padding: 14px 24px;
+    font-weight: 500;
+  }
+
+  .dgm-arrow {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    line-height: 0.8;
+    color: var(--terracotta);
+    text-align: center;
+  }
+
+  .dgm-context-box {
+    background: white;
+    border: 2px solid var(--forest);
+    border-radius: 14px;
+    padding: 26px 36px;
+    width: 540px;
+    box-shadow: 0 6px 0 rgba(13,59,46,0.08);
+  }
+
+  .dgm-context-box .title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--forest);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .dgm-context-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dgm-context-box li {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    color: var(--forest);
+    padding-left: 24px;
+    position: relative;
+  }
+
+  .dgm-context-box li::before {
+    content: '●';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--terracotta);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .dgm-final {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--forest);
+    font-style: italic;
+    text-align: center;
+    padding: 14px 24px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .brand-mark {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+  .brand-mark .dot { color: var(--terracotta); margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="label-top">
+    Build Log <span class="sep">·</span> Family context injection
+  </div>
+
+  <div class="body">
+    <div class="dgm-step">Inbound message</div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-step">Look up linked account</div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-context-box">
+      <div class="title">Assemble live context:</div>
+      <ul>
+        <li>Family members</li>
+        <li>Active medications</li>
+        <li>Conditions, allergies</li>
+        <li>Last 10 documents</li>
+        <li>Emergency contacts</li>
+      </ul>
+    </div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-step">Inject into system prompt</div>
+    <div class="dgm-arrow">↓</div>
+    <div class="dgm-final">AI sees the whole family</div>
+  </div>
+
+  <div class="footer">
+    <div class="brand-mark"><span class="dot">●</span>Prakrit AI</div>
+    <div></div>
+  </div>
+</div>
+
+</body>
+</html>

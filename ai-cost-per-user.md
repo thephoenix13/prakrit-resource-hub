@@ -75,11 +75,21 @@
 
 ## Scale Projections (Patient AI Cost)
 
+### With Voice (blended $8.55/user)
+
 | Active Patients | Monthly AI Cost |
 |---|---|
 | 4,087 (current organic) | ~$34,900 |
 | 10,000 | ~$85,500 |
 | 55,000 (full pre-reg base) | ~$470,000 |
+
+### Without Voice — Claude Only (blended $0.90/user)
+
+| Active Patients | Monthly AI Cost |
+|---|---|
+| 4,087 (current organic) | ~$3,700 |
+| 10,000 | ~$9,000 |
+| 55,000 (full pre-reg base) | ~$49,500 |
 
 ---
 

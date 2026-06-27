@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post 10 — Founder POV: Mental load (pull quote)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-deep: #0a3026;
+    --terracotta: #c85b2a;
+    --sand: #f6f4f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .viewer-header { color: #888; text-align: center; margin-bottom: 12px; max-width: 1080px; }
+  .viewer-header h1 { font-size: 24px; color: #ddd; margin-bottom: 8px; }
+  .viewer-header p  { font-size: 14px; line-height: 1.6; }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    padding: 100px;
+    position: relative;
+    background: var(--forest);
+    color: var(--sand);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Tab strip at the top — "open tabs" visual */
+  .tab-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    display: flex;
+    gap: 6px;
+    padding: 0 20px;
+    align-items: flex-end;
+  }
+
+  .tab {
+    width: 28px;
+    height: 14px;
+    background: var(--terracotta);
+    border-radius: 3px 3px 0 0;
+    opacity: 0.55;
+  }
+  .tab:nth-child(odd)   { height: 16px; opacity: 0.65; }
+  .tab:nth-child(3n)    { height: 12px; opacity: 0.45; }
+  .tab:nth-child(5n)    { height: 18px; opacity: 0.75; }
+  .tab:nth-child(7n)    { height: 11px; opacity: 0.4; }
+  .tab:nth-child(11n)   { height: 20px; opacity: 0.85; }
+
+  /* Bottom mirrored strip */
+  .tab-strip-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    display: flex;
+    gap: 6px;
+    padding: 0 20px;
+    align-items: flex-start;
+  }
+
+  .tab-strip-bottom .tab {
+    border-radius: 0 0 3px 3px;
+  }
+
+  .label-top {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--terracotta);
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 36px;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1.headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 88px;
+    line-height: 1.02;
+    font-weight: 400;
+    letter-spacing: -1px;
+    max-width: 960px;
+  }
+
+  .subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 32px;
+    line-height: 1.35;
+    color: var(--sand);
+    opacity: 0.85;
+    max-width: 800px;
+  }
+
+  .subtitle .accent { color: var(--terracotta); font-weight: 500; }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 20px;
+  }
+
+  .brand-mark {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+  .brand-mark .dot { color: var(--terracotta); margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <!-- Top "open tabs" strip — 30 tabs -->
+  <div class="tab-strip">
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+  </div>
+
+  <div class="label-top">Founder POV</div>
+
+  <div class="body">
+    <h1 class="headline">Mental load isn't a feeling. It's an open-tab problem.</h1>
+    <p class="subtitle">And it's <span class="accent">the most under-engineered problem</span> in Indian healthcare.</p>
+  </div>
+
+  <div class="footer">
+    <div class="brand-mark"><span class="dot">●</span>Prakrit AI</div>
+    <div></div>
+  </div>
+
+  <!-- Bottom mirrored strip -->
+  <div class="tab-strip-bottom">
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+    <div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div><div class="tab"></div>
+  </div>
+</div>
+
+</body>
+</html>

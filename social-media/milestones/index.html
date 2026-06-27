@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Milestones — Graphics Index — Prakrit AI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root { --forest:#0d3b2e; --terracotta:#c85b2a; --sand:#f6f4f0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--sand); color:var(--forest); padding:80px 60px; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  header h1 { font-family:'DM Serif Display',serif; font-size:64px; line-height:1.05; margin-bottom:16px; }
+  header p { font-size:20px; line-height:1.5; max-width:760px; opacity:.85; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:24px; margin-top:48px; }
+  .card { background:white; border-radius:12px; overflow:hidden; border:1px solid rgba(13,59,46,.1); transition:transform .15s ease, box-shadow .15s ease; text-decoration:none; color:inherit; display:block; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(13,59,46,.12); }
+  .card-img-wrap { width:100%; aspect-ratio:1/1; overflow:hidden; background:var(--forest); }
+  .card-img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card-body { padding:18px 22px; border-top:1px solid rgba(13,59,46,.08); }
+  .card-tag { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--terracotta); font-weight:600; }
+  .card-title { font-family:'DM Serif Display',serif; font-size:22px; line-height:1.2; margin-top:4px; margin-bottom:4px; }
+  .card-meta { font-size:13px; opacity:.6; }
+  .notes { margin-top:64px; padding:40px; background:white; border-radius:12px; border-left:4px solid var(--terracotta); }
+  .notes h3 { font-family:'DM Serif Display',serif; font-size:26px; margin-bottom:16px; }
+  .notes ul { list-style:none; padding-left:0; }
+  .notes li { padding:8px 0 8px 24px; position:relative; font-size:15px; line-height:1.6; }
+  .notes li::before { content:'→'; position:absolute; left:0; color:var(--terracotta); font-weight:600; }
+  .notes code { background:var(--sand); padding:2px 8px; border-radius:4px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Milestones — Graphics</h1>
+    <p>One-off celebration tiles for <strong>Prakrit AI</strong> — growth milestones and big moments. Single 1080×1080 images, same design system as the 6-month calendar, kept separate from the editorial posts.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="Milestone-50k.png" target="_blank">
+      <div class="card-img-wrap"><img class="card-img" src="Milestone-50k.png" alt="50,000 users by June 15 + Sakhi launch"></div>
+      <div class="card-body">
+        <div class="card-tag">Milestone &amp; Launch</div>
+        <div class="card-title">50,000 users by June 15 + Sakhi</div>
+        <div class="card-meta">June 2026 · Milestone-50k</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="notes">
+    <h3>How to use</h3>
+    <ul>
+      <li><strong>To post:</strong> grab <code>Milestone-50k.png</code> — ready-to-upload 1080×1080.</li>
+      <li><strong>To edit:</strong> open <code>Milestone-50k.html</code>, change the copy, re-render the PNG (headless Chrome screenshot).</li>
+      <li><strong>Caption + production notes:</strong> see <code>milestone-50k.md</code>.</li>
+      <li><strong>Accuracy:</strong> the tile claims "50,000 by June 15," "most users are women," and "Sakhi launching this June" — confirm all three are true before posting, else edit the source first.</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

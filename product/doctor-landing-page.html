@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit AI for Doctors — Know your patient before the consult begins</title>
+<meta name="description" content="Access your patient's complete health history — records, medications, lab trends and AI insights — shared in seconds with their consent." />
+<style>
+  :root {
+    --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --charcoal:#2e2a25; --muted:#6b655c; --white:#fff;
+    --hero:linear-gradient(135deg,#0d3b2e 0%,#1c6852 55%,#c85b2a 100%);
+    --radius:14px;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--charcoal); background:var(--white);
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  a { text-decoration:none; color:inherit; }
+  img { display:block; max-width:100%; }
+
+  /* ── NAV ── */
+  nav {
+    position:sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.9rem clamp(1.2rem,5vw,5rem);
+    background:rgba(255,255,255,.92); backdrop-filter:blur(12px);
+    border-bottom:1px solid #ede8df;
+  }
+  .nav-logo { display:flex; align-items:center; gap:.55rem; font-weight:800; font-size:1.1rem; color:var(--green-800); }
+  .nav-logo .mark { width:30px;height:30px;border-radius:50%;background:var(--green-800);display:grid;place-items:center;color:#fff;font-size:.95rem;flex:none; }
+  .nav-actions { display:flex; align-items:center; gap:.8rem; }
+  .btn-ghost { font-size:.9rem; font-weight:600; color:var(--green-700); padding:.45rem .9rem; border-radius:8px; transition:background .15s; }
+  .btn-ghost:hover { background:var(--green-50); }
+  .btn-primary {
+    font-size:.9rem; font-weight:700; color:#fff;
+    background:var(--green-800); padding:.48rem 1.1rem; border-radius:8px;
+    transition:background .15s;
+  }
+  .btn-primary:hover { background:var(--green-700); }
+
+  /* ── HERO ── */
+  .hero {
+    background:var(--hero); color:#fff;
+    padding: clamp(4rem,10vh,7rem) clamp(1.2rem,5vw,5rem);
+    display:flex; flex-direction:column; align-items:flex-start;
+  }
+  .hero-eyebrow {
+    text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:700;
+    color:var(--terra-100); margin-bottom:1.1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem,4.5vw,3.6rem); font-weight:800; line-height:1.06;
+    letter-spacing:-.02em; max-width:18ch;
+  }
+  .hero p {
+    font-size: clamp(1rem,1.4vw,1.2rem); color:rgba(255,255,255,.85);
+    max-width:50ch; margin-top:1.1rem; line-height:1.6;
+  }
+  .hero-cta { display:flex; gap:.8rem; margin-top:2rem; flex-wrap:wrap; }
+  .btn-hero-primary {
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:#fff; color:var(--green-800);
+    font-weight:800; font-size:1rem; padding:.7rem 1.6rem; border-radius:10px;
+    transition:opacity .15s;
+  }
+  .btn-hero-primary:hover { opacity:.9; }
+  .btn-hero-secondary {
+    display:inline-flex; align-items:center;
+    background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.3);
+    font-weight:600; font-size:1rem; padding:.7rem 1.4rem; border-radius:10px;
+    transition:background .15s;
+  }
+  .btn-hero-secondary:hover { background:rgba(255,255,255,.22); }
+  .hero-badges { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:2rem; }
+  .hero-badge {
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+    color:rgba(255,255,255,.9); font-size:.78rem; font-weight:600;
+    padding:.25rem .75rem; border-radius:999px;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: clamp(3rem,7vh,5.5rem) clamp(1.2rem,5vw,5rem); }
+  .section-eyebrow {
+    text-transform:uppercase; letter-spacing:.15em; font-size:.72rem; font-weight:700;
+    color:var(--terra); margin-bottom:.8rem;
+  }
+  h2.section-title {
+    font-size: clamp(1.5rem,2.8vw,2.2rem); font-weight:800; color:var(--green-800);
+    letter-spacing:-.01em; line-height:1.15; margin-bottom: clamp(.8rem,1.5vh,1.2rem);
+  }
+  .section-lead {
+    font-size: clamp(.95rem,1.1vw,1.1rem); color:var(--muted); max-width:56ch; line-height:1.65;
+  }
+
+  /* ── PROBLEM ── */
+  .problem { background:var(--sand); }
+  .problem-grid { display:grid; grid-template-columns:1fr 1fr; gap: clamp(2rem,4vw,4rem); align-items:center; margin-top: clamp(1.5rem,3vh,2.5rem); }
+  .problem-quote {
+    font-size: clamp(1.2rem,2vw,1.7rem); font-weight:700; color:var(--green-800);
+    line-height:1.35; border-left:4px solid var(--green-400); padding-left:1.2rem;
+  }
+  .problem-list { list-style:none; }
+  .problem-list li {
+    display:flex; gap:.8rem; align-items:flex-start;
+    padding: .6rem 0; border-bottom:1px solid #ede8df;
+    font-size: clamp(.88rem,.98vw,1rem); color:var(--charcoal);
+  }
+  .problem-list li:last-child { border-bottom:none; }
+  .problem-list .x { color:var(--terra); font-weight:800; flex:none; font-size:1.05em; }
+
+  /* ── FEATURES ── */
+  .features { background:var(--white); }
+  .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap: clamp(1rem,2vw,1.5rem); margin-top: clamp(1.5rem,3vh,2rem); }
+  .feat-card {
+    background:var(--sand); border:1px solid #e8e3da; border-radius:var(--radius);
+    padding: clamp(1.2rem,2vh,1.6rem) clamp(1.1rem,1.8vw,1.4rem);
+  }
+  .feat-card .ico { font-size:1.7rem; margin-bottom:.7rem; display:block; }
+  .feat-card h3 { font-size: clamp(.9rem,1vw,1.05rem); font-weight:700; color:var(--green-800); margin-bottom:.35rem; }
+  .feat-card p { font-size: clamp(.82rem,.9vw,.95rem); color:var(--muted); line-height:1.5; }
+
+  /* ── HOW IT WORKS ── */
+  .how { background:var(--green-50); }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap: clamp(1.2rem,2.5vw,2rem); margin-top: clamp(1.5rem,3vh,2rem); position:relative; }
+  .steps::before {
+    content:''; position:absolute; top:22px; left:calc(16.66% + 22px); right:calc(16.66% + 22px);
+    height:2px; background:var(--green-100); z-index:0;
+  }
+  .step-item { text-align:center; position:relative; z-index:1; }
+  .step-num {
+    width:44px;height:44px;border-radius:50%;background:var(--green-800);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:1.1rem;
+    margin:0 auto .9rem; box-shadow:0 0 0 4px var(--green-50);
+  }
+  .step-item h3 { font-size: clamp(.88rem,.98vw,1rem); font-weight:700; color:var(--green-800); margin-bottom:.35rem; }
+  .step-item p { font-size: clamp(.8rem,.9vw,.92rem); color:var(--muted); line-height:1.5; max-width:22ch; margin:0 auto; }
+
+  /* ── SPECIALTIES ── */
+  .specialties { background:var(--white); }
+  .spec-grid {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap: clamp(.5rem,.9vw,1rem); margin-top: clamp(1.2rem,2.5vh,2rem);
+  }
+  .spec-chip {
+    display:flex; align-items:center; gap:.6rem;
+    background:var(--sand); border:1px solid #e8e3da; border-radius:10px;
+    padding: clamp(.55rem,.9vh,.85rem) clamp(.7rem,1vw,.95rem);
+  }
+  .spec-chip.highlight { background:var(--green-50); border-color:var(--green-100); box-shadow:0 0 0 1.5px var(--green-400); }
+  .spec-chip .ico { font-size:1.1rem; flex:none; }
+  .spec-chip-name { font-size: clamp(.78rem,.85vw,.9rem); font-weight:700; color:var(--green-800); }
+  .spec-chip.highlight .spec-chip-name { color:var(--green-700); }
+
+  /* ── TRUST ── */
+  .trust { background:var(--sand); }
+  .trust-grid { display:grid; grid-template-columns:repeat(2,1fr); gap: clamp(1.2rem,2.5vw,2rem); margin-top: clamp(1.5rem,3vh,2rem); }
+  .trust-item { display:flex; gap:.9rem; align-items:flex-start; }
+  .trust-item .check { color:var(--green-400); font-weight:800; font-size:1.1rem; flex:none; margin-top:.1rem; }
+  .trust-item h3 { font-size: clamp(.88rem,.98vw,1rem); font-weight:700; color:var(--green-800); margin-bottom:.2rem; }
+  .trust-item p { font-size: clamp(.8rem,.9vw,.92rem); color:var(--muted); line-height:1.5; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background:var(--green-800); color:#fff; text-align:center;
+    padding: clamp(3.5rem,8vh,6rem) clamp(1.2rem,5vw,5rem);
+  }
+  .final-cta h2 { font-size: clamp(1.6rem,3vw,2.4rem); font-weight:800; color:#fff; letter-spacing:-.01em; line-height:1.15; }
+  .final-cta p { font-size: clamp(.95rem,1.1vw,1.1rem); color:rgba(255,255,255,.8); max-width:48ch; margin:1rem auto 0; }
+  .final-cta-btns { display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; margin-top:1.8rem; }
+  .btn-cta-white {
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:#fff; color:var(--green-800); font-weight:800; font-size:1rem;
+    padding:.75rem 1.8rem; border-radius:10px; transition:opacity .15s;
+  }
+  .btn-cta-white:hover { opacity:.9; }
+  .btn-cta-outline {
+    display:inline-flex; align-items:center;
+    background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.4);
+    font-weight:600; font-size:1rem; padding:.72rem 1.6rem; border-radius:10px;
+    transition:border-color .15s;
+  }
+  .btn-cta-outline:hover { border-color:rgba(255,255,255,.8); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding:1.4rem clamp(1.2rem,5vw,5rem);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem;
+    border-top:1px solid #ede8df;
+    font-size:.78rem; color:var(--muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:900px) {
+    .problem-grid { grid-template-columns:1fr; }
+    .features-grid { grid-template-columns:repeat(2,1fr); }
+    .steps { grid-template-columns:1fr; }
+    .steps::before { display:none; }
+    .step-item { text-align:left; display:flex; gap:1rem; align-items:flex-start; }
+    .step-num { margin:0; flex:none; }
+    .step-item p { margin:0; max-width:none; }
+    .spec-grid { grid-template-columns:repeat(2,1fr); }
+    .trust-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:600px) {
+    .features-grid { grid-template-columns:1fr; }
+    .nav-actions .btn-ghost { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <span class="mark">♥</span> Prakrit AI
+  </a>
+  <div class="nav-actions">
+    <a href="https://prakrit.ai/doctor/auth" class="btn-ghost">Log in</a>
+    <a href="https://prakrit.ai/doctor/auth" class="btn-primary">Register as a Doctor</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">For Specialist Doctors</div>
+  <h1>Know your patient before the consult begins.</h1>
+  <p>Your patient's complete health history — records, medications, lab trends, and AI-read insights — shared with you in seconds, with their consent.</p>
+  <div class="hero-cta">
+    <a href="https://prakrit.ai/doctor/auth" class="btn-hero-primary">Register as a Doctor →</a>
+    <a href="https://prakrit.ai/doctor/auth" class="btn-hero-secondary">Log in</a>
+  </div>
+  <div class="hero-badges">
+    <span class="hero-badge">⚡ Open a patient record in 30 seconds</span>
+    <span class="hero-badge">🔒 Patient-consented only</span>
+    <span class="hero-badge">🧩 No EMR integration needed</span>
+    <span class="hero-badge">🏥 Works across hospitals</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-eyebrow">The problem</div>
+  <div class="problem-grid">
+    <p class="problem-quote">"The information exists somewhere. It just isn't in the room with you."</p>
+    <ul class="problem-list">
+      <li><span class="x">✗</span><span>Prior treatments and decisions from other hospitals</span></li>
+      <li><span class="x">✗</span><span>Lab values trending over 12 months — not just today's snapshot</span></li>
+      <li><span class="x">✗</span><span>Medications prescribed by other treating doctors</span></li>
+      <li><span class="x">✗</span><span>Allergies and conditions reliably documented, not recalled verbally</span></li>
+      <li><span class="x">✗</span><span>What the last specialist decided — and why</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-eyebrow">What you see</div>
+  <h2 class="section-title">The full record, organised for a specialist consult.</h2>
+  <div class="features-grid">
+    <div class="feat-card"><span class="ico">📄</span><h3>Documents</h3><p>Lab reports, scans, prescriptions and discharge summaries — dated, typed, and retrievable from any hospital.</p></div>
+    <div class="feat-card"><span class="ico">💊</span><h3>Full medication list</h3><p>Every current and past medication from every treating doctor — dosage, frequency, and duration included.</p></div>
+    <div class="feat-card"><span class="ico">⚠️</span><h3>Allergies &amp; conditions</h3><p>Known allergies and chronic conditions flagged up front — not buried three pages into a referral note.</p></div>
+    <div class="feat-card"><span class="ico">📈</span><h3>Lab trends</h3><p>Key values tracked across multiple visits. See direction and trajectory — not just today's result.</p></div>
+    <div class="feat-card"><span class="ico">🧠</span><h3>AI insights</h3><p>Patterns, flags, and trends surfaced across the patient's full record — so you scan, not dig.</p></div>
+    <div class="feat-card"><span class="ico">✨</span><h3>Generate on demand</h3><p>Run a fresh AI analysis during the consult. Ask questions, get a summary, surface what's notable.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-eyebrow">How it works</div>
+  <h2 class="section-title">Three steps. No logins to anyone else's systems.</h2>
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div>
+        <h3>Patient generates a share code</h3>
+        <p>They tap "Share with a doctor" in the Prakrit AI app and get a short, time-limited code — just for you, just for this visit.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div>
+        <h3>You enter the code in your portal</h3>
+        <p>Sign in here, type the code, and the patient's full organised record opens instantly. No waiting, no chasing.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div>
+        <h3>See the full picture — and ask the AI</h3>
+        <p>Documents, medications, trends, conditions, AI insights. Run a fresh analysis on the spot before the patient has finished sitting down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="specialties">
+  <div class="section-eyebrow">Who it's for</div>
+  <h2 class="section-title">Built for any specialist who needs the full patient picture.</h2>
+  <div class="spec-grid">
+    <div class="spec-chip highlight"><span class="ico">🔬</span><span class="spec-chip-name">Oncology</span></div>
+    <div class="spec-chip highlight"><span class="ico">⚖️</span><span class="spec-chip-name">Obesity &amp; Metabolic</span></div>
+    <div class="spec-chip"><span class="ico">❤️</span><span class="spec-chip-name">Cardiology</span></div>
+    <div class="spec-chip"><span class="ico">🩺</span><span class="spec-chip-name">Endocrinology</span></div>
+    <div class="spec-chip"><span class="ico">🫁</span><span class="spec-chip-name">Pulmonology</span></div>
+    <div class="spec-chip"><span class="ico">🧠</span><span class="spec-chip-name">Neurology</span></div>
+    <div class="spec-chip"><span class="ico">🫘</span><span class="spec-chip-name">Nephrology</span></div>
+    <div class="spec-chip"><span class="ico">🩸</span><span class="spec-chip-name">Hematology</span></div>
+    <div class="spec-chip"><span class="ico">🫀</span><span class="spec-chip-name">Rheumatology</span></div>
+    <div class="spec-chip"><span class="ico">🔭</span><span class="spec-chip-name">Gastroenterology</span></div>
+    <div class="spec-chip"><span class="ico">💊</span><span class="spec-chip-name">Psychiatry</span></div>
+    <div class="spec-chip"><span class="ico">🦴</span><span class="spec-chip-name">Orthopedics</span></div>
+    <div class="spec-chip"><span class="ico">🧬</span><span class="spec-chip-name">Urology</span></div>
+    <div class="spec-chip"><span class="ico">🌸</span><span class="spec-chip-name">Gynecology</span></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="section-eyebrow">Built on consent</div>
+  <h2 class="section-title">Access that protects both of you.</h2>
+  <p class="section-lead">Every record you view was deliberately shared by your patient — with a time-limited code, a full access log, and the ability to revoke at any moment.</p>
+  <div class="trust-grid" style="margin-top:1.8rem;">
+    <div class="trust-item"><span class="check">✓</span><div><h3>Patient-initiated</h3><p>You only ever see a record the patient chose to share with you directly.</p></div></div>
+    <div class="trust-item"><span class="check">✓</span><div><h3>Time-limited access</h3><p>The share code expires automatically. Access ends after the visit — no lingering permissions.</p></div></div>
+    <div class="trust-item"><span class="check">✓</span><div><h3>Fully logged</h3><p>Every view and AI run is recorded. The patient can see exactly who accessed what and when.</p></div></div>
+    <div class="trust-item"><span class="check">✓</span><div><h3>No download, no retention</h3><p>You view their record — it doesn't move into your system. Cleaner than a forwarded PDF.</p></div></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Give every consult the full picture.</h2>
+  <p>Register with your medical registration number. Our team verifies you and you're ready to accept patient share codes from your next appointment.</p>
+  <div class="final-cta-btns">
+    <a href="https://prakrit.ai/doctor/auth" class="btn-cta-white">Register as a Doctor →</a>
+    <a href="https://prakrit.ai/doctor/auth" class="btn-cta-outline">Already registered? Log in</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo" style="color:var(--muted);font-size:.85rem;">
+    <span style="width:22px;height:22px;border-radius:50%;background:var(--muted);display:grid;place-items:center;color:#fff;font-size:.7rem;flex:none;">♥</span>
+    Prakrit AI
+  </div>
+  <span>Consent-based &middot; Time-limited &middot; Revocable &middot; Logged &middot; 🇮🇳 DPDP-aligned</span>
+  <span>prakrit.ai</span>
+</footer>
+
+</body>
+</html>
