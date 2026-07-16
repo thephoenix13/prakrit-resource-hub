@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prakrit AI — Mobile Mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1B4332;--green-l:#2D6A4F;--green-ll:#3a8c68;
+  --orange:#C4521A;--orange-l:#E07A50;--orange-p:#fde8d8;
+  --cream:#F8F4EE;--surf:#FAF7F2;--sage:#74B49B;--sage-l:#c8e6d9;
+  --dark:#1A1A1A;--muted:#6B7280;--border:#E5DDD0;
+  --success:#10B981;--danger:#F43F5E;--warn:#F59E0B;
+  --f:'Poppins',system-ui,sans-serif;
+  --fi:'Inter',system-ui,sans-serif;
+}
+
+html,body{height:100%;overflow:hidden;background:#e8e0d4}
+body{margin:0;font-family:var(--fi)}
+
+/* ── NAV BAR ── */
+#nav-bar{position:fixed;top:0;left:0;right:0;height:48px;background:var(--green);display:flex;align-items:center;justify-content:space-between;padding:0 8px;z-index:999;gap:8px}
+.mnav-btn{height:36px;min-width:72px;padding:0 16px;border-radius:10px;border:none;background:rgba(255,255,255,.12);color:#fff;font-family:var(--f);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.mnav-btn:hover{background:rgba(255,255,255,.2)}
+.mnav-btn:disabled{opacity:.3;cursor:not-allowed}
+.mnav-info{flex:1;text-align:center}
+.mnav-counter{font-family:var(--f);font-size:13px;font-weight:800;color:#fff;line-height:1}
+.mnav-title{font-size:10px;color:rgba(255,255,255,.45);margin-top:2px;font-family:var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#screen{position:fixed;top:48px;bottom:0;left:0;right:0;overflow:hidden;background:var(--cream)}
+
+/* ── STATUS BAR ── */
+.status-bar{height:50px;padding:14px 20px 0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:transparent;position:relative;z-index:10}
+.status-time{font-family:var(--f);font-size:15px;font-weight:700;color:var(--dark)}
+.status-time.light{color:#fff}
+.status-icons{display:flex;align-items:center;gap:5px}
+.si{width:16px;height:16px;fill:none;stroke:var(--dark);stroke-width:2}
+.si.light{stroke:#fff}
+
+/* ── SCREEN LAYOUT ── */
+.screen-full{display:flex;flex-direction:column;height:100%;background:var(--cream);overflow:hidden}
+.screen-full.dark{background:var(--green)}
+.screen-full.very-dark{background:#0d1f18}
+.screen-inner{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:8px}
+.screen-inner::-webkit-scrollbar{display:none}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{height:80px;background:#fff;border-top:1.5px solid var(--border);display:flex;align-items:flex-start;padding-top:10px;flex-shrink:0}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding-top:2px}
+.nav-item svg{width:22px;height:22px;stroke:var(--muted);stroke-width:1.8;fill:none}
+.nav-item.active svg{stroke:var(--orange)}
+.nav-item span{font-size:10px;color:var(--muted);font-family:var(--f);font-weight:500}
+.nav-item.active span{color:var(--orange);font-weight:700}
+
+/* ── HEADERS ── */
+.s-header{padding:12px 20px 8px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.back-btn{width:34px;height:34px;border-radius:50%;background:var(--surf);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.back-btn svg{width:18px;height:18px;stroke:var(--dark);stroke-width:2.2;fill:none}
+.s-title{font-family:var(--f);font-size:17px;font-weight:800;color:var(--dark);flex:1}
+
+/* ── TYPOGRAPHY ── */
+.h1{font-family:var(--f);font-size:28px;font-weight:800;color:var(--dark);letter-spacing:-.5px;line-height:1.2}
+.h1.light{color:#fff}
+.h2{font-family:var(--f);font-size:21px;font-weight:800;color:var(--dark);letter-spacing:-.3px;line-height:1.25}
+.h3{font-family:var(--f);font-size:16px;font-weight:700;color:var(--dark)}
+.body-text{font-size:14px;color:var(--muted);line-height:1.6;font-family:var(--fi)}
+.body-text.light{color:rgba(255,255,255,.6)}
+.label-sm{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-family:var(--f)}
+.tagline{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-family:var(--f);display:flex;align-items:center;gap:8px}
+.tagline::before,.tagline::after{content:'';flex:1;height:1px;background:var(--orange);opacity:.4}
+
+/* ── INPUTS ── */
+.input-wrap{display:flex;flex-direction:column;margin-bottom:14px}
+.input-label{font-size:12px;font-weight:600;color:var(--muted);font-family:var(--f);margin-bottom:5px}
+.input-field{height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 16px;font-size:15px;font-family:var(--fi);color:var(--dark);background:#fff;display:flex;align-items:center}
+.input-field.focus{border-color:var(--orange)}
+.input-placeholder{color:var(--muted)}
+.input-prefix{display:flex;align-items:center;height:50px;border:1.5px solid var(--border);border-radius:12px;background:#fff;padding:0 12px 0 16px;gap:8px;font-size:14px;font-family:var(--fi);color:var(--dark)}
+.input-divider{width:1px;height:22px;background:var(--border)}
+.input-row{display:flex;gap:10px}
+.input-row .input-wrap{flex:1}
+.select-row{display:flex;align-items:center;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 16px;background:#fff;justify-content:space-between;font-size:14px;font-family:var(--fi);color:var(--dark);cursor:pointer}
+
+/* ── BUTTONS ── */
+.btn{height:52px;border-radius:14px;border:none;cursor:pointer;font-family:var(--f);font-size:15px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s}
+.btn:active{opacity:.85}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-secondary{background:var(--surf);color:var(--dark)}
+.btn-outline-orange{background:transparent;border:1.5px solid var(--orange);color:var(--orange)}
+.btn-outline-green{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn-white{background:#fff;color:var(--dark);border:1.5px solid var(--border)}
+.btn-danger{background:#F43F5E;color:#fff}
+.btn-sm{height:38px;border-radius:10px;font-size:13px;padding:0 16px;width:auto}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:16px}
+.card-green{background:var(--green);border-radius:16px;padding:16px}
+.card-sage{background:var(--sage-l);border-radius:14px;padding:14px}
+
+/* ── PILLS / BADGES ── */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;font-family:var(--f)}
+.pill-orange{background:var(--orange-p);color:#8a3010}
+.pill-green{background:#d1f0e2;color:#0e4d2f}
+.pill-sage{background:var(--sage-l);color:#1B4332}
+.pill-red{background:#fde8ed;color:#9b1b3a}
+.pill-yellow{background:#fef3c7;color:#78450c}
+.pill-grey{background:#f3f4f6;color:var(--muted)}
+.pill-blue{background:#dbeafe;color:#1e40af}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;font-family:var(--f)}
+.badge-up{background:#d1f0e2;color:#0e4d2f}
+.badge-down{background:#fde8ed;color:#9b1b3a}
+.badge-stable{background:#f3f4f6;color:var(--muted)}
+.badge-normal{background:#d1f0e2;color:#0e4d2f}
+.badge-high{background:#fde8ed;color:#9b1b3a}
+.badge-low{background:#fef3c7;color:#78450c}
+
+/* ── UTILITIES ── */
+.px20{padding-left:20px;padding-right:20px}
+.px24{padding-left:24px;padding-right:24px}
+.pt8{padding-top:8px}.pt12{padding-top:12px}.pt16{padding-top:16px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}
+.w-full{width:100%}.text-center{text-align:center}
+.green{color:var(--green)}.orange{color:var(--orange)}.sage{color:var(--sage)}.muted{color:var(--muted)}
+.f-bold{font-weight:700;font-family:var(--f)}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.divider-text{text-align:center;font-size:12px;color:var(--muted);margin:14px 0;position:relative}
+.divider-text::before,.divider-text::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--border)}
+.divider-text::before{left:0}.divider-text::after{right:0}
+
+/* ── ONBOARDING PROGRESS DOTS ── */
+.dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .3s}
+.dot.active{background:var(--orange);width:24px;border-radius:4px}
+
+/* ── OTP BOXES ── */
+.otp-row{display:flex;gap:10px;justify-content:center}
+.otp-box{width:46px;height:58px;border:2px solid var(--border);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--f);font-size:24px;font-weight:800;color:var(--dark)}
+.otp-box.filled{border-color:var(--green)}
+.otp-box.active{border-color:var(--orange);box-shadow:0 0 0 3px rgba(196,82,26,.15)}
+.otp-box.empty{color:transparent}
+
+/* ── CHAT ── */
+.chat-area{display:flex;flex-direction:column;padding:12px 16px;gap:2px}
+.chat-bubble{max-width:82%;padding:12px 14px;border-radius:18px;font-size:13px;line-height:1.55;font-family:var(--fi)}
+.chat-user{background:var(--green);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;margin-left:auto}
+.chat-ai{background:#fff;color:var(--dark);border:1.5px solid var(--border);border-bottom-left-radius:4px;align-self:flex-start}
+.chat-time{font-size:10px;color:var(--muted);margin-bottom:3px;font-family:var(--f);padding:0 2px}
+.chat-ai-time{text-align:left}.chat-user-time{text-align:right}
+.chat-typing{display:flex;gap:4px;align-items:center;padding:10px 14px}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:typing 1.2s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+
+/* ── VOICE MODE PULSE ── */
+@keyframes pulse-r{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+@keyframes pulse-r2{0%{transform:scale(1);opacity:.35}100%{transform:scale(2.2);opacity:0}}
+.pulse-wrap{position:relative;width:130px;height:130px;display:flex;align-items:center;justify-content:center}
+.pulse-r1{position:absolute;inset:0;border-radius:50%;background:rgba(196,82,26,.22);animation:pulse-r 2s ease-out infinite}
+.pulse-r2{position:absolute;inset:0;border-radius:50%;background:rgba(196,82,26,.14);animation:pulse-r2 2s ease-out infinite .5s}
+.pulse-core{width:86px;height:86px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 8px 24px rgba(196,82,26,.4)}
+
+/* ── WAVEFORM ── */
+@keyframes wave-anim{0%,100%{transform:scaleY(1)}50%{transform:scaleY(2.8)}}
+.waveform{display:flex;align-items:center;gap:4px;height:44px}
+.wave-bar{width:4px;border-radius:2px;background:rgba(255,255,255,.5);transform-origin:center}
+
+/* ── STAT CARDS ── */
+.stat-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px;flex:1;min-width:0}
+.stat-val{font-family:var(--f);font-size:22px;font-weight:800;color:var(--dark);line-height:1}
+.stat-unit{font-size:11px;color:var(--muted);font-family:var(--f);margin-top:2px}
+.stat-label{font-size:11px;color:var(--muted);font-family:var(--fi);margin-top:6px}
+.stat-trend{font-size:11px;font-weight:700;font-family:var(--f);margin-top:4px}
+.stat-trend.up{color:var(--success)}
+.stat-trend.down{color:var(--danger)}
+.stat-trend.stable{color:var(--muted)}
+
+/* ── QUICK ACTIONS ── */
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qa-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.qa-icon{width:54px;height:54px;border-radius:16px;background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:22px;border:1.5px solid var(--border)}
+.qa-label{font-size:10px;font-weight:600;color:var(--muted);font-family:var(--f);text-align:center;line-height:1.3}
+
+/* ── FILTER TABS ── */
+.filter-tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.filter-tabs::-webkit-scrollbar{display:none}
+.filter-tab{height:32px;padding:0 14px;border-radius:50px;border:1.5px solid var(--border);background:#fff;font-family:var(--f);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;flex-shrink:0}
+.filter-tab.active{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ── MEMBER PILLS ── */
+.member-pills{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.member-pills::-webkit-scrollbar{display:none}
+.mpill{height:32px;padding:0 14px;border-radius:50px;border:1.5px solid var(--border);background:#fff;font-family:var(--f);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mpill.active{background:var(--green);border-color:var(--green);color:#fff}
+.mpill-dot{width:7px;height:7px;border-radius:50%}
+
+/* ── DOCUMENT CARD ── */
+.doc-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px;display:flex;gap:12px;margin-bottom:10px}
+.doc-thumb{width:50px;height:62px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.doc-thumb.lab{background:linear-gradient(135deg,#e8f4ef,#c8e6d9)}
+.doc-thumb.rx{background:linear-gradient(135deg,#fde8d8,#fbd0b0)}
+.doc-thumb.scan{background:linear-gradient(135deg,#dbeafe,#bfdbfe)}
+.doc-info{flex:1;min-width:0}
+.doc-name{font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-meta{font-size:11px;color:var(--muted)}
+
+/* ── LAB TABLE ── */
+.lab-row{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.lab-name{flex:1;font-size:13px;font-family:var(--fi);color:var(--dark);font-weight:500}
+.lab-val{font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark);margin-right:8px;white-space:nowrap}
+.lab-ref{font-size:10px;color:var(--muted)}
+
+/* ── CAMERA FRAME ── */
+.cam-frame{position:relative;width:100%;aspect-ratio:3/4;background:#111;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cam-corner{position:absolute;width:30px;height:30px;border:3px solid var(--orange)}
+.cam-corner.tl{top:16px;left:16px;border-right:none;border-bottom:none;border-radius:3px 0 0 0}
+.cam-corner.tr{top:16px;right:16px;border-left:none;border-bottom:none;border-radius:0 3px 0 0}
+.cam-corner.bl{bottom:16px;left:16px;border-right:none;border-top:none;border-radius:0 0 0 3px}
+.cam-corner.br{bottom:16px;right:16px;border-left:none;border-top:none;border-radius:0 0 3px 0}
+.cam-guide{width:2px;flex:1;background:rgba(196,82,26,.4);position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%)}
+
+/* ── COMPARISON TABLE ── */
+.comp-hdr{display:flex;padding:8px 0;border-bottom:2px solid var(--border)}
+.comp-row{display:flex;padding:10px 0;border-bottom:1px solid var(--border);align-items:center}
+.comp-metric{flex:1;font-size:13px;color:var(--dark);font-family:var(--fi);font-weight:500}
+.comp-prev{width:72px;font-size:12px;color:var(--muted);font-family:var(--f);text-align:center}
+.comp-curr{width:72px;font-size:13px;font-weight:700;font-family:var(--f);color:var(--dark);text-align:center}
+.comp-trend{width:30px;font-size:15px;text-align:center}
+
+/* ── TIMELINE ── */
+.tl-item{display:flex;gap:14px;padding-bottom:16px}
+.tl-line{display:flex;flex-direction:column;align-items:center;width:12px;flex-shrink:0}
+.tl-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.tl-stem{width:2px;flex:1;background:var(--border);margin-top:4px}
+
+/* ── MEDICATION ── */
+.med-section-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--f);padding:12px 0 8px}
+.med-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.med-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.med-info{flex:1}
+.med-name{font-family:var(--f);font-size:14px;font-weight:700;color:var(--dark);margin-bottom:2px}
+.med-detail{font-size:11px;color:var(--muted)}
+.med-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;font-size:13px}
+.med-check.done{background:var(--success);border-color:var(--success);color:#fff}
+
+/* ── FAMILY AVATAR ── */
+.fam-avatar{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
+.fam-ring{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(var(--success) 0deg 340deg,var(--border) 340deg 360deg)}
+.fam-ring.warn{background:conic-gradient(var(--warn) 0deg 250deg,var(--border) 250deg 360deg)}
+.fam-ring.ok{background:conic-gradient(var(--success) 0deg 360deg)}
+.fam-ring.new{background:var(--border)}
+.fam-ring-inner{width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+.fam-name{font-family:var(--f);font-size:11px;font-weight:700;color:var(--dark);text-align:center}
+.fam-role{font-size:10px;color:var(--muted);text-align:center}
+
+/* ── SETTINGS ROW ── */
+.settings-row{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--border);cursor:pointer}
+.settings-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.settings-label{flex:1;font-size:14px;color:var(--dark);font-family:var(--fi);font-weight:500}
+.settings-arrow{font-size:14px;color:var(--muted)}
+.settings-value{font-size:13px;color:var(--muted);margin-right:6px}
+
+/* ── TOGGLE ── */
+.toggle{width:44px;height:26px;border-radius:13px;background:var(--green);position:relative;cursor:pointer;flex-shrink:0;transition:background .2s}
+.toggle.off{background:var(--border)}
+.toggle-dot{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:right .15s,left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.off .toggle-dot{right:auto;left:3px}
+
+/* ── INSIGHT CARD ── */
+.insight-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+.insight-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.insight-title{font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)}
+.insight-body{font-size:12px;color:var(--muted);font-family:var(--fi);line-height:1.5}
+
+/* ── SEARCH BAR ── */
+.search-bar{display:flex;align-items:center;height:44px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:0 14px;gap:10px}
+.search-bar svg{width:16px;height:16px;stroke:var(--muted);flex-shrink:0;fill:none;stroke-width:2}
+.search-bar input{border:none;outline:none;font-size:14px;font-family:var(--fi);color:var(--dark);width:100%;background:transparent}
+.search-bar input::placeholder{color:var(--muted)}
+
+/* ── FAB ── */
+.fab{position:absolute;bottom:88px;right:20px;width:52px;height:52px;border-radius:16px;background:var(--orange);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(196,82,26,.35);color:#fff;font-size:24px;font-family:var(--f);font-weight:700;z-index:10}
+
+/* ── LEAF DECORATIONS ── */
+.leaf-tl{position:absolute;top:-20px;left:-20px;opacity:.1;pointer-events:none}
+.leaf-br{position:absolute;bottom:-20px;right:-20px;opacity:.08;pointer-events:none;transform:rotate(180deg)}
+.leaf-tr{position:absolute;top:-20px;right:-20px;opacity:.08;pointer-events:none;transform:scaleX(-1)}
+
+/* ── ACTIVITY FEED ── */
+.activity-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.activity-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.activity-info{flex:1}
+.activity-title{font-family:var(--f);font-size:13px;font-weight:600;color:var(--dark);margin-bottom:2px}
+.activity-time{font-size:11px;color:var(--muted)}
+
+/* ── RELATIONSHIP SELECTOR ── */
+.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rel-btn{height:52px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-family:var(--f);font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
+.rel-btn.sel{border-color:var(--green);background:#e8f4ef;color:var(--green)}
+
+/* ── EMERGENCY ── */
+.emergency-row{display:flex;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.emergency-label{font-size:12px;color:rgba(255,255,255,.6);font-family:var(--f);width:120px;flex-shrink:0}
+.emergency-val{font-size:13px;font-weight:700;color:#fff;font-family:var(--f)}
+
+/* ── COMPARISON TREND COLOR ── */
+.trend-up{color:var(--success)}
+.trend-down{color:var(--danger)}
+.trend-stable{color:var(--muted)}
+
+/* ── LOCK SCREEN NOTIFICATION ── */
+.notif-card{background:rgba(255,255,255,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+
+/* ── ONBOARDING ILLUSTRATION ── */
+.illus{width:100%;height:200px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:20px;overflow:hidden}
+
+/* ── SCAN LINE ANIMATION ── */
+@keyframes scan-line{0%{top:15%}50%{top:75%}100%{top:15%}}
+
+/* ── SECTION HEADER (inside screen) ── */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-hdr-title{font-family:var(--f);font-size:15px;font-weight:700;color:var(--dark)}
+.sec-hdr-link{font-size:12px;color:var(--orange);font-family:var(--f);font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="nav-bar">
+  <button class="mnav-btn" id="prev-btn" onclick="navigate(-1)">← Prev</button>
+  <div class="mnav-info">
+    <div class="mnav-counter" id="nav-counter">1 / 26</div>
+    <div class="mnav-title" id="nav-screen-name">Auth · Welcome</div>
+  </div>
+  <button class="mnav-btn" id="next-btn" onclick="navigate(1)">Next →</button>
+</div>
+
+<div id="screen"></div>
+
+<!-- ════════════════════════════════════════
+     SCREENS POOL (hidden)
+════════════════════════════════════════ -->
+<div id="screens-pool" style="display:none">
+
+<!-- ══════════════════════════════════════
+  S01 · WELCOME / SPLASH
+══════════════════════════════════════ -->
+<div id="s01">
+<div class="screen-full dark" style="position:relative;overflow:hidden">
+  <!-- leaf decorations -->
+  <svg class="leaf-tl" width="160" height="160" viewBox="0 0 160 160" fill="none"><path d="M20 140 Q20 20 140 20 Q140 80 80 110 Q50 125 20 140Z" fill="#74B49B"/><path d="M20 140 Q80 70 140 20" stroke="#74B49B" stroke-width="1.5" fill="none"/></svg>
+  <svg class="leaf-br" width="160" height="160" viewBox="0 0 160 160" fill="none"><path d="M20 140 Q20 20 140 20 Q140 80 80 110 Q50 125 20 140Z" fill="#74B49B"/></svg>
+  <!-- radial glow -->
+  <div style="position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(116,180,155,.18) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="position:absolute;bottom:-80px;left:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(196,82,26,.1) 0%,transparent 70%);pointer-events:none"></div>
+
+  <div class="status-bar"><span class="status-time light">9:41</span><div class="status-icons"><svg class="si light" viewBox="0 0 24 24"><path d="M1.42 9a16 16 0 0121.16 0M5 12.55a11 11 0 0114.08 0M10.71 17l1.29 1.29L13.29 17a1 1 0 00-2.58 0z"/></svg><svg class="si light" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:20px 28px 48px">
+    <!-- logo -->
+    <div style="display:flex;flex-direction:column;align-items:center;margin-top:24px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+        <!-- logo mark -->
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="13" fill="#FAF7F2"/><path d="M15 40V12h13c5.5 0 10 4.5 10 10s-4.5 10-10 10H21v8H15z" fill="#1B4332"/><circle cx="37" cy="16" r="3" fill="#74B49B"/><path d="M28 22 Q34 18 38 13" stroke="#74B49B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <!-- wordmark -->
+        <div><span style="font-family:var(--f);font-weight:800;font-size:28px;color:#fff;letter-spacing:-.5px">prakrit</span><span style="font-family:var(--f);font-weight:800;font-size:28px;color:var(--orange)">.ai</span></div>
+      </div>
+      <!-- tagline with decorative lines -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:40px">
+        <div style="height:1px;width:36px;background:rgba(196,82,26,.4)"></div>
+        <span style="font-family:var(--f);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)">YOUR HEALTH, YOUR COMPANION</span>
+        <div style="height:1px;width:36px;background:rgba(196,82,26,.4)"></div>
+      </div>
+      <!-- main headline -->
+      <div class="h1 light text-center" style="font-size:32px;line-height:1.15">Your Family's<br/><span style="color:var(--orange)">Health</span><br/>Intelligence</div>
+      <div class="body-text light text-center mt16" style="max-width:260px;font-size:13px">AI that reads your reports, tracks every family member, and speaks your language.</div>
+      <!-- plus decorations -->
+      <div style="display:flex;gap:28px;margin-top:28px;opacity:.2">
+        <span style="color:#fff;font-size:20px;font-weight:300">✦</span>
+        <span style="color:var(--orange);font-size:14px;font-weight:300">✦</span>
+        <span style="color:#fff;font-size:18px;font-weight:300">✦</span>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div>
+      <button class="btn btn-primary" style="font-size:16px;height:56px;border-radius:16px">Get Started →</button>
+      <div style="text-align:center;margin-top:18px;font-size:13px;color:rgba(255,255,255,.45)">Already have an account? <span style="color:var(--orange);font-weight:700;cursor:pointer">Sign In</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S02 · ONBOARDING — WHOLE FAMILY
+══════════════════════════════════════ -->
+<div id="s02">
+<div class="screen-full" style="position:relative;overflow:hidden">
+  <svg class="leaf-tr" width="120" height="120" viewBox="0 0 120 120" fill="none"><path d="M10 110 Q10 10 110 10 Q110 60 60 85 Q35 98 10 110Z" fill="#1B4332"/></svg>
+
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><path d="M1.42 9a16 16 0 0121.16 0M5 12.55a11 11 0 0114.08 0M10.71 17l1.29 1.29L13.29 17a1 1 0 00-2.58 0z"/></svg><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <div style="padding:8px 28px 0;display:flex;justify-content:flex-end"><span style="font-size:13px;color:var(--muted);cursor:pointer;font-family:var(--f);font-weight:600">Skip</span></div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding:20px 28px 40px">
+    <!-- illustration -->
+    <div class="illus mt8" style="background:linear-gradient(135deg,#e8f4ef 0%,#c8e6d9 100%)">
+      <div style="display:flex;gap:12px;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:26px">👩</div>
+          <div style="width:4px;height:28px;background:var(--green);border-radius:2px;opacity:.3"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="width:60px;height:60px;border-radius:50%;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 12px rgba(27,67,50,.2)">👨</div>
+          <div style="width:4px;height:36px;background:var(--green-l);border-radius:2px;opacity:.3"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:26px">👵</div>
+          <div style="width:4px;height:20px;background:var(--sage);border-radius:2px;opacity:.3"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--orange-l);display:flex;align-items:center;justify-content:center;font-size:22px">👧</div>
+          <div style="width:4px;height:14px;background:var(--orange-l);border-radius:2px;opacity:.3"></div>
+        </div>
+      </div>
+      <!-- wavy line decoration -->
+      <svg style="position:absolute;bottom:10px;left:0;right:0;opacity:.15" width="100%" height="24" viewBox="0 0 320 24"><path d="M0 12 Q40 0 80 12 Q120 24 160 12 Q200 0 240 12 Q280 24 320 12" stroke="#1B4332" stroke-width="2" fill="none"/></svg>
+    </div>
+
+    <div class="mt24">
+      <div class="h2">One App for Your<br/>Entire Family's Health</div>
+      <div class="body-text mt12">Add your spouse, parents, and children. Track everyone's reports, meds, and insights — all in one place.</div>
+    </div>
+
+    <div style="flex:1"></div>
+    <div class="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+    <button class="btn btn-green mt20">Next →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S03 · ONBOARDING — AI READS REPORTS
+══════════════════════════════════════ -->
+<div id="s03">
+<div class="screen-full" style="position:relative;overflow:hidden">
+  <svg class="leaf-tl" width="100" height="100" viewBox="0 0 120 120" fill="none"><path d="M10 110 Q10 10 110 10 Q110 60 60 85 Q35 98 10 110Z" fill="#1B4332"/></svg>
+
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <div style="padding:8px 28px 0;display:flex;justify-content:flex-end"><span style="font-size:13px;color:var(--muted);cursor:pointer;font-family:var(--f);font-weight:600">Skip</span></div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding:20px 28px 40px">
+    <!-- illustration: document + AI sparkle -->
+    <div class="illus mt8" style="background:linear-gradient(135deg,#fde8d8 0%,#fbd0b0 100%)">
+      <div style="position:relative">
+        <!-- document -->
+        <div style="width:120px;background:#fff;border-radius:10px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.12)">
+          <div style="height:8px;background:var(--border);border-radius:4px;margin-bottom:8px"></div>
+          <div style="height:6px;background:var(--border);border-radius:3px;margin-bottom:6px;width:70%"></div>
+          <div style="height:6px;background:var(--border);border-radius:3px;margin-bottom:6px"></div>
+          <div style="height:6px;background:var(--border);border-radius:3px;margin-bottom:6px;width:80%"></div>
+          <div style="height:6px;background:#d1f0e2;border-radius:3px;margin-bottom:6px"></div>
+          <div style="height:6px;background:#fde8ed;border-radius:3px;width:60%"></div>
+        </div>
+        <!-- scan line -->
+        <div style="position:absolute;top:40%;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:.7"></div>
+        <!-- AI sparkle -->
+        <div style="position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(27,67,50,.3)">✦</div>
+        <!-- result chips -->
+        <div style="position:absolute;right:-70px;top:8px;display:flex;flex-direction:column;gap:6px">
+          <div style="background:#fff;border-radius:8px;padding:4px 10px;font-size:10px;font-family:var(--f);font-weight:700;color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.1)">HbA1c ↓</div>
+          <div style="background:#fff;border-radius:8px;padding:4px 10px;font-size:10px;font-family:var(--f);font-weight:700;color:var(--orange);box-shadow:0 2px 8px rgba(0,0,0,.1)">BP 138/86</div>
+          <div style="background:#fff;border-radius:8px;padding:4px 10px;font-size:10px;font-family:var(--f);font-weight:700;color:var(--success);box-shadow:0 2px 8px rgba(0,0,0,.1)">TSH Normal</div>
+        </div>
+      </div>
+      <svg style="position:absolute;bottom:10px;left:0;right:0;opacity:.1" width="100%" height="24" viewBox="0 0 320 24"><path d="M0 12 Q40 0 80 12 Q120 24 160 12 Q200 0 240 12 Q280 24 320 12" stroke="#1B4332" stroke-width="2" fill="none"/></svg>
+    </div>
+
+    <div class="mt24">
+      <div class="h2">AI Reads Your<br/>Reports Instantly</div>
+      <div class="body-text mt12">Upload any lab report, prescription, or scan. Prakrit AI extracts every value and flags what needs your attention.</div>
+    </div>
+
+    <div style="flex:1"></div>
+    <div class="dots"><div class="dot"></div><div class="dot active"></div><div class="dot"></div></div>
+    <button class="btn btn-green mt20">Next →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S04 · ONBOARDING — LANGUAGE TOGGLE
+══════════════════════════════════════ -->
+<div id="s04">
+<div class="screen-full" style="position:relative;overflow:hidden">
+  <svg class="leaf-br" width="110" height="110" viewBox="0 0 120 120" fill="none"><path d="M10 110 Q10 10 110 10 Q110 60 60 85 Q35 98 10 110Z" fill="#1B4332"/></svg>
+
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <div style="padding:8px 28px 0;display:flex;justify-content:flex-end"><span style="font-size:13px;color:var(--muted);cursor:pointer;font-family:var(--f);font-weight:600">Skip</span></div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding:20px 28px 40px">
+    <!-- illustration: voice wave + language -->
+    <div class="illus mt8" style="background:linear-gradient(135deg,#e8f4ef 0%,#d1f0e2 100%);flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.08)">
+        <span style="font-size:20px">🗣️</span>
+        <span style="font-family:var(--f);font-size:14px;font-weight:700;color:var(--dark)">"Ramesh ka HbA1c kaisa hai?"</span>
+      </div>
+      <!-- waveform decoration -->
+      <div style="display:flex;align-items:center;gap:3px;height:36px">
+        <div style="width:3px;height:10px;background:var(--sage);border-radius:2px;opacity:.7"></div>
+        <div style="width:3px;height:20px;background:var(--sage);border-radius:2px;opacity:.7"></div>
+        <div style="width:3px;height:30px;background:var(--green);border-radius:2px"></div>
+        <div style="width:3px;height:36px;background:var(--orange);border-radius:2px"></div>
+        <div style="width:3px;height:26px;background:var(--green);border-radius:2px"></div>
+        <div style="width:3px;height:18px;background:var(--sage);border-radius:2px;opacity:.7"></div>
+        <div style="width:3px;height:30px;background:var(--green);border-radius:2px"></div>
+        <div style="width:3px;height:22px;background:var(--sage);border-radius:2px;opacity:.7"></div>
+        <div style="width:3px;height:14px;background:var(--sage);border-radius:2px;opacity:.7"></div>
+      </div>
+      <!-- AI response bubble -->
+      <div style="background:var(--green);border-radius:14px;padding:10px 16px;max-width:220px">
+        <span style="font-size:13px;color:#fff;font-family:var(--fi);line-height:1.4">"Ramesh ji ka HbA1c 7.2% hai — पिछले माह से बेहतर है 🌿"</span>
+      </div>
+    </div>
+
+    <div class="mt24">
+      <div class="h2">Talk in Hindi<br/>or English</div>
+      <div class="body-text mt12">Ask questions in your language. Prakrit AI understands Hinglish, Hindi, and English — naturally.</div>
+    </div>
+
+    <!-- language toggle -->
+    <div class="mt20" style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:6px;display:flex">
+      <div id="lang-en" onclick="toggleLang('en')" style="flex:1;height:44px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s">
+        <span style="font-family:var(--f);font-size:14px;font-weight:700;color:#fff">English</span>
+      </div>
+      <div id="lang-hi" onclick="toggleLang('hi')" style="flex:1;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s">
+        <span style="font-family:var(--f);font-size:14px;font-weight:700;color:var(--muted)">हिन्दी</span>
+      </div>
+    </div>
+
+    <div style="flex:1"></div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot active"></div></div>
+    <button class="btn btn-primary mt20" style="font-size:16px">Let's Begin →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S05 · SIGN UP
+══════════════════════════════════════ -->
+<div id="s05">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <div style="padding:12px 20px 0;display:flex;align-items:center;gap:12px">
+    <div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg width="26" height="26" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="13" fill="#1B4332"/><path d="M15 40V12h13c5.5 0 10 4.5 10 10s-4.5 10-10 10H21v8H15z" fill="white"/><circle cx="37" cy="16" r="3" fill="#74B49B"/></svg>
+      <span style="font-family:var(--f);font-weight:800;font-size:16px;color:var(--dark)">prakrit<span style="color:var(--orange)">.ai</span></span>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt16">
+    <div class="h2">Create your account</div>
+    <div class="body-text mt8 mb24">Join thousands of families managing their health with AI.</div>
+
+    <div class="input-wrap">
+      <div class="input-label">Mobile Number</div>
+      <div class="input-prefix">
+        <span style="font-size:16px">🇮🇳</span>
+        <span style="color:var(--muted);font-size:14px">+91</span>
+        <div class="input-divider"></div>
+        <span class="input-placeholder" style="font-size:15px;color:var(--muted)">98765 43210</span>
+      </div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Full Name</div>
+      <div class="input-field focus">Priya Sharma</div>
+    </div>
+
+    <button class="btn btn-green mt8">Send OTP →</button>
+
+    <div class="divider-text mt20">or continue with</div>
+
+    <button class="btn btn-white mt12" style="gap:10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      <span>Continue with Google</span>
+    </button>
+
+    <div class="text-center mt20" style="font-size:12px;color:var(--muted);line-height:1.6">By signing up you agree to our <span style="color:var(--orange);font-weight:600">Terms of Service</span> and <span style="color:var(--orange);font-weight:600">Privacy Policy</span></div>
+
+    <div class="text-center mt16 mb20" style="font-size:13px;color:var(--muted)">Already have an account? <span style="color:var(--green);font-weight:700;cursor:pointer">Sign In</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S06 · OTP VERIFICATION
+══════════════════════════════════════ -->
+<div id="s06">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <div class="s-header"><div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div><div class="s-title">Verify your number</div></div>
+
+  <div class="screen-inner px20 pt16">
+    <!-- phone illustration -->
+    <div style="display:flex;justify-content:center;margin-bottom:24px">
+      <div style="width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,var(--sage-l),var(--sage));display:flex;align-items:center;justify-content:center;font-size:34px">📱</div>
+    </div>
+
+    <div class="text-center">
+      <div class="h2">Enter OTP</div>
+      <div class="body-text mt8">OTP sent to <span class="f-bold" style="color:var(--dark)">+91 98765 43210</span></div>
+      <div style="font-size:12px;color:var(--orange);font-family:var(--f);font-weight:600;cursor:pointer;margin-top:4px">Change number</div>
+    </div>
+
+    <div class="otp-row mt28" style="margin-top:28px">
+      <div class="otp-box filled">4</div>
+      <div class="otp-box filled">8</div>
+      <div class="otp-box filled">3</div>
+      <div class="otp-box active">_</div>
+      <div class="otp-box empty">·</div>
+      <div class="otp-box empty">·</div>
+    </div>
+
+    <div class="text-center mt20">
+      <div style="font-size:13px;color:var(--muted)">Resend OTP in <span class="f-bold" style="color:var(--dark)">0:38</span></div>
+    </div>
+
+    <div class="mt28" style="margin-top:28px">
+      <button class="btn btn-green">Verify & Continue →</button>
+    </div>
+
+    <div class="card-sage mt20" style="margin-top:20px">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <span style="font-size:18px">🔒</span>
+        <div style="font-size:12px;color:var(--green-l);line-height:1.5;font-family:var(--fi)">Your number is only used for verification. We never share it with third parties.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S07 · PROFILE SETUP
+══════════════════════════════════════ -->
+<div id="s07">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <div class="s-header"><div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div><div class="s-title">Set up your profile</div></div>
+
+  <div class="screen-inner px20">
+    <!-- avatar picker -->
+    <div class="text-center mt8 mb20">
+      <div style="position:relative;display:inline-block">
+        <div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--sage-l),var(--sage));display:flex;align-items:center;justify-content:center;font-size:44px;border:3px solid var(--green)">👩</div>
+        <div style="position:absolute;bottom:0;right:0;width:28px;height:28px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;border:2px solid var(--cream)">📷</div>
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:var(--orange);font-family:var(--f);font-weight:600;cursor:pointer">Change Photo</div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Full Name</div>
+      <div class="input-field focus">Priya Sharma</div>
+    </div>
+
+    <div class="input-row">
+      <div class="input-wrap">
+        <div class="input-label">Date of Birth</div>
+        <div class="select-row">
+          <span>14 Mar 1992</span>
+          <span style="color:var(--muted);font-size:12px">▾</span>
+        </div>
+      </div>
+      <div class="input-wrap">
+        <div class="input-label">Age</div>
+        <div class="input-field">34</div>
+      </div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Gender</div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1;height:48px;border-radius:12px;border:1.5px solid var(--green);background:#e8f4ef;display:flex;align-items:center;justify-content:center;cursor:pointer;gap:8px">
+          <span>👩</span><span style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--green)">Female</span>
+        </div>
+        <div style="flex:1;height:48px;border-radius:12px;border:1.5px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;gap:8px">
+          <span>👨</span><span style="font-family:var(--f);font-size:13px;font-weight:600;color:var(--muted)">Male</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Blood Type</div>
+      <div class="select-row">
+        <span>B+</span>
+        <span style="color:var(--muted);font-size:12px">▾</span>
+      </div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Any Known Conditions? <span style="font-weight:400;color:var(--muted)">(optional)</span></div>
+      <div class="input-field" style="color:var(--muted)">e.g. Diabetes, Hypertension…</div>
+    </div>
+
+    <button class="btn btn-green mt8 mb20">Save & Continue →</button>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+  S08 · DASHBOARD — ENGLISH
+══════════════════════════════════════ -->
+<div id="s08">
+<div class="screen-full">
+  <!-- green header band -->
+  <div style="background:linear-gradient(160deg,var(--green) 0%,var(--green-l) 100%);padding:14px 20px 20px;flex-shrink:0;position:relative;overflow:hidden">
+    <svg style="position:absolute;top:-30px;right:-30px;opacity:.08" width="140" height="140" viewBox="0 0 140 140" fill="none"><path d="M10 130 Q10 10 130 10 Q130 70 70 100 Q40 115 10 130Z" fill="#fff"/></svg>
+    <div class="status-bar" style="padding:0 0 10px;height:auto"><span class="status-time light" style="font-size:14px">9:41</span><div class="status-icons"><svg class="si light" viewBox="0 0 24 24"><path d="M1.42 9a16 16 0 0121.16 0M5 12.55a11 11 0 0114.08 0M10.71 17l1.29 1.29L13.29 17a1 1 0 00-2.58 0z"/></svg><svg class="si light" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <!-- greeting row -->
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,.6);font-family:var(--f);letter-spacing:.06em;text-transform:uppercase">Good morning</div>
+        <div style="font-family:var(--f);font-size:22px;font-weight:800;color:#fff;margin-top:2px">Priya 🌿</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:3px">Wed, 16 Jul 2026</div>
+      </div>
+      <div style="position:relative">
+        <div style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer">👩</div>
+        <div style="position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--warn);border:2px solid var(--green)"></div>
+      </div>
+    </div>
+    <!-- summary pills -->
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:6px">
+        <span style="font-size:13px">👨‍👩‍👧‍👦</span><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">4 Family</span>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:6px">
+        <span style="font-size:13px">📋</span><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">12 Docs</span>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:6px">
+        <span style="font-size:13px">💊</span><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">3 Meds</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-inner">
+    <!-- member selector -->
+    <div style="padding:14px 20px 0">
+      <div class="member-pills">
+        <div class="mpill active"><div class="mpill-dot" style="background:var(--orange)"></div>Priya</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--warn)"></div>Ramesh</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--danger)"></div>Meera</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--success)"></div>Riya</div>
+      </div>
+    </div>
+
+    <!-- health stats row -->
+    <div class="px20 mt16">
+      <div class="sec-hdr"><div class="sec-hdr-title">Health Snapshot</div><div class="sec-hdr-link">View Insights →</div></div>
+      <div style="display:flex;gap:10px">
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:18px">🩸</span>
+            <span class="badge badge-high">HIGH</span>
+          </div>
+          <div class="stat-val">7.2<span style="font-size:14px">%</span></div>
+          <div class="stat-unit">HbA1c</div>
+          <div class="stat-label">Ramesh • Jul 2026</div>
+          <div class="stat-trend up">↓ Improving from 7.8%</div>
+        </div>
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:18px">❤️</span>
+            <span class="badge badge-high">HIGH</span>
+          </div>
+          <div class="stat-val" style="font-size:18px">138/86</div>
+          <div class="stat-unit">mmHg · BP</div>
+          <div class="stat-label">Meera • Jul 2026</div>
+          <div class="stat-trend stable">→ Stable</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- quick actions -->
+    <div class="px20 mt20">
+      <div class="sec-hdr"><div class="sec-hdr-title">Quick Actions</div></div>
+      <div class="qa-grid">
+        <div class="qa-item"><div class="qa-icon" style="background:linear-gradient(135deg,#e8f4ef,#c8e6d9)">📋</div><div class="qa-label">Upload Report</div></div>
+        <div class="qa-item"><div class="qa-icon" style="background:linear-gradient(135deg,#fde8d8,#fbd0b0)">💊</div><div class="qa-label">Medications</div></div>
+        <div class="qa-item"><div class="qa-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">👨‍👩‍👧‍👦</div><div class="qa-label">Family Circle</div></div>
+        <div class="qa-item"><div class="qa-icon" style="background:linear-gradient(135deg,#fde8ed,#fbd0d8)">🚨</div><div class="qa-label">Emergency</div></div>
+      </div>
+    </div>
+
+    <!-- recent activity -->
+    <div class="px20 mt20 mb16">
+      <div class="sec-hdr"><div class="sec-hdr-title">Recent Activity</div><div class="sec-hdr-link">See all</div></div>
+      <div class="activity-item">
+        <div class="activity-icon" style="background:#e8f4ef">📊</div>
+        <div class="activity-info"><div class="activity-title">Ramesh's HbA1c improved to 7.2%</div><div class="activity-time">Today · AI Insight</div></div>
+        <span class="badge badge-up">↑ Good</span>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon" style="background:#fde8d8">💊</div>
+        <div class="activity-info"><div class="activity-title">Metformin 500mg — Morning dose due</div><div class="activity-time">Today 8:00 AM</div></div>
+        <span class="badge badge-stable">Pending</span>
+      </div>
+      <div class="activity-item" style="border-bottom:none">
+        <div class="activity-icon" style="background:#dbeafe">📋</div>
+        <div class="activity-info"><div class="activity-title">Meera's BP report uploaded</div><div class="activity-time">Yesterday · Dr. Anjali Mehta</div></div>
+        <span class="badge badge-up">✓ Done</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- bottom nav -->
+  <div class="bottom-nav">
+    <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Chat</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg><span>Docs</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>Insights</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span>Family</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S09 · DASHBOARD — HINDI
+══════════════════════════════════════ -->
+<div id="s09">
+<div class="screen-full">
+  <div style="background:linear-gradient(160deg,var(--green) 0%,var(--green-l) 100%);padding:14px 20px 20px;flex-shrink:0;position:relative;overflow:hidden">
+    <svg style="position:absolute;top:-30px;right:-30px;opacity:.08" width="140" height="140" viewBox="0 0 140 140" fill="none"><path d="M10 130 Q10 10 130 10 Q130 70 70 100 Q40 115 10 130Z" fill="#fff"/></svg>
+    <div class="status-bar" style="padding:0 0 10px;height:auto"><span class="status-time light" style="font-size:14px">9:41</span><div class="status-icons"><svg class="si light" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,.6);font-family:var(--f);letter-spacing:.06em;text-transform:uppercase">शुभ प्रभात</div>
+        <div style="font-family:var(--f);font-size:22px;font-weight:800;color:#fff;margin-top:2px">प्रिया 🌿</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:3px">बुधवार, 16 जुलाई 2026</div>
+      </div>
+      <div style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer">👩</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:6px"><span style="font-size:13px">👨‍👩‍👧‍👦</span><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">4 परिवार</span></div>
+      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:6px"><span style="font-size:13px">📋</span><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">12 दस्तावेज़</span></div>
+      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:6px"><span style="font-size:13px">💊</span><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">3 दवाइयाँ</span></div>
+    </div>
+  </div>
+
+  <div class="screen-inner">
+    <div style="padding:14px 20px 0">
+      <div class="member-pills">
+        <div class="mpill active"><div class="mpill-dot" style="background:var(--orange)"></div>प्रिया</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--warn)"></div>रमेश</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--danger)"></div>मीरा देवी</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--success)"></div>रिया</div>
+      </div>
+    </div>
+
+    <div class="px20 mt16">
+      <div class="sec-hdr"><div class="sec-hdr-title">स्वास्थ्य सारांश</div><div class="sec-hdr-link">जानकारी देखें →</div></div>
+      <div style="display:flex;gap:10px">
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-size:18px">🩸</span><span class="badge badge-high">उच्च</span></div>
+          <div class="stat-val">7.2<span style="font-size:14px">%</span></div>
+          <div class="stat-unit">HbA1c</div>
+          <div class="stat-label">रमेश • जुलाई 2026</div>
+          <div class="stat-trend up">↓ 7.8% से बेहतर</div>
+        </div>
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-size:18px">❤️</span><span class="badge badge-high">उच्च</span></div>
+          <div class="stat-val" style="font-size:18px">138/86</div>
+          <div class="stat-unit">mmHg · रक्तचाप</div>
+          <div class="stat-label">मीरा • जुलाई 2026</div>
+          <div class="stat-trend stable">→ स्थिर</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px20 mt20">
+      <div class="sec-hdr"><div class="sec-hdr-title">त्वरित क्रियाएँ</div></div>
+      <div class="qa-grid">
+        <div class="qa-item"><div class="qa-icon" style="background:linear-gradient(135deg,#e8f4ef,#c8e6d9)">📋</div><div class="qa-label">रिपोर्ट अपलोड</div></div>
+        <div class="qa-item"><div class="qa-icon" style="background:linear-gradient(135deg,#fde8d8,#fbd0b0)">💊</div><div class="qa-label">दवाइयाँ</div></div>
+        <div class="qa-item"><div class="qa-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">👨‍👩‍👧‍👦</div><div class="qa-label">परिवार</div></div>
+        <div class="qa-item"><div class="qa-icon" style="background:linear-gradient(135deg,#fde8ed,#fbd0d8)">🚨</div><div class="qa-label">आपातकाल</div></div>
+      </div>
+    </div>
+
+    <div class="px20 mt20 mb16">
+      <div class="sec-hdr"><div class="sec-hdr-title">हाल की गतिविधि</div><div class="sec-hdr-link">सब देखें</div></div>
+      <div class="activity-item">
+        <div class="activity-icon" style="background:#e8f4ef">📊</div>
+        <div class="activity-info"><div class="activity-title">रमेश का HbA1c 7.2% हुआ — बेहतर हुआ</div><div class="activity-time">आज · AI विश्लेषण</div></div>
+        <span class="badge badge-up">↑ अच्छा</span>
+      </div>
+      <div class="activity-item" style="border-bottom:none">
+        <div class="activity-icon" style="background:#fde8d8">💊</div>
+        <div class="activity-info"><div class="activity-title">Metformin 500mg — सुबह की खुराक बाकी है</div><div class="activity-time">आज सुबह 8:00</div></div>
+        <span class="badge badge-stable">बाकी</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>होम</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>चैट</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg><span>दस्तावेज़</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>स्वास्थ्य</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>परिवार</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S10 · CHAT — PRAKRIT GPT
+══════════════════════════════════════ -->
+<div id="s10">
+<div class="screen-full">
+  <!-- chat header -->
+  <div style="background:#fff;border-bottom:1.5px solid var(--border);flex-shrink:0">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 16px 12px">
+      <div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div>
+      <div style="width:40px;height:40px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center">
+        <svg width="22" height="22" viewBox="0 0 52 52" fill="none"><path d="M15 40V12h13c5.5 0 10 4.5 10 10s-4.5 10-10 10H21v8H15z" fill="white"/><circle cx="37" cy="16" r="3" fill="#74B49B"/></svg>
+      </div>
+      <div style="flex:1">
+        <div style="font-family:var(--f);font-size:15px;font-weight:800;color:var(--dark)">Prakrit AI</div>
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:7px;height:7px;border-radius:50%;background:var(--success)"></div><span style="font-size:11px;color:var(--success);font-family:var(--f);font-weight:600">Online</span></div>
+      </div>
+      <!-- member selector chip -->
+      <div style="background:var(--surf);border:1.5px solid var(--border);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer">
+        <span style="font-size:12px">👨</span>
+        <span style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--dark)">Ramesh</span>
+        <span style="font-size:10px;color:var(--muted)">▾</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- chat messages -->
+  <div class="screen-inner" style="background:#f5f0ea;padding:12px 0">
+    <!-- date label -->
+    <div class="text-center mb12" style="margin-bottom:12px"><span style="font-size:11px;color:var(--muted);background:#e8e0d4;padding:4px 12px;border-radius:50px;font-family:var(--f);font-weight:600">Today, 9:38 AM</span></div>
+
+    <div class="chat-area">
+      <!-- user message -->
+      <div class="chat-user-time chat-time">9:38 AM</div>
+      <div class="chat-bubble chat-user">Ramesh ka HbA1c kya hai? 🤔</div>
+
+      <!-- AI response -->
+      <div class="chat-ai-time chat-time mt8" style="margin-top:8px">9:38 AM · Prakrit AI</div>
+      <div class="chat-bubble chat-ai" style="max-width:88%">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+          <span style="font-size:14px">🩸</span>
+          <span style="font-family:var(--f);font-size:13px;font-weight:800;color:var(--dark)">Ramesh's HbA1c — Jul 2026</span>
+        </div>
+        <!-- value box -->
+        <div style="background:linear-gradient(135deg,#fde8d8,#fbd0b0);border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-family:var(--f);font-size:24px;font-weight:800;color:var(--dark)">7.2<span style="font-size:14px">%</span></div>
+            <div style="font-size:10px;color:var(--muted);font-family:var(--f)">Target: &lt;7.0%</div>
+          </div>
+          <div style="text-align:right">
+            <span class="badge badge-high">HIGH</span>
+            <div style="font-size:11px;color:var(--success);font-weight:700;font-family:var(--f);margin-top:4px">↓ from 7.8% (Apr)</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--dark);line-height:1.6;font-family:var(--fi)">
+          <strong>Trend:</strong> Improving 📉 — down from 7.8% three months ago.<br/><br/>
+          <strong>Recommendation:</strong> Continue Metformin as prescribed. Consider adding a 30-min evening walk. Next test in 3 months.
+        </div>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);display:flex;gap:6px">
+          <div style="background:var(--surf);border-radius:8px;padding:5px 10px;font-size:11px;font-family:var(--f);font-weight:600;color:var(--green);cursor:pointer">View Report →</div>
+          <div style="background:var(--surf);border-radius:8px;padding:5px 10px;font-size:11px;font-family:var(--f);font-weight:600;color:var(--green);cursor:pointer">Compare →</div>
+        </div>
+      </div>
+
+      <!-- follow-up user -->
+      <div class="chat-user-time chat-time mt8" style="margin-top:8px">9:40 AM</div>
+      <div class="chat-bubble chat-user">Koi aur test dena chahiye?</div>
+
+      <!-- AI typing indicator -->
+      <div class="chat-ai-time chat-time mt8" style="margin-top:8px">9:41 AM</div>
+      <div class="chat-bubble chat-ai" style="padding:8px 14px">
+        <div class="chat-typing">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- input bar -->
+  <div style="background:#fff;border-top:1.5px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;padding-bottom:20px">
+    <div style="flex:1;height:44px;background:var(--surf);border-radius:22px;padding:0 16px;display:flex;align-items:center;font-size:14px;color:var(--muted);font-family:var(--fi)">Ask anything about health…</div>
+    <div style="width:44px;height:44px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S11 · VOICE MODE — LISTENING
+══════════════════════════════════════ -->
+<div id="s11">
+<div class="screen-full very-dark" style="align-items:center;justify-content:space-between;padding:0">
+  <svg style="position:absolute;top:-40px;left:-40px;opacity:.06" width="200" height="200" viewBox="0 0 140 140" fill="none"><path d="M10 130 Q10 10 130 10 Q130 70 70 100 Q40 115 10 130Z" fill="#74B49B"/></svg>
+  <svg style="position:absolute;bottom:-40px;right:-40px;opacity:.05;transform:rotate(180deg)" width="200" height="200" viewBox="0 0 140 140" fill="none"><path d="M10 130 Q10 10 130 10 Q130 70 70 100 Q40 115 10 130Z" fill="#74B49B"/></svg>
+
+  <div class="status-bar" style="width:100%"><span class="status-time light">9:41</span><div class="status-icons"><svg class="si light" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <!-- logo -->
+  <div style="display:flex;flex-direction:column;align-items:center;margin-top:16px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <svg width="36" height="36" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="13" fill="rgba(255,255,255,.1)"/><path d="M15 40V12h13c5.5 0 10 4.5 10 10s-4.5 10-10 10H21v8H15z" fill="white"/><circle cx="37" cy="16" r="3" fill="#74B49B"/></svg>
+      <span style="font-family:var(--f);font-weight:800;font-size:22px;color:#fff">prakrit<span style="color:var(--orange)">.ai</span></span>
+    </div>
+  </div>
+
+  <!-- pulse animation -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:24px">
+    <div class="pulse-wrap">
+      <div class="pulse-r1"></div>
+      <div class="pulse-r2"></div>
+      <div class="pulse-core">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/></svg>
+      </div>
+    </div>
+    <div style="font-family:var(--f);font-size:18px;font-weight:700;color:#fff;letter-spacing:.06em">Listening…</div>
+  </div>
+
+  <!-- waveform -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <div class="waveform">
+      <div class="wave-bar" style="height:10px;animation:wave-anim .8s ease-in-out infinite .0s"></div>
+      <div class="wave-bar" style="height:18px;animation:wave-anim .8s ease-in-out infinite .06s"></div>
+      <div class="wave-bar" style="height:28px;animation:wave-anim .8s ease-in-out infinite .12s"></div>
+      <div class="wave-bar" style="height:36px;animation:wave-anim .8s ease-in-out infinite .18s;background:rgba(196,82,26,.8)"></div>
+      <div class="wave-bar" style="height:44px;animation:wave-anim .8s ease-in-out infinite .24s;background:var(--orange)"></div>
+      <div class="wave-bar" style="height:38px;animation:wave-anim .8s ease-in-out infinite .30s;background:rgba(196,82,26,.8)"></div>
+      <div class="wave-bar" style="height:28px;animation:wave-anim .8s ease-in-out infinite .36s"></div>
+      <div class="wave-bar" style="height:20px;animation:wave-anim .8s ease-in-out infinite .42s"></div>
+      <div class="wave-bar" style="height:14px;animation:wave-anim .8s ease-in-out infinite .48s"></div>
+      <div class="wave-bar" style="height:24px;animation:wave-anim .8s ease-in-out infinite .54s"></div>
+      <div class="wave-bar" style="height:34px;animation:wave-anim .8s ease-in-out infinite .60s;background:rgba(196,82,26,.6)"></div>
+      <div class="wave-bar" style="height:22px;animation:wave-anim .8s ease-in-out infinite .66s"></div>
+      <div class="wave-bar" style="height:12px;animation:wave-anim .8s ease-in-out infinite .72s"></div>
+    </div>
+    <!-- transcript preview -->
+    <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 20px;max-width:280px;text-align:center">
+      <span style="font-size:13px;color:rgba(255,255,255,.7);font-family:var(--fi);">"Ramesh ka HbA1c batao…"</span>
+    </div>
+  </div>
+
+  <!-- stop button -->
+  <div style="padding-bottom:48px;display:flex;flex-direction:column;align-items:center;gap:12px">
+    <div style="width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <div style="width:22px;height:22px;border-radius:4px;background:#fff"></div>
+    </div>
+    <span style="font-family:var(--f);font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase">Tap to stop</span>
+    <!-- wavy line deco -->
+    <svg style="opacity:.12;margin-top:8px" width="200" height="20" viewBox="0 0 200 20"><path d="M0 10 Q25 0 50 10 Q75 20 100 10 Q125 0 150 10 Q175 20 200 10" stroke="#74B49B" stroke-width="1.5" fill="none"/></svg>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S12 · DOCUMENTS LIST
+══════════════════════════════════════ -->
+<div id="s12">
+<div class="screen-full">
+  <div style="background:#fff;border-bottom:1.5px solid var(--border);flex-shrink:0">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="padding:6px 20px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div class="s-title" style="padding:0">Documents</div>
+        <div style="width:34px;height:34px;border-radius:50%;background:var(--surf);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">⚙️</div>
+      </div>
+      <div class="search-bar" style="margin-bottom:12px">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="Search documents…" readonly/>
+      </div>
+      <div class="filter-tabs">
+        <div class="filter-tab active">All (12)</div>
+        <div class="filter-tab">Lab Reports</div>
+        <div class="filter-tab">Prescriptions</div>
+        <div class="filter-tab">Scans</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt12" style="position:relative">
+    <div class="doc-card">
+      <div class="doc-thumb lab">🧪</div>
+      <div class="doc-info">
+        <div class="doc-name">Ramesh — HbA1c Report</div>
+        <div class="doc-meta">Apollo Diagnostics · 14 Jul 2026</div>
+        <div style="display:flex;gap:6px;margin-top:6px"><span class="pill pill-sage" style="font-size:10px">Ramesh</span><span class="badge badge-up">✓ Analyzed</span></div>
+      </div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-thumb lab">🩺</div>
+      <div class="doc-info">
+        <div class="doc-name">Meera — BP Monitoring Report</div>
+        <div class="doc-meta">Dr. Anjali Mehta · 12 Jul 2026</div>
+        <div style="display:flex;gap:6px;margin-top:6px"><span class="pill pill-orange" style="font-size:10px">Meera</span><span class="badge badge-up">✓ Analyzed</span></div>
+      </div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-thumb rx">💊</div>
+      <div class="doc-info">
+        <div class="doc-name">Ramesh — Prescription Jul 2026</div>
+        <div class="doc-meta">Dr. Anjali Mehta · 10 Jul 2026</div>
+        <div style="display:flex;gap:6px;margin-top:6px"><span class="pill pill-sage" style="font-size:10px">Ramesh</span><span class="badge badge-up">✓ Analyzed</span></div>
+      </div>
+    </div>
+    <div class="doc-card">
+      <div class="doc-thumb scan">🫁</div>
+      <div class="doc-info">
+        <div class="doc-name">Meera — Chest X-Ray</div>
+        <div class="doc-meta">City Radiology · 28 Jun 2026</div>
+        <div style="display:flex;gap:6px;margin-top:6px"><span class="pill pill-orange" style="font-size:10px">Meera</span><span class="badge badge-stable">Pending</span></div>
+      </div>
+    </div>
+    <div style="height:72px"></div>
+    <button class="fab">+</button>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Chat</span></div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Docs</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>Insights</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span>Family</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S13 · SCAN / UPLOAD
+══════════════════════════════════════ -->
+<div id="s13">
+<div class="screen-full" style="background:#111">
+  <div class="status-bar" style="background:#111"><span class="status-time light">9:41</span><div class="status-icons"><svg class="si light" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 20px;flex-shrink:0">
+    <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><polyline points="15,18 9,12 15,6"/></svg>
+    </div>
+    <span style="font-family:var(--f);font-size:15px;font-weight:700;color:#fff">Scan Document</span>
+    <!-- member selector -->
+    <div style="background:rgba(255,255,255,.12);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:5px;cursor:pointer">
+      <span style="font-size:11px;color:#fff;font-family:var(--f);font-weight:700">Ramesh</span>
+      <span style="font-size:10px;color:rgba(255,255,255,.6)">▾</span>
+    </div>
+  </div>
+
+  <!-- camera viewfinder -->
+  <div style="flex:1;padding:0 20px;display:flex;flex-direction:column">
+    <div class="cam-frame" style="flex:1">
+      <!-- simulated document in frame -->
+      <div style="width:75%;height:65%;background:rgba(255,255,255,.9);border-radius:4px;display:flex;flex-direction:column;padding:12px;gap:5px">
+        <div style="height:10px;background:#ddd;border-radius:3px;width:60%"></div>
+        <div style="height:7px;background:#eee;border-radius:3px"></div>
+        <div style="height:7px;background:#eee;border-radius:3px;width:80%"></div>
+        <div style="height:1px;background:#ddd;margin:4px 0"></div>
+        <div style="height:7px;background:#eee;border-radius:3px"></div>
+        <div style="height:7px;background:rgba(196,82,26,.2);border-radius:3px;width:70%"></div>
+        <div style="height:7px;background:rgba(244,63,94,.15);border-radius:3px;width:50%"></div>
+      </div>
+      <!-- scan line animation -->
+      <div style="position:absolute;top:30%;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);animation:scan-line 2s ease-in-out infinite"></div>
+      <!-- corners -->
+      <div class="cam-corner tl"></div>
+      <div class="cam-corner tr"></div>
+      <div class="cam-corner bl"></div>
+      <div class="cam-corner br"></div>
+    </div>
+    <div class="text-center" style="padding:12px 0;color:rgba(255,255,255,.6);font-size:12px;font-family:var(--f)">Align document within the frame</div>
+  </div>
+
+  <!-- bottom controls -->
+  <div style="background:rgba(0,0,0,.6);padding:16px 24px 28px;flex-shrink:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
+        <div style="width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:20px">🖼️</div>
+        <span style="font-size:10px;color:rgba(255,255,255,.6);font-family:var(--f)">Gallery</span>
+      </div>
+      <!-- shutter -->
+      <div style="width:70px;height:70px;border-radius:50%;border:3px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <div style="width:58px;height:58px;border-radius:50%;background:#fff"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
+        <div style="width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:20px">📄</div>
+        <span style="font-size:10px;color:rgba(255,255,255,.6);font-family:var(--f)">PDF</span>
+      </div>
+    </div>
+    <div class="text-center" style="font-size:11px;color:rgba(255,255,255,.4);font-family:var(--f)">or Upload from Gallery / Upload PDF</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S14 · AI ANALYSIS RESULT
+══════════════════════════════════════ -->
+<div id="s14">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+  <div class="s-header"><div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div><div class="s-title">Analysis Result</div></div>
+
+  <div class="screen-inner px20">
+    <!-- success header -->
+    <div style="background:linear-gradient(135deg,#d1f0e2,#a7e3c6);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div style="width:44px;height:44px;border-radius:12px;background:var(--success);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">✓</div>
+      <div>
+        <div style="font-family:var(--f);font-size:15px;font-weight:800;color:var(--green)">Analysis Complete</div>
+        <div style="font-size:12px;color:var(--green-l);margin-top:2px">Ramesh — HbA1c Report · Jul 14, 2026</div>
+      </div>
+    </div>
+
+    <!-- document info -->
+    <div class="card mb16" style="margin-bottom:16px;display:flex;gap:12px;align-items:center">
+      <div class="doc-thumb lab" style="width:52px;height:64px">🧪</div>
+      <div>
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Apollo Diagnostics — Complete Blood Count + HbA1c</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px">14 Jul 2026 · PDF · 2 pages</div>
+        <div style="margin-top:6px;display:flex;gap:6px"><span class="pill pill-sage" style="font-size:10px">Ramesh</span><span class="pill pill-green" style="font-size:10px">Lab Report</span></div>
+      </div>
+    </div>
+
+    <!-- extracted data table -->
+    <div class="card mb16" style="margin-bottom:16px">
+      <div style="font-family:var(--f);font-size:13px;font-weight:800;color:var(--dark);margin-bottom:12px">Extracted Values</div>
+      <div class="lab-row" style="padding-top:0">
+        <div class="lab-name">HbA1c</div>
+        <div class="lab-val orange">7.2%</div>
+        <div><span class="badge badge-high">HIGH</span></div>
+      </div>
+      <div class="lab-row">
+        <div class="lab-name">Fasting Glucose</div>
+        <div class="lab-val orange">124 mg/dL</div>
+        <div><span class="badge badge-high">HIGH</span></div>
+      </div>
+      <div class="lab-row">
+        <div class="lab-name">TSH</div>
+        <div class="lab-val">2.3 mIU/L</div>
+        <div><span class="badge badge-normal">NORMAL</span></div>
+      </div>
+      <div class="lab-row">
+        <div class="lab-name">Haemoglobin</div>
+        <div class="lab-val">13.8 g/dL</div>
+        <div><span class="badge badge-normal">NORMAL</span></div>
+      </div>
+      <div class="lab-row" style="border-bottom:none">
+        <div class="lab-name">Creatinine</div>
+        <div class="lab-val">0.9 mg/dL</div>
+        <div><span class="badge badge-normal">NORMAL</span></div>
+      </div>
+    </div>
+
+    <!-- AI summary -->
+    <div class="card-sage mb16" style="margin-bottom:16px">
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <div style="width:28px;height:28px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;margin-top:2px">✦</div>
+        <div>
+          <div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--green);margin-bottom:5px">Prakrit AI Summary</div>
+          <div style="font-size:12px;color:var(--green-l);line-height:1.6;font-family:var(--fi)">Ramesh's HbA1c has improved from 7.8% to 7.2%, showing good response to Metformin. Fasting glucose remains above target. Kidney function (creatinine) and thyroid are normal. Continue current medication and schedule a follow-up in 3 months.</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-green mb20" style="margin-bottom:20px">Save to Health Record →</button>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+  S15 · HEALTH OVERVIEW
+══════════════════════════════════════ -->
+<div id="s15">
+<div class="screen-full">
+  <div style="background:#fff;border-bottom:1.5px solid var(--border);flex-shrink:0">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="padding:6px 20px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div class="s-title" style="padding:0">Health Insights</div>
+        <div style="background:var(--surf);border-radius:50px;padding:5px 12px;font-size:11px;font-family:var(--f);font-weight:700;color:var(--muted);cursor:pointer">↻ Refresh</div>
+      </div>
+      <div class="member-pills">
+        <div class="mpill"><div class="mpill-dot" style="background:var(--orange)"></div>Priya</div>
+        <div class="mpill active"><div class="mpill-dot" style="background:var(--warn)"></div>Ramesh</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--danger)"></div>Meera</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--success)"></div>Riya</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt12">
+    <!-- AI summary card -->
+    <div class="card-sage mb16" style="margin-bottom:16px">
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <div style="width:28px;height:28px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;margin-top:2px">✦</div>
+        <div>
+          <div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px">AI Health Summary — Ramesh</div>
+          <div style="font-size:12px;color:var(--green-l);line-height:1.6;font-family:var(--fi)">Ramesh's diabetes management is on track. HbA1c has improved 8% from last quarter. Blood pressure remains slightly elevated — lifestyle changes may help. Continue Metformin and Telmisartan as prescribed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- trend summary row -->
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <div style="flex:1;background:#d1f0e2;border-radius:12px;padding:12px;text-align:center">
+        <div style="font-family:var(--f);font-size:22px;font-weight:800;color:var(--success)">3</div>
+        <div style="font-size:10px;font-weight:700;color:var(--success);font-family:var(--f);margin-top:2px">↑ Improving</div>
+      </div>
+      <div style="flex:1;background:#f3f4f6;border-radius:12px;padding:12px;text-align:center">
+        <div style="font-family:var(--f);font-size:22px;font-weight:800;color:var(--muted)">2</div>
+        <div style="font-size:10px;font-weight:700;color:var(--muted);font-family:var(--f);margin-top:2px">→ Stable</div>
+      </div>
+      <div style="flex:1;background:#fde8ed;border-radius:12px;padding:12px;text-align:center">
+        <div style="font-family:var(--f);font-size:22px;font-weight:800;color:var(--danger)">1</div>
+        <div style="font-size:10px;font-weight:700;color:var(--danger);font-family:var(--f);margin-top:2px">↓ Declining</div>
+      </div>
+    </div>
+
+    <!-- insight cards -->
+    <div class="insight-card">
+      <div class="insight-top">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:16px">🩸</span>
+          <div class="insight-title">HbA1c</div>
+        </div>
+        <span class="badge badge-up">↑ Improving</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <div style="font-family:var(--f);font-size:20px;font-weight:800;color:var(--dark)">7.2%</div>
+        <div style="font-size:11px;color:var(--success);font-family:var(--f);font-weight:700">from 7.8% (Apr) · ↓0.6%</div>
+      </div>
+      <div class="insight-body">Good progress on diabetes management. Keep up the diet and exercise routine.</div>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-top">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:16px">❤️</span>
+          <div class="insight-title">Blood Pressure</div>
+        </div>
+        <span class="badge badge-down">↓ Declining</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <div style="font-family:var(--f);font-size:20px;font-weight:800;color:var(--dark)">138/86</div>
+        <div style="font-size:11px;color:var(--danger);font-family:var(--f);font-weight:700">from 132/82 (Apr) · ↑</div>
+      </div>
+      <div class="insight-body">BP has increased slightly. Reduce sodium intake. Telmisartan may need dosage review.</div>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-top">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:16px">🫀</span>
+          <div class="insight-title">Fasting Glucose</div>
+        </div>
+        <span class="badge badge-up">↑ Improving</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <div style="font-family:var(--f);font-size:20px;font-weight:800;color:var(--dark)">124 mg/dL</div>
+        <div style="font-size:11px;color:var(--success);font-family:var(--f);font-weight:700">from 138 (Apr) · ↓14</div>
+      </div>
+      <div class="insight-body">Fasting glucose is improving and approaching normal range. Great consistency.</div>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-top">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:16px">🧬</span>
+          <div class="insight-title">TSH (Thyroid)</div>
+        </div>
+        <span class="badge badge-stable">→ Stable</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <div style="font-family:var(--f);font-size:20px;font-weight:800;color:var(--dark)">2.3 mIU/L</div>
+        <div style="font-size:11px;color:var(--muted);font-family:var(--f);font-weight:700">Normal range · Stable</div>
+      </div>
+      <div class="insight-body">Thyroid function is within normal range. No changes needed.</div>
+    </div>
+
+    <div style="height:16px"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Chat</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg><span>Docs</span></div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>Insights</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Family</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S16 · UPLOAD FOR COMPARISON
+══════════════════════════════════════ -->
+<div id="s16">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+  <div class="s-header"><div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div><div class="s-title">Compare Reports</div></div>
+
+  <div class="screen-inner px20">
+    <!-- info strip -->
+    <div style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-radius:12px;padding:12px 14px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start">
+      <span style="font-size:16px;margin-top:1px">ℹ️</span>
+      <div style="font-size:12px;color:#1e40af;font-family:var(--fi);line-height:1.5">Upload 2 or more same-type reports from different dates to see how values have changed over time.</div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Session Name</div>
+      <div class="input-field focus">Ramesh — HbA1c Comparison Jul 2026</div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Select Family Member</div>
+      <div class="select-row">
+        <div style="display:flex;align-items:center;gap:8px"><span>👨</span><span>Ramesh Sharma</span></div>
+        <span style="color:var(--muted);font-size:12px">▾</span>
+      </div>
+    </div>
+
+    <div class="label-sm mt4 mb8" style="margin-top:4px;margin-bottom:8px">Report Type</div>
+    <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+      <div style="height:36px;padding:0 14px;border-radius:50px;background:var(--green);border:1.5px solid var(--green);display:flex;align-items:center;font-size:12px;font-weight:700;font-family:var(--f);color:#fff;cursor:pointer">Lab Report</div>
+      <div class="filter-tab">Prescription</div>
+      <div class="filter-tab">Scan</div>
+    </div>
+
+    <div class="label-sm mb12" style="margin-bottom:12px">Add Reports (minimum 2)</div>
+
+    <!-- report 1 -->
+    <div class="card mb10" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="doc-thumb lab" style="width:44px;height:52px;font-size:18px">🧪</div>
+        <div style="flex:1">
+          <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">HbA1c Report — Apr 2026</div>
+          <div style="font-size:11px;color:var(--muted)">Apollo Diagnostics</div>
+        </div>
+        <div style="width:28px;height:28px;border-radius:50%;background:#fde8ed;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--danger)">✕</div>
+      </div>
+    </div>
+
+    <!-- report 2 -->
+    <div class="card mb10" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="doc-thumb lab" style="width:44px;height:52px;font-size:18px">🧪</div>
+        <div style="flex:1">
+          <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">HbA1c Report — Jul 2026</div>
+          <div style="font-size:11px;color:var(--muted)">Apollo Diagnostics</div>
+        </div>
+        <div style="width:28px;height:28px;border-radius:50%;background:#fde8ed;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--danger)">✕</div>
+      </div>
+    </div>
+
+    <!-- add more -->
+    <div style="border:2px dashed var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin-bottom:24px">
+      <div style="width:32px;height:32px;border-radius:50%;background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted)">+</div>
+      <span style="font-family:var(--f);font-size:13px;font-weight:600;color:var(--muted)">Add another report</span>
+    </div>
+
+    <button class="btn btn-green mb20" style="margin-bottom:20px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+      Compare Reports
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S17 · COMPARISON RESULTS
+══════════════════════════════════════ -->
+<div id="s17">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+  <div class="s-header"><div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div><div class="s-title">Comparison Results</div></div>
+
+  <div class="screen-inner px20">
+    <!-- session info -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div>
+        <div style="font-family:var(--f);font-size:14px;font-weight:700;color:var(--dark)">Ramesh — HbA1c Comparison</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Apr 2026 → Jul 2026 · 2 reports</div>
+      </div>
+      <span class="badge badge-up">↑ Improved</span>
+    </div>
+
+    <!-- comparison table -->
+    <div class="card mb16" style="margin-bottom:16px;padding:0;overflow:hidden">
+      <div class="comp-hdr" style="padding:10px 14px;background:var(--surf)">
+        <div class="comp-metric" style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Metric</div>
+        <div class="comp-prev" style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Apr '26</div>
+        <div class="comp-curr" style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Jul '26</div>
+        <div class="comp-trend"></div>
+      </div>
+      <div style="padding:0 14px">
+        <div class="comp-row">
+          <div class="comp-metric">HbA1c</div>
+          <div class="comp-prev">7.8%</div>
+          <div class="comp-curr" style="color:var(--success)">7.2%</div>
+          <div class="comp-trend trend-up">↓</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-metric">Fasting Glucose</div>
+          <div class="comp-prev">138</div>
+          <div class="comp-curr" style="color:var(--success)">124</div>
+          <div class="comp-trend trend-up">↓</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-metric">TSH</div>
+          <div class="comp-prev">2.1</div>
+          <div class="comp-curr">2.3</div>
+          <div class="comp-trend trend-stable">→</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-metric">Haemoglobin</div>
+          <div class="comp-prev">13.2</div>
+          <div class="comp-curr" style="color:var(--success)">13.8</div>
+          <div class="comp-trend trend-up">↑</div>
+        </div>
+        <div class="comp-row" style="border-bottom:none">
+          <div class="comp-metric">Creatinine</div>
+          <div class="comp-prev">0.8</div>
+          <div class="comp-curr">0.9</div>
+          <div class="comp-trend trend-stable">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- legend -->
+    <div style="display:flex;gap:12px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:5px"><span style="color:var(--success);font-weight:700;font-size:14px">↓↑</span><span style="font-size:11px;color:var(--muted);font-family:var(--f)">Improving</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><span style="color:var(--muted);font-size:14px">→</span><span style="font-size:11px;color:var(--muted);font-family:var(--f)">Stable</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><span style="color:var(--danger);font-weight:700;font-size:14px">↑</span><span style="font-size:11px;color:var(--muted);font-family:var(--f)">Worsening</span></div>
+    </div>
+
+    <!-- AI narrative -->
+    <div class="card-sage mb20" style="margin-bottom:20px">
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <div style="width:26px;height:26px;border-radius:7px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;margin-top:1px">✦</div>
+        <div>
+          <div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px">Prakrit AI — Comparison Analysis</div>
+          <div style="font-size:12px;color:var(--green-l);line-height:1.6;font-family:var(--fi)">Ramesh has shown significant improvement over 3 months. HbA1c dropped from 7.8% to 7.2% (8% reduction). Fasting glucose improved from 138 to 124 mg/dL. Haemoglobin is up — a positive sign. Kidney function is stable. Keep up the current treatment and lifestyle.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <button class="btn btn-outline-green" style="flex:1">Share with Doctor</button>
+      <button class="btn btn-green" style="flex:1">Save Session</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S18 · MEDICATIONS LIST
+══════════════════════════════════════ -->
+<div id="s18">
+<div class="screen-full">
+  <div style="background:#fff;border-bottom:1.5px solid var(--border);flex-shrink:0">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="padding:6px 20px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div class="s-title" style="padding:0">Medications</div>
+        <div style="display:flex;gap:6px">
+          <div style="background:var(--surf);border-radius:50px;padding:5px 12px;font-size:11px;font-family:var(--f);font-weight:700;color:var(--muted);cursor:pointer">Active</div>
+          <div style="background:var(--surf);border-radius:50px;padding:5px 12px;font-size:11px;font-family:var(--f);font-weight:700;color:var(--muted);cursor:pointer">All</div>
+        </div>
+      </div>
+      <!-- member tabs -->
+      <div class="member-pills">
+        <div class="mpill"><div class="mpill-dot" style="background:var(--orange)"></div>Priya</div>
+        <div class="mpill active"><div class="mpill-dot" style="background:var(--warn)"></div>Ramesh</div>
+        <div class="mpill"><div class="mpill-dot" style="background:var(--danger)"></div>Meera</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-inner px20" style="position:relative">
+    <!-- adherence banner -->
+    <div style="background:linear-gradient(135deg,var(--green),var(--green-l));border-radius:14px;padding:14px;margin-top:14px;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:#fff">This Week's Adherence</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.65);margin-top:2px">Ramesh · 5 of 7 days</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:var(--f);font-size:26px;font-weight:800;color:#fff">71%</div>
+        <div style="display:flex;gap:3px;margin-top:4px">
+          <div style="width:14px;height:6px;border-radius:3px;background:#fff;opacity:.9"></div>
+          <div style="width:14px;height:6px;border-radius:3px;background:#fff;opacity:.9"></div>
+          <div style="width:14px;height:6px;border-radius:3px;background:#fff;opacity:.9"></div>
+          <div style="width:14px;height:6px;border-radius:3px;background:#fff;opacity:.9"></div>
+          <div style="width:14px;height:6px;border-radius:3px;background:#fff;opacity:.9"></div>
+          <div style="width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.3)"></div>
+          <div style="width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.3)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- morning -->
+    <div class="med-section-label">🌅 Morning</div>
+    <div class="med-card">
+      <div class="med-icon" style="background:linear-gradient(135deg,#fde8d8,#fbd0b0)">💊</div>
+      <div class="med-info">
+        <div class="med-name">Metformin 500mg</div>
+        <div class="med-detail">With breakfast · 8:00 AM</div>
+        <div style="display:flex;gap:4px;margin-top:6px">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--border)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--border)"></div>
+        </div>
+      </div>
+      <div class="med-check done" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓':''">✓</div>
+    </div>
+    <div class="med-card">
+      <div class="med-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">💉</div>
+      <div class="med-info">
+        <div class="med-name">Telmisartan 40mg</div>
+        <div class="med-detail">Before breakfast · 7:30 AM</div>
+        <div style="display:flex;gap:4px;margin-top:6px">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--danger)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--border)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--border)"></div>
+        </div>
+      </div>
+      <div class="med-check" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓':''"></div>
+    </div>
+
+    <!-- evening -->
+    <div class="med-section-label">🌆 Evening</div>
+    <div class="med-card">
+      <div class="med-icon" style="background:linear-gradient(135deg,#fde8d8,#fbd0b0)">💊</div>
+      <div class="med-info">
+        <div class="med-name">Metformin 500mg</div>
+        <div class="med-detail">With dinner · 8:00 PM</div>
+        <div style="display:flex;gap:4px;margin-top:6px">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--success)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--border)"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--border)"></div>
+        </div>
+      </div>
+      <div class="med-check" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓':''"></div>
+    </div>
+
+    <div style="height:72px"></div>
+    <button class="fab">+</button>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Chat</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg><span>Docs</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>Insights</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Family</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S19 · ADD MEDICATION
+══════════════════════════════════════ -->
+<div id="s19">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+  <div class="s-header"><div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div><div class="s-title">Add Medication</div></div>
+
+  <div class="screen-inner px20">
+    <div class="input-wrap mt8">
+      <div class="input-label">Medicine Name</div>
+      <div class="input-field focus">Metformin</div>
+    </div>
+
+    <div class="input-row">
+      <div class="input-wrap">
+        <div class="input-label">Dosage</div>
+        <div class="input-field">500 mg</div>
+      </div>
+      <div class="input-wrap">
+        <div class="input-label">Form</div>
+        <div class="select-row"><span>Tablet</span><span style="color:var(--muted);font-size:11px">▾</span></div>
+      </div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Frequency</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div style="height:36px;padding:0 14px;border-radius:50px;background:var(--green);border:1.5px solid var(--green);display:flex;align-items:center;font-size:12px;font-weight:700;font-family:var(--f);color:#fff;cursor:pointer">Twice Daily</div>
+        <div class="filter-tab">Once Daily</div>
+        <div class="filter-tab">Three Times</div>
+        <div class="filter-tab">As Needed</div>
+      </div>
+    </div>
+
+    <div class="label-sm mt16 mb10" style="margin-top:16px;margin-bottom:10px">Reminder Times</div>
+    <div class="card mb16" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">🌅 Morning</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">With breakfast</div>
+        </div>
+        <div style="font-family:var(--f);font-size:16px;font-weight:800;color:var(--green)">8:00 AM</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px">
+        <div>
+          <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">🌆 Evening</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">With dinner</div>
+        </div>
+        <div style="font-family:var(--f);font-size:16px;font-weight:800;color:var(--green)">8:00 PM</div>
+      </div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Start Date</div>
+      <div class="select-row"><span>16 Jul 2026</span><span style="color:var(--muted);font-size:11px">📅</span></div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">For Family Member</div>
+      <div class="select-row">
+        <div style="display:flex;align-items:center;gap:8px"><span>👨</span><span>Ramesh Sharma</span></div>
+        <span style="color:var(--muted);font-size:11px">▾</span>
+      </div>
+    </div>
+
+    <!-- reminder toggle -->
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:20px">
+      <div>
+        <div style="font-family:var(--f);font-size:14px;font-weight:700;color:var(--dark)">Enable Reminders</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Get notified at set times</div>
+      </div>
+      <div class="toggle"><div class="toggle-dot"></div></div>
+    </div>
+
+    <button class="btn btn-green mb20" style="margin-bottom:20px">Save Medication</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S20 · REMINDER NOTIFICATION (LOCK SCREEN)
+══════════════════════════════════════ -->
+<div id="s20">
+<div class="screen-full" style="background:linear-gradient(180deg,#1a2e1a 0%,#0d1f18 100%);position:relative;overflow:hidden">
+  <svg style="position:absolute;top:-40px;left:-40px;opacity:.07" width="200" height="200" viewBox="0 0 140 140" fill="none"><path d="M10 130 Q10 10 130 10 Q130 70 70 100 Q40 115 10 130Z" fill="#74B49B"/></svg>
+
+  <!-- lock screen time -->
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding-top:60px">
+    <div style="font-family:var(--f);font-size:72px;font-weight:200;color:#fff;letter-spacing:-2px;line-height:1">8:00</div>
+    <div style="font-size:16px;color:rgba(255,255,255,.55);font-family:var(--f);margin-top:4px">Wednesday, 16 July</div>
+
+    <!-- lock icon -->
+    <div style="margin-top:20px;width:36px;height:36px;display:flex;align-items:center;justify-content:center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    </div>
+  </div>
+
+  <!-- notification -->
+  <div style="padding:0 16px 40px">
+    <div class="notif-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="18" height="18" viewBox="0 0 52 52" fill="none"><path d="M15 40V12h13c5.5 0 10 4.5 10 10s-4.5 10-10 10H21v8H15z" fill="white"/></svg>
+        </div>
+        <div style="flex:1">
+          <div style="font-family:var(--f);font-size:12px;font-weight:700;color:#fff">Prakrit AI · now</div>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,.4);font-family:var(--f)">8:00 AM</div>
+      </div>
+      <div style="font-family:var(--f);font-size:15px;font-weight:800;color:#fff;margin-bottom:4px">⏰ Medication Reminder</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:14px;font-family:var(--fi)">Time for <strong style="color:#fff">Metformin 500mg</strong> for Ramesh. Take with breakfast.</div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1;height:40px;border-radius:10px;background:var(--success);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <span style="font-family:var(--f);font-size:12px;font-weight:700;color:#fff">✓ Mark as Taken</span>
+        </div>
+        <div style="flex:1;height:40px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <span style="font-family:var(--f);font-size:12px;font-weight:700;color:rgba(255,255,255,.8)">⏸ Snooze 15 min</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- second notification -->
+    <div class="notif-card" style="opacity:.65">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:32px;height:32px;border-radius:9px;background:rgba(116,180,155,.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📊</div>
+        <div>
+          <div style="font-family:var(--f);font-size:12px;font-weight:700;color:#fff">Prakrit AI · 10 min ago</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:2px;font-family:var(--fi)">New insight: Ramesh's HbA1c is improving</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- home indicator -->
+    <div style="display:flex;justify-content:center;margin-top:20px"><div style="width:120px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)"></div></div>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+  S21 · FAMILY CIRCLE
+══════════════════════════════════════ -->
+<div id="s21">
+<div class="screen-full">
+  <div style="background:linear-gradient(160deg,var(--green) 0%,var(--green-l) 100%);flex-shrink:0;position:relative;overflow:hidden">
+    <svg style="position:absolute;top:-30px;right:-30px;opacity:.08" width="130" height="130" viewBox="0 0 140 140" fill="none"><path d="M10 130 Q10 10 130 10 Q130 70 70 100 Q40 115 10 130Z" fill="#fff"/></svg>
+    <div class="status-bar"><span class="status-time light" style="font-size:14px">9:41</span><div class="status-icons"><svg class="si light" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="padding:4px 20px 20px;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-family:var(--f);font-size:20px;font-weight:800;color:#fff">My Family</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:2px">4 members · all active</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:6px 14px;cursor:pointer">
+        <span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">Manage →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt16">
+    <!-- family grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+      <!-- Priya -->
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer">
+        <div class="fam-ring ok"><div class="fam-ring-inner">👩</div></div>
+        <div>
+          <div class="fam-name">Priya Sharma</div>
+          <div class="fam-role">You · Self</div>
+        </div>
+        <div style="display:flex;gap:4px"><span class="badge badge-normal">Good</span></div>
+        <div style="font-size:10px;color:var(--muted)">Last active: Today</div>
+      </div>
+      <!-- Ramesh -->
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer">
+        <div class="fam-ring warn"><div class="fam-ring-inner">👨</div></div>
+        <div>
+          <div class="fam-name">Ramesh Sharma</div>
+          <div class="fam-role">Husband · 45 yrs</div>
+        </div>
+        <div style="display:flex;gap:4px"><span class="badge badge-high">Diabetic</span></div>
+        <div style="font-size:10px;color:var(--muted)">Last report: 14 Jul</div>
+      </div>
+      <!-- Meera -->
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer">
+        <div class="fam-ring warn"><div class="fam-ring-inner">👵</div></div>
+        <div>
+          <div class="fam-name">Meera Devi</div>
+          <div class="fam-role">Mother-in-law · 70</div>
+        </div>
+        <div style="display:flex;gap:4px"><span class="badge badge-down">BP High</span></div>
+        <div style="font-size:10px;color:var(--muted)">Last report: 12 Jul</div>
+      </div>
+      <!-- Riya -->
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer">
+        <div class="fam-ring ok"><div class="fam-ring-inner">👧</div></div>
+        <div>
+          <div class="fam-name">Riya Sharma</div>
+          <div class="fam-role">Daughter · 8 yrs</div>
+        </div>
+        <div style="display:flex;gap:4px"><span class="badge badge-normal">Healthy</span></div>
+        <div style="font-size:10px;color:var(--muted)">No recent reports</div>
+      </div>
+    </div>
+
+    <!-- add member -->
+    <div style="border:2px dashed var(--border);border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;margin-bottom:16px">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:22px;border:1.5px solid var(--border)">+</div>
+      <div>
+        <div style="font-family:var(--f);font-size:14px;font-weight:700;color:var(--green)">Add Family Member</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Invite via WhatsApp or add manually</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Chat</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg><span>Docs</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>Insights</span></div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span>Family</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S22 · MEMBER PROFILE — RAMESH
+══════════════════════════════════════ -->
+<div id="s22">
+<div class="screen-full">
+  <div style="background:linear-gradient(160deg,var(--green) 0%,var(--green-l) 100%);flex-shrink:0;padding:0 20px 20px;position:relative;overflow:hidden">
+    <svg style="position:absolute;top:-30px;right:-30px;opacity:.08" width="130" height="130" viewBox="0 0 140 140" fill="none"><path d="M10 130 Q10 10 130 10 Q130 70 70 100 Q40 115 10 130Z" fill="#fff"/></svg>
+    <div class="status-bar" style="padding-left:0;padding-right:0"><span class="status-time light" style="font-size:14px">9:41</span><div class="status-icons"><svg class="si light" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="display:flex;align-items:center;gap:4px;margin-bottom:16px">
+      <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><polyline points="15,18 9,12 15,6"/></svg>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:36px">👨</div>
+      <div>
+        <div style="font-family:var(--f);font-size:20px;font-weight:800;color:#fff">Ramesh Sharma</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:2px">Husband · Added by Priya</div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <div style="background:rgba(255,255,255,.15);border-radius:50px;padding:4px 10px"><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">45 yrs</span></div>
+          <div style="background:rgba(255,255,255,.15);border-radius:50px;padding:4px 10px"><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">Male</span></div>
+          <div style="background:rgba(255,255,255,.15);border-radius:50px;padding:4px 10px"><span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">B+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt12">
+    <!-- conditions -->
+    <div class="card mb12" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="font-size:16px">🏥</span>
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Medical Conditions</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="pill pill-yellow">Type 2 Diabetes</span>
+        <span class="pill pill-grey">+ Add condition</span>
+      </div>
+    </div>
+
+    <!-- active medications -->
+    <div class="card mb12" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">💊</span><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Active Medications</div></div>
+        <span style="font-size:12px;color:var(--orange);font-family:var(--f);font-weight:600;cursor:pointer">View all →</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div><div style="font-family:var(--f);font-size:13px;font-weight:600;color:var(--dark)">Metformin 500mg</div><div style="font-size:11px;color:var(--muted)">Twice daily · Ongoing</div></div>
+        <span class="badge badge-normal">Active</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0">
+        <div><div style="font-family:var(--f);font-size:13px;font-weight:600;color:var(--dark)">Telmisartan 40mg</div><div style="font-size:11px;color:var(--muted)">Once daily (morning) · Ongoing</div></div>
+        <span class="badge badge-normal">Active</span>
+      </div>
+    </div>
+
+    <!-- recent documents -->
+    <div class="card mb12" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">📋</span><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Recent Documents</div></div>
+        <span style="font-size:12px;color:var(--orange);font-family:var(--f);font-weight:600;cursor:pointer">View all →</span>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1;background:var(--surf);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:20px;margin-bottom:4px">🧪</div>
+          <div style="font-size:10px;font-weight:600;font-family:var(--f);color:var(--dark)">HbA1c</div>
+          <div style="font-size:10px;color:var(--muted)">14 Jul</div>
+        </div>
+        <div style="flex:1;background:var(--surf);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:20px;margin-bottom:4px">💊</div>
+          <div style="font-size:10px;font-weight:600;font-family:var(--f);color:var(--dark)">Prescription</div>
+          <div style="font-size:10px;color:var(--muted)">10 Jul</div>
+        </div>
+        <div style="flex:1;background:var(--surf);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:20px;margin-bottom:4px">🧾</div>
+          <div style="font-size:10px;font-weight:600;font-family:var(--f);color:var(--dark)">Blood Test</div>
+          <div style="font-size:10px;color:var(--muted)">Apr 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- quick actions -->
+    <div style="display:flex;gap:10px;margin-bottom:16px">
+      <button class="btn btn-outline-green" style="flex:1;height:44px;font-size:13px">📊 View Insights</button>
+      <button class="btn btn-green" style="flex:1;height:44px;font-size:13px">📋 Add Document</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S23 · ADD FAMILY MEMBER
+══════════════════════════════════════ -->
+<div id="s23">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+  <div class="s-header"><div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div><div class="s-title">Add Family Member</div></div>
+
+  <div class="screen-inner px20">
+    <div class="label-sm mt4 mb10" style="margin-top:4px;margin-bottom:10px">Relationship</div>
+    <div class="rel-grid mb16" style="margin-bottom:16px">
+      <div class="rel-btn sel">👨‍❤️‍👩 Spouse</div>
+      <div class="rel-btn">👴 Parent</div>
+      <div class="rel-btn">👶 Child</div>
+      <div class="rel-btn">👤 Other</div>
+    </div>
+
+    <!-- avatar -->
+    <div class="text-center mb16" style="margin-bottom:16px">
+      <div style="position:relative;display:inline-block">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--surf);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:32px">👤</div>
+        <div style="position:absolute;bottom:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;border:2px solid var(--cream)">📷</div>
+      </div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Full Name</div>
+      <div class="input-field" style="color:var(--muted)">Enter full name</div>
+    </div>
+
+    <div class="input-row">
+      <div class="input-wrap">
+        <div class="input-label">Date of Birth</div>
+        <div class="select-row"><span style="color:var(--muted)">Select date</span><span style="color:var(--muted);font-size:11px">📅</span></div>
+      </div>
+      <div class="input-wrap">
+        <div class="input-label">Gender</div>
+        <div class="select-row"><span style="color:var(--muted)">Select</span><span style="color:var(--muted);font-size:11px">▾</span></div>
+      </div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Blood Type <span style="font-weight:400;color:var(--muted)">(optional)</span></div>
+      <div class="select-row"><span style="color:var(--muted)">Select blood type</span><span style="color:var(--muted);font-size:11px">▾</span></div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="input-label">Known Conditions <span style="font-weight:400;color:var(--muted)">(optional)</span></div>
+      <div class="input-field" style="color:var(--muted)">e.g. Diabetes, Hypertension…</div>
+    </div>
+
+    <!-- WhatsApp invite option -->
+    <div style="background:#e7f9ee;border:1.5px solid #25D366;border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:20px;cursor:pointer">
+      <div style="width:36px;height:36px;border-radius:10px;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📱</div>
+      <div>
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:#1a4a28">Invite via WhatsApp</div>
+        <div style="font-size:11px;color:#2d7a46;margin-top:2px">They can manage their own health records</div>
+      </div>
+      <div style="margin-left:auto;color:#25D366;font-size:16px">→</div>
+    </div>
+
+    <button class="btn btn-green mb20" style="margin-bottom:20px">Add Family Member</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S24 · EMERGENCY INFO CARD
+══════════════════════════════════════ -->
+<div id="s24">
+<div class="screen-full">
+  <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+  <div class="s-header">
+    <div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div>
+    <div class="s-title">Emergency Info</div>
+    <div style="background:var(--surf);border-radius:50px;padding:5px 12px;font-size:11px;font-family:var(--f);font-weight:700;color:var(--muted);cursor:pointer">Share ↗</div>
+  </div>
+
+  <div class="screen-inner px20">
+    <!-- member selector -->
+    <div class="member-pills mb16" style="margin-bottom:16px">
+      <div class="mpill"><div class="mpill-dot" style="background:var(--orange)"></div>Priya</div>
+      <div class="mpill active"><div class="mpill-dot" style="background:var(--warn)"></div>Ramesh</div>
+      <div class="mpill"><div class="mpill-dot" style="background:var(--danger)"></div>Meera</div>
+    </div>
+
+    <!-- EMERGENCY header card -->
+    <div style="background:var(--danger);border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+      <span style="font-size:24px">🚨</span>
+      <div>
+        <div style="font-family:var(--f);font-size:13px;font-weight:800;color:#fff;letter-spacing:.06em">EMERGENCY INFORMATION</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.75);margin-top:2px">Show this card to medical personnel</div>
+      </div>
+    </div>
+
+    <!-- patient details -->
+    <div style="background:var(--green);border-radius:16px;padding:16px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.15)">
+        <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0">👨</div>
+        <div>
+          <div style="font-family:var(--f);font-size:18px;font-weight:800;color:#fff">Ramesh Sharma</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:2px">DOB: 12 Mar 1981 · Age 45</div>
+        </div>
+      </div>
+      <div class="emergency-row"><div class="emergency-label">Blood Type</div><div class="emergency-val">B Positive (B+)</div></div>
+      <div class="emergency-row"><div class="emergency-label">Allergies</div><div class="emergency-val">None Known</div></div>
+      <div class="emergency-row"><div class="emergency-label">Conditions</div><div class="emergency-val">Type 2 Diabetes Mellitus</div></div>
+      <div class="emergency-row"><div class="emergency-label">Medications</div><div class="emergency-val">Metformin 500mg · Telmisartan 40mg</div></div>
+      <div class="emergency-row" style="border-bottom:none"><div class="emergency-label">Blood Glucose</div><div class="emergency-val">Fasting: 124 mg/dL (Jul '26)</div></div>
+    </div>
+
+    <!-- contacts -->
+    <div class="card mb12" style="margin-bottom:12px">
+      <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark);margin-bottom:10px">📞 Emergency Contacts</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div><div style="font-family:var(--f);font-size:13px;font-weight:600;color:var(--dark)">Priya Sharma (Wife)</div><div style="font-size:12px;color:var(--muted)">+91 98765 43210</div></div>
+        <div style="width:36px;height:36px;border-radius:50%;background:#e7f9ee;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">📞</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0">
+        <div><div style="font-family:var(--f);font-size:13px;font-weight:600;color:var(--dark)">Dr. Anjali Mehta</div><div style="font-size:12px;color:var(--muted)">Apollo Hospital · +91 98765 43210</div></div>
+        <div style="width:36px;height:36px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">🏥</div>
+      </div>
+    </div>
+
+    <!-- SOS button -->
+    <button class="btn btn-danger mb20" style="margin-bottom:20px;height:58px;font-size:16px;letter-spacing:.04em">
+      🚨 Share Emergency Info
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S25 · HEALTH TIMELINE
+══════════════════════════════════════ -->
+<div id="s25">
+<div class="screen-full">
+  <div style="background:#fff;border-bottom:1.5px solid var(--border);flex-shrink:0">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="padding:6px 20px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div class="s-title" style="padding:0">Health Timeline</div>
+        <div style="background:var(--surf);border-radius:50px;padding:5px 12px;font-size:11px;font-family:var(--f);font-weight:700;color:var(--muted);cursor:pointer">Filter ▾</div>
+      </div>
+      <div class="member-pills">
+        <div class="mpill active">All Members</div>
+        <div class="mpill">Ramesh</div>
+        <div class="mpill">Meera</div>
+        <div class="mpill">Priya</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt16">
+    <!-- July 2026 -->
+    <div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px">July 2026</div>
+
+    <div class="tl-item">
+      <div class="tl-line"><div class="tl-dot" style="background:var(--success)"></div><div class="tl-stem"></div></div>
+      <div style="flex:1;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px;margin-bottom:0">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <span style="font-size:18px;margin-top:2px">📊</span>
+            <div>
+              <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">AI Insight: HbA1c Improving</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Ramesh · Automatic analysis</div>
+              <div style="font-size:12px;color:var(--success);font-weight:600;margin-top:6px;font-family:var(--f)">7.8% → 7.2% · ↓ 8% reduction</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);font-family:var(--f);white-space:nowrap">Jul 15</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-line"><div class="tl-dot" style="background:var(--orange)"></div><div class="tl-stem"></div></div>
+      <div style="flex:1;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <span style="font-size:18px;margin-top:2px">🧪</span>
+            <div>
+              <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Lab Report Uploaded</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Ramesh · Apollo Diagnostics</div>
+              <div style="font-size:12px;color:var(--orange);font-weight:600;margin-top:6px;font-family:var(--f)">HbA1c: 7.2% · Glucose: 124 mg/dL</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);font-family:var(--f);white-space:nowrap">Jul 14</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-line"><div class="tl-dot" style="background:var(--danger)"></div><div class="tl-stem"></div></div>
+      <div style="flex:1;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <span style="font-size:18px;margin-top:2px">🩺</span>
+            <div>
+              <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">BP Report Uploaded</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Meera · Dr. Anjali Mehta</div>
+              <div style="font-size:12px;color:var(--danger);font-weight:600;margin-top:6px;font-family:var(--f)">BP: 138/86 mmHg · Slightly elevated</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);font-family:var(--f);white-space:nowrap">Jul 12</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-line"><div class="tl-dot" style="background:var(--sage)"></div><div class="tl-stem"></div></div>
+      <div style="flex:1;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <span style="font-size:18px;margin-top:2px">💊</span>
+            <div>
+              <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Medication Added</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Ramesh · by Priya</div>
+              <div style="font-size:12px;color:var(--sage);font-weight:600;margin-top:6px;font-family:var(--f)">Telmisartan 40mg · Once daily</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);font-family:var(--f);white-space:nowrap">Jul 10</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- June 2026 -->
+    <div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:16px 0 12px">June 2026</div>
+
+    <div class="tl-item">
+      <div class="tl-line"><div class="tl-dot" style="background:var(--muted)"></div><div class="tl-stem"></div></div>
+      <div style="flex:1;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <span style="font-size:18px;margin-top:2px">🏥</span>
+            <div>
+              <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Doctor Visit Noted</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">Ramesh · Apollo Hospital</div>
+              <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:6px;font-family:var(--f)">Routine diabetes checkup · Dr. Anjali Mehta</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);font-family:var(--f);white-space:nowrap">Jun 28</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  S26 · SETTINGS
+══════════════════════════════════════ -->
+<div id="s26">
+<div class="screen-full">
+  <div style="background:#fff;border-bottom:1.5px solid var(--border);flex-shrink:0">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg class="si" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+    <div style="padding:6px 20px 14px">
+      <div class="s-title" style="padding:0">Settings</div>
+    </div>
+  </div>
+
+  <div class="screen-inner">
+    <!-- profile section -->
+    <div style="padding:20px;background:#fff;border-bottom:8px solid var(--surf);display:flex;align-items:center;gap:14px">
+      <div style="position:relative">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--sage-l),var(--sage));border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:32px">👩</div>
+        <div style="position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff;cursor:pointer">✏️</div>
+      </div>
+      <div style="flex:1">
+        <div style="font-family:var(--f);font-size:17px;font-weight:800;color:var(--dark)">Priya Sharma</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">+91 98765 43210</div>
+        <div style="margin-top:6px"><span class="pill pill-sage" style="font-size:10px">B+ Blood Type</span></div>
+      </div>
+    </div>
+
+    <!-- sections -->
+    <div style="background:#fff;border-bottom:8px solid var(--surf)">
+      <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-family:var(--f)">Family</div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#e8f4ef">👨‍👩‍👧‍👦</div>
+        <div class="settings-label">Manage Family Members</div>
+        <div class="settings-value">4 members</div>
+        <div class="settings-arrow">›</div>
+      </div>
+      <div class="settings-row" style="border-bottom:none">
+        <div class="settings-icon" style="background:#fde8ed">🚨</div>
+        <div class="settings-label">Emergency Info Cards</div>
+        <div class="settings-arrow">›</div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border-bottom:8px solid var(--surf)">
+      <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-family:var(--f)">Preferences</div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#fde8d8">🔔</div>
+        <div class="settings-label">Notifications</div>
+        <div class="settings-value">On</div>
+        <div class="settings-arrow">›</div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:var(--sage-l)">🌐</div>
+        <div class="settings-label">Language</div>
+        <!-- inline toggle -->
+        <div style="display:flex;align-items:center;gap:6px;margin-right:4px">
+          <span id="lang-label-settings" style="font-size:12px;color:var(--muted);font-family:var(--f)">English</span>
+          <div class="toggle" id="lang-toggle-settings" onclick="toggleSettingsLang()"><div class="toggle-dot"></div></div>
+        </div>
+      </div>
+      <div class="settings-row" style="border-bottom:none">
+        <div class="settings-icon" style="background:#dbeafe">🌙</div>
+        <div class="settings-label">Dark Mode</div>
+        <div class="toggle off" style="margin-right:4px"><div class="toggle-dot"></div></div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border-bottom:8px solid var(--surf)">
+      <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-family:var(--f)">Data & Security</div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#fef3c7">🔒</div>
+        <div class="settings-label">Privacy & Security</div>
+        <div class="settings-arrow">›</div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#f3f4f6">📤</div>
+        <div class="settings-label">Export Health Data</div>
+        <div class="settings-arrow">›</div>
+      </div>
+      <div class="settings-row" style="border-bottom:none">
+        <div class="settings-icon" style="background:#fde8ed">🗑️</div>
+        <div class="settings-label">Delete Account</div>
+        <div class="settings-arrow" style="color:var(--danger)">›</div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border-bottom:8px solid var(--surf)">
+      <div style="padding:10px 20px 4px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-family:var(--f)">Support</div>
+      <div class="settings-row">
+        <div class="settings-icon" style="background:#e8f4ef">❓</div>
+        <div class="settings-label">Help & Support</div>
+        <div class="settings-arrow">›</div>
+      </div>
+      <div class="settings-row" style="border-bottom:none">
+        <div class="settings-icon" style="background:var(--sage-l)">⭐</div>
+        <div class="settings-label">Rate Prakrit AI</div>
+        <div class="settings-arrow">›</div>
+      </div>
+    </div>
+
+    <!-- sign out -->
+    <div style="padding:20px">
+      <button class="btn" style="background:#fde8ed;color:var(--danger);height:48px;font-size:14px">Sign Out</button>
+      <div class="text-center mt12" style="margin-top:12px;font-size:11px;color:var(--muted);font-family:var(--f)">prakrit.ai · v1.0.0 · Made with 🌿 in India</div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- end screens-pool (all 26 screens) -->
+
+<script>
+/* ── SCREEN REGISTRY ── */
+const screens=[
+  {id:'s01',section:'Auth',title:'Welcome / Splash'},
+  {id:'s02',section:'Onboarding',title:'Whole Family, One App'},
+  {id:'s03',section:'Onboarding',title:'AI Reads Your Reports'},
+  {id:'s04',section:'Onboarding',title:'Talk in Hindi or English'},
+  {id:'s05',section:'Auth',title:'Sign Up'},
+  {id:'s06',section:'Auth',title:'OTP Verification'},
+  {id:'s07',section:'Onboarding',title:'Profile Setup'},
+  {id:'s08',section:'Home',title:'Dashboard — English'},
+  {id:'s09',section:'Home',title:'Dashboard — Hindi'},
+  {id:'s10',section:'AI Assistant',title:'Chat (Prakrit GPT)'},
+  {id:'s11',section:'AI Assistant',title:'Voice Mode — Listening'},
+  {id:'s12',section:'Documents',title:'Documents List'},
+  {id:'s13',section:'Documents',title:'Scan / Upload'},
+  {id:'s14',section:'Documents',title:'AI Analysis Result'},
+  {id:'s15',section:'Health Insights',title:'Health Overview'},
+  {id:'s16',section:'Health Insights',title:'Upload for Comparison'},
+  {id:'s17',section:'Health Insights',title:'Comparison Results'},
+  {id:'s18',section:'Medications',title:'Medications List'},
+  {id:'s19',section:'Medications',title:'Add Medication'},
+  {id:'s20',section:'Medications',title:'Reminder Notification'},
+  {id:'s21',section:'Family',title:'Family Circle'},
+  {id:'s22',section:'Family',title:'Member Profile — Ramesh'},
+  {id:'s23',section:'Family',title:'Add Family Member'},
+  {id:'s24',section:'Emergency',title:'Emergency Info Card'},
+  {id:'s25',section:'Timeline',title:'Health History'},
+  {id:'s26',section:'Settings',title:'Profile & Account'},
+];
+
+let current=0;
+
+function showScreen(){
+  const s=screens[current];
+  const scr=document.getElementById('screen');
+  const el=document.getElementById(s.id);
+  if(el){
+    scr.innerHTML=el.innerHTML;
+  } else {
+    scr.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:#F8F4EE;gap:12px;padding:40px"><div style="font-size:48px">🚧</div><div style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:800;color:#1A1A1A">${s.title}</div><div style="font-size:13px;color:#6B7280;text-align:center">This screen is coming soon</div></div>`;
+  }
+  const sf=scr.querySelector('.screen-full');
+  if(sf){sf.style.height='100%';sf.style.display='flex';sf.style.flexDirection='column';}
+  document.getElementById('nav-counter').textContent=`${current+1} / ${screens.length}`;
+  document.getElementById('nav-screen-name').textContent=`${s.section} · ${s.title}`;
+  document.getElementById('prev-btn').disabled=current===0;
+  document.getElementById('next-btn').disabled=current===screens.length-1;
+  const si=scr.querySelector('.screen-inner');
+  if(si)si.scrollTop=0;
+}
+
+function navigate(dir){
+  const n=current+dir;
+  if(n>=0&&n<screens.length){current=n;showScreen();}
+}
+
+/* ── KEYBOARD NAVIGATION ── */
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')navigate(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')navigate(-1);
+});
+
+/* ── TOUCH SWIPE ── */
+let tx=0;
+document.getElementById('screen').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('screen').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>50)navigate(dx<0?1:-1);
+},{passive:true});
+
+/* ── INTERACTIVE HELPERS (called from cloned innerHTML onclick attrs) ── */
+
+// S04: Language toggle
+function toggleLang(lang){
+  const enEl=document.getElementById('lang-en');
+  const hiEl=document.getElementById('lang-hi');
+  if(!enEl||!hiEl)return;
+  if(lang==='en'){
+    enEl.style.background='var(--green)';enEl.querySelector('span').style.color='#fff';
+    hiEl.style.background='transparent';hiEl.querySelector('span').style.color='#6B7280';
+  } else {
+    hiEl.style.background='var(--green)';hiEl.querySelector('span').style.color='#fff';
+    enEl.style.background='transparent';enEl.querySelector('span').style.color='#6B7280';
+  }
+}
+
+// S26: Settings language toggle
+function toggleSettingsLang(){
+  const tgl=document.getElementById('lang-toggle-settings');
+  const lbl=document.getElementById('lang-label-settings');
+  if(!tgl||!lbl)return;
+  const isHindi=tgl.classList.contains('off');
+  if(isHindi){
+    tgl.classList.remove('off');lbl.textContent='English';
+  } else {
+    tgl.classList.add('off');lbl.textContent='हिन्दी';
+  }
+}
+
+/* ── START ── */
+showScreen();
+</script>
+</body>
+</html>
