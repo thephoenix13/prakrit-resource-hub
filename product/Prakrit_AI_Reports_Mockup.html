@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prakrit AI — Reports</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1B4332;--green-l:#2D6A4F;--green-ll:#3a8c68;
+  --orange:#C4521A;--orange-l:#E07A50;--orange-p:#fde8d8;
+  --cream:#F8F4EE;--surf:#FAF7F2;--sage:#74B49B;--sage-l:#c8e6d9;
+  --dark:#1A1A1A;--muted:#6B7280;--border:#E5DDD0;
+  --success:#10B981;--danger:#F43F5E;--warn:#F59E0B;
+  --f:'Poppins',system-ui,sans-serif;
+  --fi:'Inter',system-ui,sans-serif;
+}
+
+html,body{height:100%;overflow:hidden;background:#e8e0d4}
+body{margin:0;font-family:var(--fi)}
+
+/* ── NAV BAR ── */
+#nav-bar{position:fixed;top:0;left:0;right:0;height:48px;background:var(--green);display:flex;align-items:center;justify-content:space-between;padding:0 8px;z-index:999;gap:8px}
+.mnav-btn{height:36px;min-width:72px;padding:0 16px;border-radius:10px;border:none;background:rgba(255,255,255,.12);color:#fff;font-family:var(--f);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.mnav-btn:hover{background:rgba(255,255,255,.2)}
+.mnav-btn:disabled{opacity:.3;cursor:not-allowed}
+.mnav-info{flex:1;text-align:center}
+.mnav-counter{font-family:var(--f);font-size:13px;font-weight:800;color:#fff;line-height:1}
+.mnav-title{font-size:10px;color:rgba(255,255,255,.45);margin-top:2px;font-family:var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#screen{position:fixed;top:48px;bottom:0;left:0;right:0;overflow:hidden;background:var(--cream)}
+
+/* ── STATUS BAR ── */
+.status-bar{height:50px;padding:14px 20px 0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:transparent;position:relative;z-index:10}
+.status-time{font-family:var(--f);font-size:15px;font-weight:700;color:var(--dark)}
+.status-time.light{color:#fff}
+.status-icons{display:flex;align-items:center;gap:5px}
+.si{width:16px;height:16px;fill:none;stroke:var(--dark);stroke-width:2}
+.si.light{stroke:#fff}
+
+/* ── SCREEN LAYOUT ── */
+.screen-full{display:flex;flex-direction:column;height:100%;background:var(--cream);overflow:hidden}
+.screen-full.dark-cam{background:#111}
+.screen-inner{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:8px}
+.screen-inner::-webkit-scrollbar{display:none}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{height:80px;background:#fff;border-top:1.5px solid var(--border);display:flex;align-items:flex-start;padding-top:10px;flex-shrink:0}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding-top:2px}
+.nav-item svg{width:22px;height:22px;stroke:var(--muted);stroke-width:1.8;fill:none}
+.nav-item.active svg{stroke:var(--orange)}
+.nav-item span{font-size:10px;color:var(--muted);font-family:var(--f);font-weight:500}
+.nav-item.active span{color:var(--orange);font-weight:700}
+
+/* ── HEADERS ── */
+.s-header{padding:12px 20px 8px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.back-btn{width:34px;height:34px;border-radius:50%;background:var(--surf);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.back-btn svg{width:18px;height:18px;stroke:var(--dark);stroke-width:2.2;fill:none}
+.s-title{font-family:var(--f);font-size:17px;font-weight:800;color:var(--dark);flex:1}
+
+/* ── TYPOGRAPHY ── */
+.h1{font-family:var(--f);font-size:28px;font-weight:800;color:var(--dark);letter-spacing:-.5px;line-height:1.2}
+.h2{font-family:var(--f);font-size:21px;font-weight:800;color:var(--dark);letter-spacing:-.3px;line-height:1.25}
+.h3{font-family:var(--f);font-size:16px;font-weight:700;color:var(--dark)}
+.body-text{font-size:14px;color:var(--muted);line-height:1.6;font-family:var(--fi)}
+.label-sm{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-family:var(--f)}
+
+/* ── INPUTS ── */
+.input-wrap{display:flex;flex-direction:column;margin-bottom:14px}
+.input-label{font-size:12px;font-weight:600;color:var(--muted);font-family:var(--f);margin-bottom:5px}
+.input-field{height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 16px;font-size:15px;font-family:var(--fi);color:var(--dark);background:#fff;display:flex;align-items:center}
+.input-field.focus{border-color:var(--orange)}
+.select-row{display:flex;align-items:center;height:50px;border:1.5px solid var(--border);border-radius:12px;padding:0 16px;background:#fff;justify-content:space-between;font-size:14px;font-family:var(--fi);color:var(--dark);cursor:pointer}
+
+/* ── BUTTONS ── */
+.btn{height:52px;border-radius:14px;border:none;cursor:pointer;font-family:var(--f);font-size:15px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s}
+.btn:active{opacity:.85}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-secondary{background:var(--surf);color:var(--dark)}
+.btn-outline-orange{background:transparent;border:1.5px solid var(--orange);color:var(--orange)}
+.btn-outline-green{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn-white{background:#fff;color:var(--dark);border:1.5px solid var(--border)}
+.btn-sm{height:38px;border-radius:10px;font-size:13px;padding:0 16px;width:auto}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:16px}
+.card-green{background:var(--green);border-radius:16px;padding:16px}
+.card-sage{background:var(--sage-l);border-radius:14px;padding:14px}
+
+/* ── PILLS / BADGES ── */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;font-family:var(--f)}
+.pill-orange{background:var(--orange-p);color:#8a3010}
+.pill-green{background:#d1f0e2;color:#0e4d2f}
+.pill-sage{background:var(--sage-l);color:#1B4332}
+.pill-red{background:#fde8ed;color:#9b1b3a}
+.pill-yellow{background:#fef3c7;color:#78450c}
+.pill-grey{background:#f3f4f6;color:var(--muted)}
+.pill-blue{background:#dbeafe;color:#1e40af}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;font-family:var(--f)}
+.badge-up{background:#d1f0e2;color:#0e4d2f}
+.badge-down{background:#fde8ed;color:#9b1b3a}
+.badge-stable{background:#f3f4f6;color:var(--muted)}
+.badge-normal{background:#d1f0e2;color:#0e4d2f}
+.badge-high{background:#fde8ed;color:#9b1b3a}
+.badge-low{background:#fef3c7;color:#78450c}
+.badge-pending{background:#fef3c7;color:#78450c}
+.badge-analyzed{background:#d1f0e2;color:#0e4d2f}
+
+/* ── UTILITIES ── */
+.px20{padding-left:20px;padding-right:20px}
+.px24{padding-left:24px;padding-right:24px}
+.pt8{padding-top:8px}.pt12{padding-top:12px}.pt16{padding-top:16px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap16{gap:16px}
+.w-full{width:100%}.text-center{text-align:center}
+.green{color:var(--green)}.orange{color:var(--orange)}.sage{color:var(--sage)}.muted{color:var(--muted)}
+.f-bold{font-weight:700;font-family:var(--f)}
+.divider{height:1px;background:var(--border);margin:16px 0}
+
+/* ── FILTER TABS ── */
+.filter-tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.filter-tabs::-webkit-scrollbar{display:none}
+.filter-tab{height:32px;padding:0 14px;border-radius:50px;border:1.5px solid var(--border);background:#fff;font-family:var(--f);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;flex-shrink:0}
+.filter-tab.active{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ── MEMBER PILLS ── */
+.member-pills{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.member-pills::-webkit-scrollbar{display:none}
+.mpill{height:32px;padding:0 14px;border-radius:50px;border:1.5px solid var(--border);background:#fff;font-family:var(--f);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mpill.active{background:var(--green);border-color:var(--green);color:#fff}
+.mpill-dot{width:7px;height:7px;border-radius:50%}
+
+/* ── DOCUMENT CARD ── */
+.doc-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px;display:flex;gap:12px;margin-bottom:10px}
+.doc-thumb{width:50px;height:62px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.doc-thumb.lab{background:linear-gradient(135deg,#e8f4ef,#c8e6d9)}
+.doc-thumb.rx{background:linear-gradient(135deg,#fde8d8,#fbd0b0)}
+.doc-thumb.scan{background:linear-gradient(135deg,#dbeafe,#bfdbfe)}
+.doc-info{flex:1;min-width:0}
+.doc-name{font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-meta{font-size:11px;color:var(--muted)}
+
+/* ── LAB TABLE ── */
+.lab-row{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.lab-name{flex:1;font-size:13px;font-family:var(--fi);color:var(--dark);font-weight:500}
+.lab-val{font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark);margin-right:8px;white-space:nowrap}
+.lab-ref{font-size:10px;color:var(--muted)}
+
+/* ── CAMERA FRAME STYLES ── */
+.cam-corner{position:absolute;width:30px;height:30px;border:3px solid var(--orange)}
+.cam-corner.tl{top:16px;left:16px;border-right:none;border-bottom:none;border-radius:3px 0 0 0}
+.cam-corner.tr{top:16px;right:16px;border-left:none;border-bottom:none;border-radius:0 3px 0 0}
+.cam-corner.bl{bottom:16px;left:16px;border-right:none;border-top:none;border-radius:0 0 0 3px}
+.cam-corner.br{bottom:16px;right:16px;border-left:none;border-top:none;border-radius:0 0 3px 0}
+
+/* ── COMPARISON TABLE ── */
+.comp-hdr{display:flex;padding:8px 0;border-bottom:2px solid var(--border)}
+.comp-row{display:flex;padding:10px 0;border-bottom:1px solid var(--border);align-items:center}
+.comp-metric{flex:1;font-size:13px;color:var(--dark);font-family:var(--fi);font-weight:500}
+.comp-prev{width:72px;font-size:12px;color:var(--muted);font-family:var(--f);text-align:center}
+.comp-curr{width:72px;font-size:13px;font-weight:700;font-family:var(--f);color:var(--dark);text-align:center}
+.comp-trend{width:30px;font-size:15px;text-align:center}
+
+/* ── SEARCH BAR ── */
+.search-bar{display:flex;align-items:center;height:44px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:0 14px;gap:10px}
+.search-bar svg{width:16px;height:16px;stroke:var(--muted);flex-shrink:0;fill:none;stroke-width:2}
+.search-bar input{border:none;outline:none;font-size:14px;font-family:var(--fi);color:var(--dark);width:100%;background:transparent}
+.search-bar input::placeholder{color:var(--muted)}
+
+/* ── FAB ── */
+.fab{position:absolute;bottom:88px;right:20px;width:52px;height:52px;border-radius:16px;background:var(--orange);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(196,82,26,.35);color:#fff;font-size:24px;font-family:var(--f);font-weight:700;z-index:10}
+
+/* ── LEAF DECORATIONS ── */
+.leaf-tl{position:absolute;top:-20px;left:-20px;opacity:.1;pointer-events:none}
+.leaf-br{position:absolute;bottom:-20px;right:-20px;opacity:.08;pointer-events:none;transform:rotate(180deg)}
+.leaf-tr{position:absolute;top:-20px;right:-20px;opacity:.08;pointer-events:none;transform:scaleX(-1)}
+
+/* ── STAT CARDS ── */
+.stat-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px;flex:1;min-width:0}
+.stat-val{font-family:var(--f);font-size:22px;font-weight:800;color:var(--dark);line-height:1}
+.stat-unit{font-size:11px;color:var(--muted);font-family:var(--f);margin-top:2px}
+.stat-label{font-size:11px;color:var(--muted);font-family:var(--fi);margin-top:6px}
+.stat-trend{font-size:11px;font-weight:700;font-family:var(--f);margin-top:4px}
+.stat-trend.up{color:var(--success)}
+.stat-trend.down{color:var(--danger)}
+.stat-trend.stable{color:var(--muted)}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-hdr-title{font-family:var(--f);font-size:15px;font-weight:700;color:var(--dark)}
+.sec-hdr-link{font-size:12px;color:var(--orange);font-family:var(--f);font-weight:600;cursor:pointer}
+
+/* ── MED CARD ── */
+.med-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.med-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.med-info{flex:1}
+.med-name{font-family:var(--f);font-size:14px;font-weight:700;color:var(--dark);margin-bottom:2px}
+.med-detail{font-size:11px;color:var(--muted)}
+
+/* ── SCAN LINE ANIMATION ── */
+@keyframes scan-line{0%{top:15%}50%{top:75%}100%{top:15%}}
+.scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);animation:scan-line 2.4s ease-in-out infinite;pointer-events:none}
+
+/* ── VITALS GRID ── */
+.vitals-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vital-card{background:#fff;border-radius:14px;padding:12px;border-left:3px solid var(--border)}
+.vital-card.high-border{border-left-color:var(--orange)}
+.vital-card.normal-border{border-left-color:var(--success)}
+.vital-name{font-size:11px;color:var(--muted);font-family:var(--f);font-weight:600;margin-bottom:4px}
+.vital-value{font-family:var(--f);font-size:18px;font-weight:800;color:var(--dark);line-height:1.1}
+.vital-unit{font-size:10px;color:var(--muted);font-family:var(--f);margin-top:1px}
+.vital-status-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.vital-trend{font-size:10px;font-weight:700;font-family:var(--f)}
+.vital-trend.improving{color:var(--success)}
+.vital-trend.stable{color:var(--muted)}
+.vital-trend.high-trend{color:var(--orange)}
+
+/* ── SHARE ACTION BUTTONS ── */
+.share-btn{flex:1;height:46px;border-radius:12px;border:none;cursor:pointer;font-family:var(--f);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.share-btn-wa{background:#25D366;color:#fff}
+.share-btn-email{background:#1a73e8;color:#fff}
+.share-btn-pdf{background:#f3f4f6;color:var(--dark)}
+</style>
+</head>
+<body>
+
+<div id="nav-bar">
+  <button class="mnav-btn" id="prev-btn" onclick="navigate(-1)">← Prev</button>
+  <div class="mnav-info">
+    <div class="mnav-counter" id="nav-counter">1 / 6</div>
+    <div class="mnav-title" id="nav-screen-name">Documents · Documents List</div>
+  </div>
+  <button class="mnav-btn" id="next-btn" onclick="navigate(1)">Next →</button>
+</div>
+
+<div id="screen"></div>
+
+<!-- ════════════════════════════════════════
+     SCREENS POOL (hidden)
+════════════════════════════════════════ -->
+<div id="screens-pool" style="display:none">
+
+<!-- ══════════════════════════════════════
+  R01 · DOCUMENTS LIST
+══════════════════════════════════════ -->
+<div id="r01">
+<div class="screen-full" style="position:relative">
+  <!-- White header -->
+  <div style="background:#fff;border-bottom:1.5px solid var(--border);padding:14px 20px 12px;flex-shrink:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="font-family:var(--f);font-size:20px;font-weight:800;color:var(--dark)">Documents</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--surf);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">🔔</div>
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--surf);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px">⋯</div>
+      </div>
+    </div>
+    <!-- search bar -->
+    <div class="search-bar mb12" style="margin-bottom:12px">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search documents…" readonly/>
+    </div>
+    <!-- filter tabs -->
+    <div class="filter-tabs">
+      <div class="filter-tab active">All</div>
+      <div class="filter-tab">Lab Reports</div>
+      <div class="filter-tab">Prescriptions</div>
+      <div class="filter-tab">Scans</div>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt16" style="position:relative">
+    <div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px">July 2026</div>
+
+    <!-- Doc Card 1 -->
+    <div class="doc-card">
+      <div class="doc-thumb lab">🩸</div>
+      <div class="doc-info">
+        <div class="doc-name">Ramesh — HbA1c Report</div>
+        <div class="doc-meta" style="margin-bottom:6px">Jul 14, 2026 · Lab Report</div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="pill pill-green" style="font-size:10px;padding:2px 8px">Ramesh</span>
+          <span class="badge badge-analyzed">✓ Analyzed</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </div>
+    </div>
+
+    <!-- Doc Card 2 -->
+    <div class="doc-card">
+      <div class="doc-thumb lab">❤️</div>
+      <div class="doc-info">
+        <div class="doc-name">Meera — BP Report</div>
+        <div class="doc-meta" style="margin-bottom:6px">Jul 12, 2026 · Lab Report</div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="pill pill-orange" style="font-size:10px;padding:2px 8px">Meera</span>
+          <span class="badge badge-analyzed">✓ Analyzed</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </div>
+    </div>
+
+    <!-- Doc Card 3 -->
+    <div class="doc-card">
+      <div class="doc-thumb rx">💊</div>
+      <div class="doc-info">
+        <div class="doc-name">Ramesh — Prescription</div>
+        <div class="doc-meta" style="margin-bottom:6px">Jul 10, 2026 · Prescription</div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="pill pill-green" style="font-size:10px;padding:2px 8px">Ramesh</span>
+          <span class="badge badge-analyzed">✓ Analyzed</span>
+        </div>
+      </div>
+      <div style="flex-shrink:0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </div>
+    </div>
+
+    <div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;margin-top:4px">June 2026</div>
+
+    <!-- Doc Card 4 -->
+    <div class="doc-card">
+      <div class="doc-thumb scan">🫁</div>
+      <div class="doc-info">
+        <div class="doc-name">Meera — Chest X-Ray</div>
+        <div class="doc-meta" style="margin-bottom:6px">Jun 28, 2026 · Scan</div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="pill pill-orange" style="font-size:10px;padding:2px 8px">Meera</span>
+          <span class="badge badge-pending">⏳ Pending</span>
+        </div>
+      </div>
+      <div style="flex-shrink:0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </div>
+    </div>
+
+    <div style="height:80px"></div>
+  </div>
+
+  <!-- FAB -->
+  <div class="fab">+</div>
+
+  <!-- bottom nav -->
+  <div class="bottom-nav" style="position:absolute;bottom:0;left:0;right:0">
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span>Home</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Chat</span></div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg><span>Docs</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>Insights</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span>Family</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  R02 · SCAN / UPLOAD
+══════════════════════════════════════ -->
+<div id="r02">
+<div class="screen-full dark-cam" style="position:relative;overflow:hidden">
+  <!-- status bar -->
+  <div class="status-bar" style="padding:14px 20px 0"><span class="status-time light">9:41</span><div class="status-icons"><svg class="si light" viewBox="0 0 24 24"><path d="M1.42 9a16 16 0 0121.16 0M5 12.55a11 11 0 0114.08 0M10.71 17l1.29 1.29L13.29 17a1 1 0 00-2.58 0z"/></svg><svg class="si light" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg></div></div>
+
+  <!-- top bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 20px;flex-shrink:0">
+    <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </div>
+    <div style="font-family:var(--f);font-size:15px;font-weight:700;color:#fff">Scan Document</div>
+    <!-- member selector chip -->
+    <div style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:5px 12px;display:flex;align-items:center;gap:5px;cursor:pointer">
+      <div style="width:7px;height:7px;border-radius:50%;background:var(--orange)"></div>
+      <span style="font-family:var(--f);font-size:12px;font-weight:700;color:#fff">Ramesh</span>
+      <span style="color:rgba(255,255,255,.6);font-size:11px">▾</span>
+    </div>
+  </div>
+
+  <!-- camera viewfinder -->
+  <div style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:0 20px">
+    <!-- viewfinder area -->
+    <div style="width:100%;aspect-ratio:3/4;position:relative;max-height:calc(100% - 20px)">
+      <!-- dark overlay with hole (simulated by corner brackets) -->
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.45);border-radius:12px"></div>
+      <!-- simulated document in frame -->
+      <div style="position:absolute;top:10%;left:8%;right:8%;bottom:10%;background:#2a2a2a;border-radius:6px;display:flex;flex-direction:column;padding:16px;gap:8px">
+        <div style="height:10px;background:#3a3a3a;border-radius:3px"></div>
+        <div style="height:7px;background:#3a3a3a;border-radius:3px;width:70%"></div>
+        <div style="height:7px;background:#3a3a3a;border-radius:3px"></div>
+        <div style="height:1px;background:#444;margin:4px 0"></div>
+        <div style="height:7px;background:#383838;border-radius:3px;width:60%"></div>
+        <div style="height:7px;background:#383838;border-radius:3px"></div>
+        <div style="height:7px;background:#383838;border-radius:3px;width:80%"></div>
+        <div style="height:7px;background:#383838;border-radius:3px;width:50%"></div>
+        <div style="height:1px;background:#444;margin:4px 0"></div>
+        <div style="height:7px;background:#383838;border-radius:3px"></div>
+        <div style="height:7px;background:#383838;border-radius:3px;width:75%"></div>
+      </div>
+      <!-- orange corner brackets -->
+      <div class="cam-corner tl"></div>
+      <div class="cam-corner tr"></div>
+      <div class="cam-corner bl"></div>
+      <div class="cam-corner br"></div>
+      <!-- scan line -->
+      <div class="scan-line" style="top:35%"></div>
+    </div>
+  </div>
+
+  <!-- hint text -->
+  <div style="text-align:center;padding:6px 20px;font-family:var(--f);font-size:12px;font-weight:600;color:rgba(255,255,255,.55);flex-shrink:0">Align document within frame</div>
+
+  <!-- bottom controls -->
+  <div style="display:flex;align-items:center;justify-content:space-around;padding:16px 28px 32px;flex-shrink:0;background:rgba(0,0,0,.4)">
+    <!-- Gallery -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+      <div style="width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:24px">🖼️</div>
+      <span style="font-family:var(--f);font-size:11px;font-weight:600;color:rgba(255,255,255,.6)">Gallery</span>
+    </div>
+    <!-- Shutter -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+      <div style="width:72px;height:72px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center">
+        <div style="width:58px;height:58px;border-radius:50%;background:#fff"></div>
+      </div>
+    </div>
+    <!-- PDF -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer">
+      <div style="width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:24px">📄</div>
+      <span style="font-family:var(--f);font-size:11px;font-weight:600;color:rgba(255,255,255,.6)">PDF</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  R03 · AI ANALYSIS RESULT
+══════════════════════════════════════ -->
+<div id="r03">
+<div class="screen-full">
+  <!-- success banner -->
+  <div style="background:linear-gradient(135deg,var(--success),#059669);padding:14px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0">
+    <div style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">✓</div>
+    <div>
+      <div style="font-family:var(--f);font-size:15px;font-weight:800;color:#fff">Analysis Complete</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.75);font-family:var(--fi)">All values extracted successfully</div>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt16">
+    <!-- document thumbnail card -->
+    <div class="card" style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+      <div class="doc-thumb lab" style="width:46px;height:56px;font-size:20px">🩸</div>
+      <div style="flex:1">
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Ramesh — HbA1c Report</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Lab Report · Jul 14, 2026 · 1.2 MB PDF</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Dr. Anjali Mehta · Apollo Hospital</div>
+      </div>
+      <span class="badge badge-analyzed" style="flex-shrink:0">✓ Done</span>
+    </div>
+
+    <!-- extracted lab values -->
+    <div class="sec-hdr"><div class="sec-hdr-title">Extracted Values</div><span style="font-size:11px;color:var(--muted);font-family:var(--f)">5 parameters</span></div>
+    <div class="card" style="padding:4px 16px;margin-bottom:14px">
+      <div class="lab-row">
+        <div class="lab-name">HbA1c</div>
+        <div class="lab-val">7.2%</div>
+        <div class="lab-ref" style="margin-right:8px">&lt;5.7%</div>
+        <span class="badge badge-high">HIGH</span>
+      </div>
+      <div class="lab-row">
+        <div class="lab-name">Fasting Glucose</div>
+        <div class="lab-val">124 mg/dL</div>
+        <div class="lab-ref" style="margin-right:8px">70–99</div>
+        <span class="badge badge-high">HIGH</span>
+      </div>
+      <div class="lab-row">
+        <div class="lab-name">TSH</div>
+        <div class="lab-val">2.3 mIU/L</div>
+        <div class="lab-ref" style="margin-right:8px">0.4–4.0</div>
+        <span class="badge badge-normal">NORMAL</span>
+      </div>
+      <div class="lab-row">
+        <div class="lab-name">Haemoglobin</div>
+        <div class="lab-val">13.8 g/dL</div>
+        <div class="lab-ref" style="margin-right:8px">13.5–17.5</div>
+        <span class="badge badge-normal">NORMAL</span>
+      </div>
+      <div class="lab-row" style="border-bottom:none">
+        <div class="lab-name">Creatinine</div>
+        <div class="lab-val">0.9 mg/dL</div>
+        <div class="lab-ref" style="margin-right:8px">0.7–1.3</div>
+        <span class="badge badge-normal">NORMAL</span>
+      </div>
+    </div>
+
+    <!-- Prakrit AI summary -->
+    <div class="card-sage" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="width:28px;height:28px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">✦</div>
+        <span style="font-family:var(--f);font-size:13px;font-weight:800;color:var(--green)">Prakrit AI Summary</span>
+      </div>
+      <div style="font-size:13px;color:#1B4332;font-family:var(--fi);line-height:1.6">
+        Ramesh's HbA1c has <strong>improved from 7.8% to 7.2%</strong> — good progress over 3 months. Fasting glucose at 124 mg/dL is above target and needs attention. Kidney and thyroid values are normal. Continue current medications.
+      </div>
+    </div>
+
+    <!-- action buttons -->
+    <button class="btn btn-green" style="margin-bottom:10px">Save to Health Record</button>
+    <button class="btn btn-outline-orange">View Health Snapshot →</button>
+    <div style="height:24px"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  R04 · UPLOAD FOR COMPARISON
+══════════════════════════════════════ -->
+<div id="r04">
+<div class="screen-full">
+  <div class="s-header">
+    <div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div>
+    <div class="s-title">Compare Reports</div>
+  </div>
+
+  <div class="screen-inner px20">
+    <!-- info strip -->
+    <div style="background:#dbeafe;border-radius:12px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;margin-bottom:16px">
+      <span style="font-size:16px;flex-shrink:0">ℹ️</span>
+      <div style="font-size:12px;color:#1e40af;font-family:var(--fi);line-height:1.5">Upload <strong>2 or more</strong> same-type reports from different dates to track your health trends over time.</div>
+    </div>
+
+    <!-- session name -->
+    <div class="input-wrap">
+      <div class="input-label">Session Name</div>
+      <div class="input-field focus">Ramesh — HbA1c Comparison Jul 2026</div>
+    </div>
+
+    <!-- member selector -->
+    <div class="input-wrap">
+      <div class="input-label">Member</div>
+      <div style="display:flex;gap:8px">
+        <div style="height:44px;border-radius:12px;border:1.5px solid var(--green);background:#e8f4ef;padding:0 16px;display:flex;align-items:center;gap:8px;cursor:pointer">
+          <div style="width:7px;height:7px;border-radius:50%;background:var(--orange)"></div>
+          <span style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--green)">Ramesh</span>
+          <span style="color:var(--muted);font-size:11px">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- report type -->
+    <div class="input-wrap">
+      <div class="input-label">Report Type</div>
+      <div class="filter-tabs">
+        <div class="filter-tab active">Lab Report</div>
+        <div class="filter-tab">Prescription</div>
+        <div class="filter-tab">Scan</div>
+      </div>
+    </div>
+
+    <!-- reports added -->
+    <div class="sec-hdr mt4"><div class="sec-hdr-title">Reports Added</div><span style="font-size:11px;color:var(--muted);font-family:var(--f)">2 of 2+</span></div>
+
+    <!-- report card 1 -->
+    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <div class="doc-thumb lab" style="width:44px;height:52px;font-size:18px">🩸</div>
+      <div style="flex:1">
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">HbA1c Report</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Apr 10, 2026 · Lab Report</div>
+        <span class="badge badge-stable" style="margin-top:4px;display:inline-flex">HbA1c 7.8%</span>
+      </div>
+      <div style="width:28px;height:28px;border-radius:50%;background:#fde8ed;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--danger);flex-shrink:0">✕</div>
+    </div>
+
+    <!-- report card 2 -->
+    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <div class="doc-thumb lab" style="width:44px;height:52px;font-size:18px">🩸</div>
+      <div style="flex:1">
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">HbA1c Report</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Jul 14, 2026 · Lab Report</div>
+        <span class="badge badge-stable" style="margin-top:4px;display:inline-flex">HbA1c 7.2%</span>
+      </div>
+      <div style="width:28px;height:28px;border-radius:50%;background:#fde8ed;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--danger);flex-shrink:0">✕</div>
+    </div>
+
+    <!-- add another (dashed) -->
+    <div style="border:1.5px dashed var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin-bottom:16px;background:var(--surf)">
+      <div style="width:32px;height:32px;border-radius:50%;border:1.5px dashed var(--muted);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted)">+</div>
+      <span style="font-family:var(--f);font-size:13px;font-weight:600;color:var(--muted)">Add another report</span>
+    </div>
+
+    <button class="btn btn-green">Compare Reports →</button>
+    <div style="height:24px"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  R05 · COMPARISON RESULTS
+══════════════════════════════════════ -->
+<div id="r05">
+<div class="screen-full">
+  <div class="s-header">
+    <div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div>
+    <div class="s-title">Comparison Results</div>
+    <span class="badge badge-up" style="font-size:12px;padding:4px 10px">↑ Improved</span>
+  </div>
+
+  <div class="screen-inner px20">
+    <!-- session info -->
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="flex:1">
+          <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Ramesh — HbA1c Comparison</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Apr 2026 → Jul 2026 · 3 months</div>
+        </div>
+        <div style="width:7px;height:7px;border-radius:50%;background:var(--orange)"></div>
+        <span style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--muted)">Ramesh</span>
+      </div>
+    </div>
+
+    <!-- comparison table -->
+    <div class="sec-hdr"><div class="sec-hdr-title">Metric Comparison</div></div>
+    <div class="card" style="padding:4px 16px;margin-bottom:14px">
+      <!-- header -->
+      <div class="comp-hdr">
+        <div class="comp-metric" style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Metric</div>
+        <div class="comp-prev" style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Apr '26</div>
+        <div class="comp-curr" style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Jul '26</div>
+        <div class="comp-trend"></div>
+      </div>
+      <!-- HbA1c -->
+      <div class="comp-row">
+        <div class="comp-metric">HbA1c</div>
+        <div class="comp-prev">7.8%</div>
+        <div class="comp-curr" style="color:var(--success)">7.2%</div>
+        <div class="comp-trend" style="color:var(--success)">↓</div>
+      </div>
+      <!-- Fasting Glucose -->
+      <div class="comp-row">
+        <div class="comp-metric">Fasting Glucose</div>
+        <div class="comp-prev">138</div>
+        <div class="comp-curr" style="color:var(--success)">124</div>
+        <div class="comp-trend" style="color:var(--success)">↓</div>
+      </div>
+      <!-- TSH -->
+      <div class="comp-row">
+        <div class="comp-metric">TSH</div>
+        <div class="comp-prev">2.1</div>
+        <div class="comp-curr">2.3</div>
+        <div class="comp-trend" style="color:var(--muted)">→</div>
+      </div>
+      <!-- Haemoglobin -->
+      <div class="comp-row">
+        <div class="comp-metric">Haemoglobin</div>
+        <div class="comp-prev">13.2</div>
+        <div class="comp-curr" style="color:var(--success)">13.8</div>
+        <div class="comp-trend" style="color:var(--success)">↑</div>
+      </div>
+      <!-- Creatinine -->
+      <div class="comp-row" style="border-bottom:none">
+        <div class="comp-metric">Creatinine</div>
+        <div class="comp-prev">0.8</div>
+        <div class="comp-curr">0.9</div>
+        <div class="comp-trend" style="color:var(--muted)">→</div>
+      </div>
+    </div>
+
+    <!-- legend -->
+    <div style="background:#f9fafb;border-radius:10px;padding:10px 14px;display:flex;gap:16px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:5px"><span style="color:var(--success);font-weight:700;font-size:14px">↓↑</span><span style="font-size:11px;color:var(--muted);font-family:var(--fi)">Improving</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><span style="color:var(--muted);font-weight:700;font-size:14px">→</span><span style="font-size:11px;color:var(--muted);font-family:var(--fi)">Stable</span></div>
+    </div>
+
+    <!-- Prakrit AI narrative -->
+    <div class="card-sage" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="width:28px;height:28px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">✦</div>
+        <span style="font-family:var(--f);font-size:13px;font-weight:800;color:var(--green)">Prakrit AI Insight</span>
+      </div>
+      <div style="font-size:13px;color:#1B4332;font-family:var(--fi);line-height:1.6">
+        <strong>Significant improvement over 3 months.</strong> Ramesh's HbA1c dropped from 7.8% to 7.2% and fasting glucose improved by 14 points — both are positive signs. Haemoglobin also improved. Keep up the current regimen and schedule a review in October.
+      </div>
+    </div>
+
+    <!-- action buttons -->
+    <div style="display:flex;gap:10px;margin-bottom:8px">
+      <button class="btn btn-outline-green" style="font-size:13px">Share with Doctor</button>
+      <button class="btn btn-green" style="font-size:13px">Save Session</button>
+    </div>
+    <div style="height:24px"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+  R06 · HEALTH SNAPSHOT
+══════════════════════════════════════ -->
+<div id="r06">
+<div class="screen-full">
+  <!-- header -->
+  <div style="background:#fff;border-bottom:1.5px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0">
+    <div class="back-btn"><svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></div>
+    <div class="s-title">Health Snapshot</div>
+    <div style="background:var(--orange);border-radius:50px;padding:6px 14px;display:flex;align-items:center;gap:5px;cursor:pointer;flex-shrink:0">
+      <span style="font-family:var(--f);font-size:12px;font-weight:700;color:#fff">Share</span>
+      <span style="color:#fff;font-size:12px">↗</span>
+    </div>
+  </div>
+
+  <div class="screen-inner px20 pt16" style="position:relative">
+    <!-- leaf decoration -->
+    <svg class="leaf-tr" width="90" height="90" viewBox="0 0 120 120" fill="none"><path d="M10 110 Q10 10 110 10 Q110 60 60 85 Q35 98 10 110Z" fill="#1B4332"/></svg>
+
+    <!-- member selector -->
+    <div class="member-pills mb12">
+      <div class="mpill active"><div class="mpill-dot" style="background:var(--orange)"></div>Ramesh</div>
+      <div class="mpill"><div class="mpill-dot" style="background:var(--sage)"></div>Meera</div>
+      <div class="mpill"><div class="mpill-dot" style="background:var(--success)"></div>Priya</div>
+    </div>
+
+    <!-- generated badge -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <div style="background:var(--green);border-radius:8px;padding:4px 10px;display:flex;align-items:center;gap:5px">
+        <span style="font-size:11px;color:rgba(255,255,255,.7)">✦</span>
+        <span style="font-family:var(--f);font-size:11px;font-weight:700;color:#fff">Generated by Prakrit AI</span>
+      </div>
+      <span style="font-size:11px;color:var(--muted);font-family:var(--fi)">Jul 16, 2026</span>
+    </div>
+
+    <!-- AI summary box -->
+    <div class="card-sage" style="margin-bottom:16px;border:1px solid #a8d5c2">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="width:30px;height:30px;border-radius:9px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">✦</div>
+        <span style="font-family:var(--f);font-size:13px;font-weight:800;color:var(--green)">AI Summary</span>
+      </div>
+      <div style="font-size:13px;color:#1B4332;font-family:var(--fi);line-height:1.65">
+        Ramesh's <strong>diabetes is improving</strong>. HbA1c dropped 8% in 3 months. BP slightly elevated — monitor closely. Continue current medications. <strong>Next review: Oct 2026.</strong>
+      </div>
+    </div>
+
+    <!-- vitals grid -->
+    <div class="sec-hdr"><div class="sec-hdr-title">Vitals</div><span style="font-size:11px;color:var(--muted);font-family:var(--f)">Jul 14, 2026</span></div>
+    <div class="vitals-grid mb16">
+      <!-- HbA1c -->
+      <div class="vital-card high-border">
+        <div class="vital-name">HbA1c</div>
+        <div class="vital-value">7.2<span style="font-size:13px">%</span></div>
+        <div class="vital-unit">Target &lt;5.7%</div>
+        <div class="vital-status-row">
+          <span class="badge badge-high" style="font-size:10px">HIGH</span>
+          <span class="vital-trend improving">↓ Improving</span>
+        </div>
+      </div>
+      <!-- Blood Pressure -->
+      <div class="vital-card high-border">
+        <div class="vital-name">Blood Pressure</div>
+        <div class="vital-value" style="font-size:15px">138/86</div>
+        <div class="vital-unit">mmHg · Target &lt;130</div>
+        <div class="vital-status-row">
+          <span class="badge badge-high" style="font-size:10px">HIGH</span>
+          <span class="vital-trend stable">→ Stable</span>
+        </div>
+      </div>
+      <!-- Fasting Glucose -->
+      <div class="vital-card high-border">
+        <div class="vital-name">Fasting Glucose</div>
+        <div class="vital-value" style="font-size:15px">124</div>
+        <div class="vital-unit">mg/dL · Target &lt;100</div>
+        <div class="vital-status-row">
+          <span class="badge badge-high" style="font-size:10px">HIGH</span>
+          <span class="vital-trend improving">↓ Improving</span>
+        </div>
+      </div>
+      <!-- TSH -->
+      <div class="vital-card normal-border">
+        <div class="vital-name">TSH</div>
+        <div class="vital-value">2.3</div>
+        <div class="vital-unit">mIU/L · 0.4–4.0</div>
+        <div class="vital-status-row">
+          <span class="badge badge-normal" style="font-size:10px">NORMAL</span>
+          <span class="vital-trend stable">→ Stable</span>
+        </div>
+      </div>
+      <!-- Haemoglobin -->
+      <div class="vital-card normal-border">
+        <div class="vital-name">Haemoglobin</div>
+        <div class="vital-value">13.8</div>
+        <div class="vital-unit">g/dL · 13.5–17.5</div>
+        <div class="vital-status-row">
+          <span class="badge badge-normal" style="font-size:10px">NORMAL</span>
+          <span class="vital-trend stable">→ Stable</span>
+        </div>
+      </div>
+      <!-- Creatinine -->
+      <div class="vital-card normal-border">
+        <div class="vital-name">Creatinine</div>
+        <div class="vital-value">0.9</div>
+        <div class="vital-unit">mg/dL · 0.7–1.3</div>
+        <div class="vital-status-row">
+          <span class="badge badge-normal" style="font-size:10px">NORMAL</span>
+          <span class="vital-trend stable">→ Stable</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- conditions -->
+    <div class="sec-hdr"><div class="sec-hdr-title">Conditions</div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+      <span class="pill pill-orange">Type 2 Diabetes Mellitus</span>
+      <span class="pill pill-red">Hypertension Stage 1</span>
+    </div>
+
+    <!-- medications -->
+    <div class="sec-hdr"><div class="sec-hdr-title">Current Medications</div></div>
+    <div class="med-card" style="margin-bottom:0">
+      <div class="med-icon" style="background:linear-gradient(135deg,#e8f4ef,#c8e6d9)">💊</div>
+      <div class="med-info">
+        <div class="med-name">Metformin 500mg</div>
+        <div class="med-detail">Twice daily · With meals</div>
+      </div>
+    </div>
+    <div class="med-card">
+      <div class="med-icon" style="background:linear-gradient(135deg,#fde8d8,#fbd0b0)">💊</div>
+      <div class="med-info">
+        <div class="med-name">Telmisartan 40mg</div>
+        <div class="med-detail">Morning · Before meals</div>
+      </div>
+    </div>
+
+    <!-- doctor -->
+    <div class="sec-hdr mt4"><div class="sec-hdr-title">Treating Doctor</div></div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--sage-l),var(--sage));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👩‍⚕️</div>
+      <div style="flex:1">
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Dr. Anjali Mehta</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px">Apollo Hospital · Diabetologist</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;background:#e8f4ef;border-radius:8px;padding:6px 10px;cursor:pointer">
+        <span style="font-size:14px">📞</span>
+        <span style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--green)">Call</span>
+      </div>
+    </div>
+
+    <!-- emergency contact -->
+    <div class="sec-hdr"><div class="sec-hdr-title">Emergency Contact</div></div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div style="width:44px;height:44px;border-radius:50%;background:#fde8ed;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🚨</div>
+      <div style="flex:1">
+        <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--dark)">Priya Sharma</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:1px">+91 98765 43210 · Spouse</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;background:#fde8d8;border-radius:8px;padding:6px 10px;cursor:pointer">
+        <span style="font-size:14px">📞</span>
+        <span style="font-family:var(--f);font-size:11px;font-weight:700;color:var(--orange)">Call</span>
+      </div>
+    </div>
+
+    <!-- share actions row -->
+    <div class="sec-hdr"><div class="sec-hdr-title">Share Snapshot</div></div>
+    <div style="display:flex;gap:10px;margin-bottom:14px">
+      <button class="share-btn share-btn-wa">
+        <span style="font-size:18px">📱</span>
+        <span>WhatsApp</span>
+      </button>
+      <button class="share-btn share-btn-email">
+        <span style="font-size:18px">📧</span>
+        <span>Email</span>
+      </button>
+      <button class="share-btn share-btn-pdf">
+        <span style="font-size:18px">📄</span>
+        <span>PDF</span>
+      </button>
+    </div>
+
+    <!-- disclaimer -->
+    <div style="text-align:center;font-size:10px;color:var(--muted);font-family:var(--fi);line-height:1.5;padding:0 8px;margin-bottom:24px">
+      Generated by Prakrit AI · Data from Jul 14, 2026 · Not a medical certificate. Always consult your doctor.
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- end screens-pool -->
+
+<script>
+const screens=[
+  {id:'r01',section:'Documents',title:'Documents List'},
+  {id:'r02',section:'Documents',title:'Scan / Upload'},
+  {id:'r03',section:'Documents',title:'AI Analysis Result'},
+  {id:'r04',section:'Documents',title:'Upload for Comparison'},
+  {id:'r05',section:'Documents',title:'Comparison Results'},
+  {id:'r06',section:'Documents',title:'Health Snapshot'},
+];
+
+let current=0;
+
+function showScreen(){
+  const s=screens[current];
+  const scr=document.getElementById('screen');
+  const el=document.getElementById(s.id);
+  if(el){
+    scr.innerHTML=el.innerHTML;
+  } else {
+    scr.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:#F8F4EE;gap:12px;padding:40px"><div style="font-size:48px">🚧</div><div style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:800;color:#1A1A1A">${s.title}</div><div style="font-size:13px;color:#6B7280;text-align:center">This screen is coming soon</div></div>`;
+  }
+  const sf=scr.querySelector('.screen-full');
+  if(sf){sf.style.height='100%';sf.style.display='flex';sf.style.flexDirection='column';}
+  document.getElementById('nav-counter').textContent=`${current+1} / ${screens.length}`;
+  document.getElementById('nav-screen-name').textContent=`${s.section} · ${s.title}`;
+  document.getElementById('prev-btn').disabled=current===0;
+  document.getElementById('next-btn').disabled=current===screens.length-1;
+  const si=scr.querySelector('.screen-inner');
+  if(si)si.scrollTop=0;
+}
+
+function navigate(dir){
+  const n=current+dir;
+  if(n>=0&&n<screens.length){current=n;showScreen();}
+}
+
+/* ── KEYBOARD NAVIGATION ── */
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')navigate(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')navigate(-1);
+});
+
+/* ── TOUCH SWIPE ── */
+let tx=0;
+document.getElementById('screen').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('screen').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>50)navigate(dx<0?1:-1);
+},{passive:true});
+
+/* ── START ── */
+showScreen();
+</script>
+</body>
+</html>
