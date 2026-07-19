@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Health Timeline — Prakrit AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-800:#0d3b2e; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-50:#fdf4ef; --terra-100:#fce8db;
+    --sand:#f6f4f0; --muted:#6b655c; --line:#e3ded4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1080px; overflow:hidden; font-family:"DM Sans",sans-serif; -webkit-font-smoothing:antialiased; }
+
+  .slide {
+    width:1080px; height:1080px;
+    background:#fff;
+    display:grid; grid-template-rows: auto 1fr auto;
+    padding: 64px 76px 60px; position:relative; overflow:hidden;
+  }
+  .slide::before {
+    content:''; position:absolute; inset:0;
+    background-image: linear-gradient(var(--line) 1px,transparent 1px), linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:54px 54px; opacity:.13; pointer-events:none;
+  }
+
+  /* rising line decoration */
+  .deco-chart {
+    position:absolute; right:60px; bottom:160px; z-index:0; opacity:.12;
+  }
+  .deco-chart svg { display:block; }
+
+  .top { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; }
+  .logo { display:inline-flex; align-items:center; gap:.55rem; font-weight:800; font-size:1.15rem; color:var(--green-800); }
+  .logo .mark { width:32px; height:32px; border-radius:8px; background:var(--green-800); display:grid; place-items:center; color:#fff; font-size:.95rem; font-weight:800; }
+  .logo .ai { color:var(--terra); }
+  .series-badge { text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:700; color:var(--terra); background:var(--terra-50); border:1px solid var(--terra-100); padding:.35rem .9rem; border-radius:999px; }
+
+  .body { position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; gap:0; }
+
+  .eyebrow { font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:22px; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before { content:''; display:block; width:28px; height:2px; background:var(--terra); border-radius:2px; }
+
+  .trend-row {
+    display:flex; align-items:center; gap:0; line-height:1;
+  }
+  .trend-num {
+    font-family:"DM Serif Display",serif;
+    font-size:108px; color:var(--green-800); letter-spacing:-.03em; line-height:.9;
+  }
+  .trend-arrow {
+    font-size:72px; color:var(--line); margin:0 8px; line-height:1; align-self:center;
+  }
+  .trend-num.rising { color:var(--terra); }
+
+  .verdict {
+    display:inline-flex; align-items:center; gap:10px;
+    margin-top:20px;
+    background:var(--terra-50); border:1px solid var(--terra-100);
+    border-radius:12px; padding:12px 20px;
+    font-size:1rem; font-weight:700; color:var(--terra); width:fit-content;
+  }
+  .verdict-dot { width:10px; height:10px; border-radius:50%; background:var(--terra); }
+
+  .tagline { font-family:"DM Serif Display",serif; font-size:2rem; color:var(--green-800); letter-spacing:-.02em; line-height:1.22; margin-top:24px; max-width:26ch; }
+
+  .sub { font-size:1.05rem; color:var(--muted); line-height:1.6; margin-top:14px; max-width:44ch; font-weight:500; }
+
+  .bottom { position:relative; z-index:1; display:flex; align-items:stretch; gap:12px; }
+  .pill { flex:1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:5px; }
+  .pill .p-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+  .pill .p-value { font-size:1.05rem; font-weight:800; color:var(--green-800); letter-spacing:-.01em; line-height:1.2; }
+  .pill.featured { background:var(--green-800); border-color:var(--green-800); flex:1.6; }
+  .pill.featured .p-label { color:var(--green-100); }
+  .pill.featured .p-value { color:#fff; font-size:1rem; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="deco-chart">
+    <svg width="340" height="260" viewBox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="20,220 100,180 180,160 260,100 320,40" stroke="#0d3b2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="20" cy="220" r="6" fill="#0d3b2e"/>
+      <circle cx="100" cy="180" r="6" fill="#0d3b2e"/>
+      <circle cx="180" cy="160" r="6" fill="#0d3b2e"/>
+      <circle cx="260" cy="100" r="6" fill="#c85b2a"/>
+      <circle cx="320" cy="40" r="6" fill="#c85b2a"/>
+    </svg>
+  </div>
+
+  <div class="top">
+    <div class="logo"><div class="mark">p</div>prakrit<span class="ai">.ai</span></div>
+    <div class="series-badge">Health Timeline</div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">What Prakrit does for your family</div>
+
+    <div class="trend-row">
+      <span class="trend-num">1.1</span>
+      <span class="trend-arrow">→</span>
+      <span class="trend-num">1.2</span>
+      <span class="trend-arrow">→</span>
+      <span class="trend-num rising">1.4</span>
+    </div>
+
+    <div class="verdict">
+      <div class="verdict-dot"></div>
+      Three readings. Eight months. The trend is the diagnosis.
+    </div>
+
+    <div class="tagline">A single report tells you where you are.<br>A trend tells you where you're going.</div>
+
+    <div class="sub">Every report you upload gets indexed by family member and date.<br>Prakrit connects them — so the pattern is visible, not buried<br>across drawers, WhatsApp threads, and someone's memory.</div>
+  </div>
+
+  <div class="bottom">
+    <div class="pill featured">
+      <div class="p-label">What changes</div>
+      <div class="p-value">From "what is this number?" to "why is this number moving this way?"</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">Documents tracked</div>
+      <div class="p-value">3.1 lakh+</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">Per family member</div>
+      <div class="p-value">Full report history</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

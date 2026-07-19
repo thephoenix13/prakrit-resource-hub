@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prakrit AI — Feature Posts Content Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-800:#0d3b2e; --green-50:#edf8f3; --green-100:#d6f0e7;
+    --terra:#c85b2a; --terra-50:#fdf4ef; --terra-100:#fce8db;
+    --sand:#f6f4f0; --muted:#6b655c; --line:#e3ded4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { font-family:"DM Sans", sans-serif; background:var(--sand); color:#1a1a1a; -webkit-font-smoothing:antialiased; }
+
+  .page-header {
+    background:var(--green-800); padding:32px 48px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .page-header .logo { display:flex; align-items:center; gap:10px; }
+  .page-header .mark {
+    width:36px; height:36px; border-radius:8px;
+    background:var(--terra); display:grid; place-items:center;
+    color:#fff; font-size:1rem; font-weight:900;
+  }
+  .page-header .name { font-size:1.3rem; font-weight:900; color:#fff; letter-spacing:-.02em; }
+  .page-header .name span { color:var(--terra); }
+  .page-header .doc-title { font-size:.8rem; font-weight:700; color:var(--green-100); text-transform:uppercase; letter-spacing:.14em; }
+
+  .container { max-width:1200px; margin:0 auto; padding:48px 48px 80px; }
+
+  .intro {
+    background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:28px 32px; margin-bottom:40px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .intro-icon { font-size:1.8rem; flex-shrink:0; }
+  .intro-text { font-size:.95rem; color:var(--muted); line-height:1.6; }
+  .intro-text strong { color:var(--green-800); }
+
+  .post-card {
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    overflow:hidden; margin-bottom:32px;
+  }
+  .post-card-header {
+    background:var(--green-800); padding:16px 28px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .post-num {
+    width:32px; height:32px; border-radius:8px;
+    background:var(--terra); display:grid; place-items:center;
+    color:#fff; font-size:.85rem; font-weight:900; flex-shrink:0;
+  }
+  .post-title { font-size:1rem; font-weight:800; color:#fff; letter-spacing:-.01em; }
+  .post-series { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:var(--green-100); margin-left:auto; flex-shrink:0; }
+
+  .post-body { display:grid; grid-template-columns:320px 1fr; }
+
+  .post-graphic {
+    border-right:1px solid var(--line); padding:24px;
+    display:flex; flex-direction:column; align-items:center; gap:12px;
+    background:var(--sand);
+  }
+  .post-graphic img {
+    width:272px; height:272px; border-radius:10px;
+    border:1px solid var(--line); display:block;
+    object-fit:cover;
+  }
+  .graphic-label {
+    font-size:.68rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:.12em; color:var(--muted);
+  }
+
+  .post-copy { padding:28px 32px; display:flex; flex-direction:column; gap:24px; }
+
+  .copy-section label {
+    display:block; font-size:.68rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:.14em;
+    color:var(--terra); margin-bottom:8px;
+  }
+  .copy-section .text {
+    font-size:.92rem; color:#1a1a1a; line-height:1.65;
+    white-space:pre-wrap;
+  }
+  .copy-section .text.serif {
+    font-family:"DM Serif Display", serif;
+    font-size:1.1rem; color:var(--green-800); line-height:1.4;
+  }
+  .copy-section .subtext {
+    font-size:.85rem; color:var(--muted); line-height:1.6; margin-top:6px;
+  }
+
+  .stats-row {
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .stat-chip {
+    background:var(--green-50); border:1px solid var(--green-100);
+    border-radius:8px; padding:8px 14px;
+  }
+  .stat-chip .s-label { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+  .stat-chip .s-val { font-size:.88rem; font-weight:800; color:var(--green-800); margin-top:2px; }
+
+  .caption-box {
+    background:var(--sand); border:1px solid var(--line);
+    border-radius:10px; padding:16px 20px;
+    font-size:.88rem; color:var(--muted); line-height:1.7;
+    font-style:italic;
+    white-space:pre-wrap;
+  }
+
+  .divider { height:1px; background:var(--line); margin:4px 0; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="logo">
+    <div class="mark">p</div>
+    <div class="name">prakrit<span>.ai</span></div>
+  </div>
+  <div class="doc-title">Feature Posts — Content Sheet · 7 Posts</div>
+</div>
+
+<div class="container">
+
+  <div class="intro">
+    <div class="intro-icon">📋</div>
+    <div class="intro-text">
+      <strong>7 feature posts</strong> — each a 1080×1080 graphic highlighting one core Prakrit AI capability.
+      This sheet shows the on-graphic copy alongside the graphic preview.
+      Add your LinkedIn/Instagram caption in each post's Caption field before scheduling.
+    </div>
+  </div>
+
+  <!-- POST 1 -->
+  <div class="post-card">
+    <div class="post-card-header">
+      <div class="post-num">01</div>
+      <div class="post-title">Medication Tracking</div>
+      <div class="post-series">Feature Series</div>
+    </div>
+    <div class="post-body">
+      <div class="post-graphic">
+        <img src="Feature-01-Medication.png" alt="Feature 01 — Medication Tracking">
+        <div class="graphic-label">Feature-01-Medication.png</div>
+      </div>
+      <div class="post-copy">
+        <div class="copy-section">
+          <label>Eyebrow</label>
+          <div class="text">What Prakrit does for your family</div>
+        </div>
+        <div class="copy-section">
+          <label>Hero Number</label>
+          <div class="text serif">1.2L</div>
+          <div class="subtext">reminders set — and counting.</div>
+        </div>
+        <div class="copy-section">
+          <label>Tagline</label>
+          <div class="text serif">Most of them weren't for the person who set them.</div>
+        </div>
+        <div class="copy-section">
+          <label>Body Copy</label>
+          <div class="text">Five people. Eleven medicines. Different timings, different rules, different consequences if missed. One place to hold all of it.</div>
+        </div>
+        <div class="copy-section">
+          <label>Bottom Chips</label>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="s-label">The invisible job</div><div class="s-val">She tracks everyone's medicines. Prakrit helps her not miss one.</div></div>
+            <div class="stat-chip"><div class="s-label">Per family member</div><div class="s-val">Separate medication lists</div></div>
+            <div class="stat-chip"><div class="s-label">Reminders set</div><div class="s-val">1.2 lakh+</div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="copy-section">
+          <label>Caption (LinkedIn / Instagram)</label>
+          <div class="caption-box">1.2 lakh reminders set on Prakrit AI.
+
+Most of them aren't for the person who set them.
+
+They're for a mother who forgets her thyroid tablet when she's rushing to make breakfast.
+For a father who skips his BP medicine because it's 9 pm and he was sure he'd already taken it.
+For a grandfather whose regimen changed after the last hospital visit and nobody updated the old list.
+
+One person in the family carries this. Usually silently. Rarely acknowledged.
+
+Prakrit doesn't fix that dynamic. But it does make sure the one carrying it doesn't carry it alone.
+
+→ 1.2 lakh+ reminders set across families on Prakrit
+→ Per-member medication lists — so five people's schedules don't get mixed up
+→ Works on any phone browser. No app download.
+
+The invisible job is real. This is for the person doing it.
+
+#PrakritAI #FamilyHealth #MedicationManagement #HealthTech #CaregiverBurnout</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="post-card">
+    <div class="post-card-header">
+      <div class="post-num">02</div>
+      <div class="post-title">Health Timeline</div>
+      <div class="post-series">Feature Series</div>
+    </div>
+    <div class="post-body">
+      <div class="post-graphic">
+        <img src="Feature-02-Timeline.png" alt="Feature 02 — Health Timeline">
+        <div class="graphic-label">Feature-02-Timeline.png</div>
+      </div>
+      <div class="post-copy">
+        <div class="copy-section">
+          <label>Eyebrow</label>
+          <div class="text">What Prakrit does for your family</div>
+        </div>
+        <div class="copy-section">
+          <label>Hero Number</label>
+          <div class="text serif">1.1 → 1.2 → 1.4</div>
+          <div class="subtext">Three readings. Eight months. The trend is the diagnosis.</div>
+        </div>
+        <div class="copy-section">
+          <label>Tagline</label>
+          <div class="text serif">A single report tells you where you are. A trend tells you where you're going.</div>
+        </div>
+        <div class="copy-section">
+          <label>Body Copy</label>
+          <div class="text">Every report you upload gets indexed by family member and date. Prakrit connects them — so the pattern is visible, not buried across drawers, WhatsApp threads, and someone's memory.</div>
+        </div>
+        <div class="copy-section">
+          <label>Bottom Chips</label>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="s-label">What changes</div><div class="s-val">From "what is this number?" to "why is this number moving this way?"</div></div>
+            <div class="stat-chip"><div class="s-label">Documents tracked</div><div class="s-val">3.1 lakh+</div></div>
+            <div class="stat-chip"><div class="s-label">Per family member</div><div class="s-val">Full report history</div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="copy-section">
+          <label>Caption (LinkedIn / Instagram)</label>
+          <div class="caption-box">A single lab report tells you where you are.
+A trend tells you where you're going.
+
+Most families have no idea their health is trending in the wrong direction — not because they're not paying attention, but because the reports are scattered. One on WhatsApp. One in a folder. One emailed by the hospital. One that got printed and lost.
+
+When we look at how families use Prakrit, we see something interesting.
+
+The question that comes up most isn't "what does this number mean?"
+It's "has this number changed?"
+
+→ 3.1 lakh+ health documents uploaded across families
+→ Every report indexed by family member and date, automatically
+→ Ask: "Is Dad's creatinine trending up?" — Prakrit compares across all uploads
+
+A rising number in isolation is data.
+A rising number across three reports over eight months is a conversation you need to have with your doctor before the next appointment.
+
+Prakrit connects the dots you've been collecting for years.
+
+#PrakritAI #FamilyHealth #HealthTracking #PreventiveCare #HealthTech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 3 -->
+  <div class="post-card">
+    <div class="post-card-header">
+      <div class="post-num">03</div>
+      <div class="post-title">Emergency Card</div>
+      <div class="post-series">Feature Series</div>
+    </div>
+    <div class="post-body">
+      <div class="post-graphic">
+        <img src="Feature-03-Emergency.png" alt="Feature 03 — Emergency Card">
+        <div class="graphic-label">Feature-03-Emergency.png</div>
+      </div>
+      <div class="post-copy">
+        <div class="copy-section">
+          <label>Eyebrow</label>
+          <div class="text">What Prakrit does for your family</div>
+        </div>
+        <div class="copy-section">
+          <label>Hero</label>
+          <div class="text serif">10 seconds. One QR code.</div>
+          <div class="subtext">In an emergency, the ER asks questions your family can't always answer.</div>
+        </div>
+        <div class="copy-section">
+          <label>Body Copy</label>
+          <div class="text">Blood type + allergies
+Active medications + conditions
+Emergency contacts + doctor's number
+
+Scannable by anyone, anywhere, instantly.</div>
+        </div>
+        <div class="copy-section">
+          <label>Closing Line</label>
+          <div class="text serif">We hope you never need it. We built it because sometimes families do.</div>
+        </div>
+        <div class="copy-section">
+          <label>Bottom Chips</label>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="s-label">Per family member</div><div class="s-val">Individual cards</div></div>
+            <div class="stat-chip"><div class="s-label">Access</div><div class="s-val">No login needed</div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="copy-section">
+          <label>Caption (LinkedIn / Instagram)</label>
+          <div class="caption-box">In an emergency, the ER doesn't ask about your feelings.
+They ask: blood type, allergies, current medications, known conditions, emergency contacts.
+
+Most families can't answer all of these. Not because they don't know — but because they don't know them in the moment, together, in a format a nurse can read in 30 seconds.
+
+Prakrit generates an emergency health card for every family member.
+One QR code. Scanned by anyone, anywhere, no login needed.
+
+→ Blood type and allergy flags
+→ Active medications and conditions (updated as you update Prakrit)
+→ Emergency contacts and treating doctor's number
+
+We hope you never need this.
+But we've seen enough family health situations to know: sometimes people do.
+
+And in that moment, 10 seconds is the difference between "we knew everything" and "we had to guess."
+
+Set yours up today. It's free. It takes 2 minutes.
+
+#PrakritAI #FamilyHealth #EmergencyPreparedness #HealthTech #FamilySafety</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 4 -->
+  <div class="post-card">
+    <div class="post-card-header">
+      <div class="post-num">04</div>
+      <div class="post-title">Voice Mode</div>
+      <div class="post-series">Feature Series</div>
+    </div>
+    <div class="post-body">
+      <div class="post-graphic">
+        <img src="Feature-04-Voice.png" alt="Feature 04 — Voice Mode">
+        <div class="graphic-label">Feature-04-Voice.png</div>
+      </div>
+      <div class="post-copy">
+        <div class="copy-section">
+          <label>Eyebrow</label>
+          <div class="text">What Prakrit does for your family</div>
+        </div>
+        <div class="copy-section">
+          <label>Scene Setting</label>
+          <div class="text serif">Hands wet. Kid running. Father on call. She still needed an answer.</div>
+        </div>
+        <div class="copy-section">
+          <label>Body Copy</label>
+          <div class="text">Health questions arrive while cooking, driving, mid-conversation. Voice mode means you talk — Prakrit listens, responds, and knows your whole family's history while doing it. No typing. No waiting for a good moment.</div>
+        </div>
+        <div class="copy-section">
+          <label>Bottom Chips</label>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="s-label">Peak usage moment</div><div class="s-val">Voice mode is used most while cooking — hands busy, family on her mind.</div></div>
+            <div class="stat-chip"><div class="s-label">Response time</div><div class="s-val">~60ms round-trip</div></div>
+            <div class="stat-chip"><div class="s-label">Context-aware</div><div class="s-val">Full family history</div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="copy-section">
+          <label>Caption (LinkedIn / Instagram)</label>
+          <div class="caption-box">One of the most-used features on Prakrit AI is voice mode.
+
+The data on when it gets used most tells you everything about who uses it: evenings, between 6 pm and 10 pm, while cooking.
+
+Hands wet. Kids running around. Father calling from the other room. And she still needed an answer about whether the new tablet the cardiologist added is okay with the existing BP medicine.
+
+She didn't open a browser.
+She didn't type a long query.
+She talked. Prakrit listened. In 60 seconds, she had an answer she understood, in context of her father's actual health records.
+
+→ Voice mode available in Hindi and English
+→ Context-aware — Prakrit knows your family's history before you ask
+→ ~60ms response time. Conversational, not robotic.
+
+Health questions don't arrive during convenient moments.
+We built voice mode for the inconvenient ones.
+
+#PrakritAI #FamilyHealth #VoiceAI #HealthTech #AIAssistant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 5 -->
+  <div class="post-card">
+    <div class="post-card-header">
+      <div class="post-num">05</div>
+      <div class="post-title">Hindi + English (Bilingual)</div>
+      <div class="post-series">Feature Series</div>
+    </div>
+    <div class="post-body">
+      <div class="post-graphic">
+        <img src="Feature-05-Hindi.png" alt="Feature 05 — Hindi Bilingual">
+        <div class="graphic-label">Feature-05-Hindi.png</div>
+      </div>
+      <div class="post-copy">
+        <div class="copy-section">
+          <label>Eyebrow</label>
+          <div class="text">What Prakrit does for your family</div>
+        </div>
+        <div class="copy-section">
+          <label>Hero</label>
+          <div class="text serif">स्वास्थ्य, आपकी भाषा में। and in English too.</div>
+        </div>
+        <div class="copy-section">
+          <label>Body Copy</label>
+          <div class="text">Health explained in the language your family thinks in.
+
+Ask in Hindi, get answers in Hindi.
+Upload a report in English, understand it in Hindi.
+Switch mid-conversation — Prakrit follows.
+
+Because a family that understands in their own language makes better decisions.</div>
+        </div>
+        <div class="copy-section">
+          <label>Closing Line</label>
+          <div class="text serif">This is not a translation feature. It's a health literacy feature.</div>
+        </div>
+        <div class="copy-section">
+          <label>Bottom Chips</label>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="s-label">Languages</div><div class="s-val">Hindi + English</div></div>
+            <div class="stat-chip"><div class="s-label">Coming next</div><div class="s-val">5 regional languages</div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="copy-section">
+          <label>Caption (LinkedIn / Instagram)</label>
+          <div class="caption-box">स्वास्थ्य, आपकी भाषा में।
+
+When we started building Prakrit, we kept asking ourselves: who actually struggles most with health information in India?
+
+Not people who can't access care.
+People who access care and then can't understand what they were told.
+
+The doctor speaks in English. The report is in English. The prescription abbreviations are in Latin.
+And the patient, a 62-year-old retired schoolteacher from Nagpur who understands three languages fluently — goes home with a piece of paper she can't make sense of.
+
+Prakrit talks to her in Hindi.
+She uploads the report. Asks her question. Gets an answer in the language she thinks in.
+
+Not a translation of a clinical summary. An actual conversation, in Hindi, about her health.
+
+→ Ask in Hindi, get answers in Hindi
+→ Upload English reports, understand them in Hindi
+→ Switch mid-conversation — Prakrit follows
+
+This isn't a translation feature.
+It's a health literacy feature.
+
+And for the families who need it, it changes everything.
+
+#PrakritAI #FamilyHealth #HindiAI #HealthLiteracy #HealthTech #BharatFirst</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 6 -->
+  <div class="post-card">
+    <div class="post-card-header">
+      <div class="post-num">06</div>
+      <div class="post-title">Privacy First</div>
+      <div class="post-series">Feature Series</div>
+    </div>
+    <div class="post-body">
+      <div class="post-graphic">
+        <img src="Feature-06-Privacy.png" alt="Feature 06 — Privacy">
+        <div class="graphic-label">Feature-06-Privacy.png</div>
+      </div>
+      <div class="post-copy">
+        <div class="copy-section">
+          <label>Eyebrow</label>
+          <div class="text">What Prakrit does for your family</div>
+        </div>
+        <div class="copy-section">
+          <label>Hero</label>
+          <div class="text serif">Your family's health data belongs to your family. We built the architecture to prove it.</div>
+        </div>
+        <div class="copy-section">
+          <label>Body Copy</label>
+          <div class="text">✓ Data isolated at the database level — not just behind a password. Your records are structurally unreachable from any other account.
+
+✓ Your session token on every AI call — never a shared anonymous key. The AI only ever sees what's yours.
+
+✓ Your records never feed a shared model. What you upload stays yours — not training data.</div>
+        </div>
+        <div class="copy-section">
+          <label>Closing Line</label>
+          <div class="text serif">Not a feature. A foundation. Privacy wasn't added to Prakrit. It was built into every layer from day one.</div>
+        </div>
+        <div class="copy-section">
+          <label>Bottom Chips</label>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="s-label">Data architecture</div><div class="s-val">Per-family RLS isolation</div></div>
+            <div class="stat-chip"><div class="s-label">Model training</div><div class="s-val">Your data: never used</div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="copy-section">
+          <label>Caption (LinkedIn / Instagram)</label>
+          <div class="caption-box">We get asked a lot: "Is my health data safe on Prakrit?"
+
+It's the right question. It deserves a real answer, not a "we take security very seriously" paragraph.
+
+Here's exactly what we built:
+
+→ Row-level security at the database layer.
+Your records aren't behind a password. They're structurally isolated — a different family's query cannot physically reach your data. This isn't a UI restriction. It's enforced at the database level.
+
+→ Your session token on every AI call.
+When Prakrit talks to the AI model on your behalf, it passes your session token — not a shared anonymous key. The model sees what's yours, and only what's yours.
+
+→ Your data is not training data.
+What you upload stays in your family's vault. It does not flow into any shared model, any anonymised dataset, or any aggregate learning system.
+
+Privacy wasn't added to Prakrit as a feature.
+It was designed into every layer, from day one, because it's family health data.
+
+The families who trust us with their 1 am PDF moments deserve nothing less.
+
+#PrakritAI #PrivacyFirst #FamilyHealth #HealthTech #DataPrivacy #AIInHealthcare</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 7 -->
+  <div class="post-card">
+    <div class="post-card-header">
+      <div class="post-num">07</div>
+      <div class="post-title">The Full Flow — End to End</div>
+      <div class="post-series">Feature Series</div>
+    </div>
+    <div class="post-body">
+      <div class="post-graphic">
+        <img src="Feature-07-Flow.png" alt="Feature 07 — End to End Flow">
+        <div class="graphic-label">Feature-07-Flow.png</div>
+      </div>
+      <div class="post-copy">
+        <div class="copy-section">
+          <label>Eyebrow</label>
+          <div class="text">What Prakrit does for your family</div>
+        </div>
+        <div class="copy-section">
+          <label>Hero</label>
+          <div class="text serif">From a PDF no one could read to a family that understands — in 14 minutes.</div>
+        </div>
+        <div class="copy-section">
+          <label>The Flow (Step by Step)</label>
+          <div class="text">1 · 6:47 pm — Mother's endocrinologist sends a PDF — 3 new reports. Lab results, medication notes, follow-up instructions. All jargon.
+
+2 · 6:49 pm — She forwards it to Prakrit on WhatsApp. No login. No app switch.
+
+3 · 6:52 pm — She asks: "Has Mom's TSH improved since last time?" Prakrit compares to previous uploads. Flags the one number that moved wrong.
+
+4 · 7:01 pm — She shares the plain-English summary with her brother in another city. Family is in the loop.</div>
+        </div>
+        <div class="copy-section">
+          <label>Closing Line</label>
+          <div class="text serif">Upload → Ask → Understand → Share. Between dinner and the kids' homework.</div>
+        </div>
+        <div class="copy-section">
+          <label>Bottom Chips</label>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="s-label">Total time</div><div class="s-val">14 minutes</div></div>
+            <div class="stat-chip"><div class="s-label">App downloads needed</div><div class="s-val">Zero</div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="copy-section">
+          <label>Caption (LinkedIn / Instagram)</label>
+          <div class="caption-box">From a PDF no one could read, to a family that understands — in 14 minutes.
+
+Here's how that actually happens:
+
+6:47 pm. The endocrinologist sends a PDF. Three new reports: thyroid panel, lipid profile, follow-up notes. It's forwarded to the family WhatsApp group. No one knows what to do with it.
+
+6:49 pm. She forwards it to Prakrit. No app switch. No login. Just a forward.
+
+6:52 pm. She asks: "Has Mom's TSH improved since last time?" Prakrit compares across all previous uploads. Flags the one value that moved in the wrong direction. Explains what it means in plain language.
+
+7:01 pm. She screenshots the summary. Shares it with her brother in Pune. The family is in the loop. They know what to ask at the next appointment.
+
+Total time: 14 minutes.
+App downloads required: zero.
+Calls to the doctor after hours: zero.
+
+→ 3.1 lakh+ health documents uploaded on Prakrit
+→ 12.7 lakh+ health questions answered
+→ Peak usage: 6 pm to 1 am. Not during clinic hours. After them.
+
+The person awake at midnight with a PDF — that's who we built this for.
+
+91,000+ of them found us. We're almost at 1 lakh.
+
+#PrakritAI #FamilyHealth #HealthTech #AIInHealthcare #MilestonePost</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

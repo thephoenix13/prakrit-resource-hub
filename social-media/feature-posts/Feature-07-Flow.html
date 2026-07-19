@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>End-to-End Flow — Prakrit AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-800:#0d3b2e; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-50:#fdf4ef; --terra-100:#fce8db;
+    --sand:#f6f4f0; --muted:#6b655c; --line:#e3ded4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1080px; overflow:hidden; font-family:"DM Sans",sans-serif; -webkit-font-smoothing:antialiased; }
+
+  .slide {
+    width:1080px; height:1080px;
+    background: linear-gradient(170deg, var(--green-50) 0%, #fff 50%);
+    display:grid; grid-template-rows: auto 1fr auto;
+    padding: 64px 76px 60px; position:relative; overflow:hidden;
+  }
+  .slide::before {
+    content:''; position:absolute; inset:0;
+    background-image: linear-gradient(var(--line) 1px,transparent 1px), linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:54px 54px; opacity:.13; pointer-events:none;
+  }
+
+  .top { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; }
+  .logo { display:inline-flex; align-items:center; gap:.55rem; font-weight:800; font-size:1.15rem; color:var(--green-800); }
+  .logo .mark { width:32px; height:32px; border-radius:8px; background:var(--green-800); display:grid; place-items:center; color:#fff; font-size:.95rem; font-weight:800; }
+  .logo .ai { color:var(--terra); }
+  .series-badge { text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:700; color:var(--terra); background:var(--terra-50); border:1px solid var(--terra-100); padding:.35rem .9rem; border-radius:999px; }
+
+  .body { position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; gap:0; }
+
+  .eyebrow { font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before { content:''; display:block; width:28px; height:2px; background:var(--terra); border-radius:2px; }
+
+  .tagline { font-family:"DM Serif Display",serif; font-size:2.4rem; color:var(--green-800); letter-spacing:-.02em; line-height:1.18; margin-bottom:32px; max-width:26ch; }
+  .tagline em { color:var(--terra); font-style:italic; }
+
+  /* timeline flow */
+  .flow { display:flex; flex-direction:column; gap:0; }
+  .flow-step { display:flex; align-items:flex-start; gap:20px; position:relative; padding-bottom:20px; }
+  .flow-step:last-child { padding-bottom:0; }
+
+  .step-left { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+  .step-dot {
+    width:40px; height:40px; border-radius:50%;
+    background:var(--green-800); color:#fff;
+    display:grid; place-items:center;
+    font-size:.8rem; font-weight:800; flex-shrink:0;
+    z-index:1;
+  }
+  .step-dot.terra { background:var(--terra); }
+  .step-line { width:2px; flex:1; background:var(--line); min-height:20px; margin-top:4px; }
+  .flow-step:last-child .step-line { display:none; }
+
+  .step-content { padding-top:8px; }
+  .step-time { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:4px; }
+  .step-action { font-size:1rem; font-weight:700; color:var(--green-800); line-height:1.3; }
+  .step-action em { color:var(--terra); font-style:normal; font-weight:800; }
+  .step-detail { font-size:.88rem; color:var(--muted); font-weight:500; margin-top:2px; }
+
+  .bottom { position:relative; z-index:1; display:flex; align-items:stretch; gap:12px; }
+  .pill { flex:1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:5px; }
+  .pill .p-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+  .pill .p-value { font-size:1.05rem; font-weight:800; color:var(--green-800); letter-spacing:-.01em; line-height:1.2; }
+  .pill.featured { background:var(--green-800); border-color:var(--green-800); flex:1.6; }
+  .pill.featured .p-label { color:var(--green-100); }
+  .pill.featured .p-value { color:#fff; font-size:1rem; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="top">
+    <div class="logo"><div class="mark">p</div>prakrit<span class="ai">.ai</span></div>
+    <div class="series-badge">The Full Flow</div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">What Prakrit does for your family</div>
+    <div class="tagline">From a PDF no one could read<br>to a family that <em>understands</em> — in 14 minutes.</div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-time">6:47 pm</div>
+          <div class="step-action">Mother's endocrinologist sends a PDF — <em>3 new reports.</em></div>
+          <div class="step-detail">Lab results, medication notes, follow-up instructions. All jargon.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-time">6:49 pm</div>
+          <div class="step-action">She <em>forwards it to Prakrit</em> on WhatsApp. No login. No app switch.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-time">6:52 pm</div>
+          <div class="step-action">She asks: <em>"Has Mom's TSH improved since last time?"</em></div>
+          <div class="step-detail">Prakrit compares to previous uploads. Flags the one number that moved wrong.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-left"><div class="step-dot terra">4</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-time">7:01 pm</div>
+          <div class="step-action">She shares the plain-English summary with her brother in another city. <em>Family is in the loop.</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="pill featured">
+      <div class="p-label">That's the product</div>
+      <div class="p-value">Upload → Ask → Understand → Share. Between dinner and the kids' homework.</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">Total time</div>
+      <div class="p-value">14 minutes</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">App downloads needed</div>
+      <div class="p-value">Zero</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
