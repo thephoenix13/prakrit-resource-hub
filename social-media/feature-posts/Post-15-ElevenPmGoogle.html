@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The 11pm Search — Prakrit AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-800:#0d3b2e; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-50:#fdf4ef; --terra-100:#fce8db;
+    --sand:#f6f4f0; --muted:#6b655c; --line:#e3ded4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1080px; overflow:hidden; font-family:"DM Sans",sans-serif; -webkit-font-smoothing:antialiased; }
+
+  .slide {
+    width:1080px; height:1080px;
+    background: var(--green-800);
+    display:grid; grid-template-rows: auto 1fr auto;
+    padding: 64px 76px 60px; position:relative; overflow:hidden;
+  }
+  .slide::before {
+    content:''; position:absolute; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:54px 54px; pointer-events:none;
+  }
+
+  /* browser tabs deco */
+  .deco-browser {
+    position:absolute; right:60px; top:100px;
+    width:240px; z-index:0; opacity:.14;
+  }
+  .browser-bar {
+    background:rgba(255,255,255,.8); border-radius:8px;
+    height:40px; display:flex; align-items:center;
+    padding:0 14px; gap:8px; margin-bottom:8px;
+  }
+  .browser-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.6); }
+  .browser-url { flex:1; height:20px; background:rgba(255,255,255,.3); border-radius:4px; }
+  .browser-result {
+    background:rgba(255,255,255,.4); border-radius:6px;
+    padding:10px 12px; margin-bottom:6px;
+  }
+  .result-line { height:6px; background:rgba(255,255,255,.6); border-radius:3px; margin-bottom:6px; }
+  .result-line:last-child { width:60%; margin-bottom:0; }
+  .result-line.blue { background:rgba(100,160,255,.7); width:80%; }
+
+  .top { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; }
+  .logo { display:inline-flex; align-items:center; gap:.55rem; font-weight:800; font-size:1.15rem; color:#fff; }
+  .logo .mark { width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.2); display:grid; place-items:center; color:#fff; font-size:.95rem; font-weight:800; }
+  .logo .ai { color:var(--terra-100); }
+  .series-badge { text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:700; color:var(--terra); background:var(--terra-50); border:1px solid var(--terra-100); padding:.35rem .9rem; border-radius:999px; }
+
+  .body { position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; gap:0; }
+
+  .eyebrow { font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before { content:''; display:block; width:28px; height:2px; background:var(--terra); border-radius:2px; }
+
+  .big-number { font-size:190px; font-weight:900; color:#fff; letter-spacing:-.06em; line-height:.82; }
+  .big-unit { font-family:"DM Serif Display",serif; font-size:2.3rem; color:var(--terra); margin-top:10px; font-style:italic; }
+
+  .tagline { font-family:"DM Serif Display",serif; font-size:2.1rem; color:#fff; letter-spacing:-.02em; line-height:1.22; margin-top:22px; max-width:28ch; opacity:.95; }
+
+  .sub { font-size:1rem; color:rgba(255,255,255,.6); line-height:1.6; margin-top:16px; max-width:40ch; font-weight:500; }
+
+  .bottom { position:relative; z-index:1; display:flex; align-items:stretch; gap:12px; }
+  .pill { flex:1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:5px; }
+  .pill .p-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:rgba(255,255,255,.4); }
+  .pill .p-value { font-size:1.05rem; font-weight:800; color:#fff; letter-spacing:-.01em; line-height:1.2; }
+  .pill.featured { background:var(--terra); border-color:var(--terra); flex:1.8; }
+  .pill.featured .p-label { color:rgba(255,255,255,.7); }
+  .pill.featured .p-value { color:#fff; font-size:.92rem; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="deco-browser">
+    <div class="browser-bar">
+      <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+      <div class="browser-url"></div>
+    </div>
+    <div class="browser-result">
+      <div class="result-line blue"></div>
+      <div class="result-line" style="width:92%"></div>
+      <div class="result-line"></div>
+    </div>
+    <div class="browser-result">
+      <div class="result-line blue" style="width:70%"></div>
+      <div class="result-line" style="width:88%"></div>
+      <div class="result-line"></div>
+    </div>
+    <div class="browser-result">
+      <div class="result-line blue" style="width:85%"></div>
+      <div class="result-line" style="width:95%"></div>
+      <div class="result-line"></div>
+    </div>
+  </div>
+
+  <div class="top">
+    <div class="logo"><div class="mark">p</div>prakrit<span class="ai">.ai</span></div>
+    <div class="series-badge">The 11pm Search</div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">What Prakrit does for your family</div>
+    <div class="big-number">3</div>
+    <div class="big-unit">tabs. 45 minutes. More anxious than when you started.</div>
+    <div class="tagline">The internet knows everything.<br>Your family's health is not a general case.</div>
+    <div class="sub">Generic results for specific questions. Worst-case scenarios<br>ranked first. Prakrit knows your family — not a population average.</div>
+  </div>
+
+  <div class="bottom">
+    <div class="pill featured">
+      <div class="p-label">Google answers</div>
+      <div class="p-value">Everyone's question at once — not your father's history, his meds, his conditions.</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">Prakrit answers</div>
+      <div class="p-value">In your family's context</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">Peak usage</div>
+      <div class="p-value">11 pm – 1 am</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

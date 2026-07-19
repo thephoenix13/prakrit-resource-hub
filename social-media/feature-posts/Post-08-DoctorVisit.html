@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doctor Visit — Prakrit AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-800:#0d3b2e; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-50:#fdf4ef; --terra-100:#fce8db;
+    --sand:#f6f4f0; --muted:#6b655c; --line:#e3ded4;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1080px; overflow:hidden; font-family:"DM Sans",sans-serif; -webkit-font-smoothing:antialiased; }
+
+  .slide {
+    width:1080px; height:1080px;
+    background: linear-gradient(155deg, #fff 0%, var(--green-50) 100%);
+    display:grid; grid-template-rows: auto 1fr auto;
+    padding: 64px 76px 60px; position:relative; overflow:hidden;
+  }
+  .slide::before {
+    content:''; position:absolute; inset:0;
+    background-image: linear-gradient(var(--line) 1px,transparent 1px), linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:54px 54px; opacity:.13; pointer-events:none;
+  }
+
+  /* stacked document deco */
+  .deco-docs {
+    position:absolute; right:68px; top:50%; transform:translateY(-56%);
+    width:210px; height:270px; z-index:0;
+  }
+  .deco-doc {
+    position:absolute; width:170px; height:210px;
+    border-radius:12px; border:1.5px solid var(--line); background:#fff;
+  }
+  .deco-doc:nth-child(1) { transform:rotate(-9deg); top:0; right:0; opacity:.6; }
+  .deco-doc:nth-child(1)::before { content:''; position:absolute; top:20px; left:16px; right:16px; height:8px; background:var(--line); border-radius:4px; }
+  .deco-doc:nth-child(1)::after { content:''; position:absolute; top:36px; left:16px; width:55%; height:6px; background:var(--line); border-radius:3px; opacity:.5; }
+  .deco-doc:nth-child(2) { transform:rotate(-3deg); top:18px; right:18px; background:var(--green-50); border-color:var(--green-100); opacity:.8; }
+  .deco-doc:nth-child(2)::before { content:''; position:absolute; top:20px; left:16px; right:16px; height:8px; background:var(--green-100); border-radius:4px; }
+  .deco-doc:nth-child(2)::after { content:''; position:absolute; top:36px; left:16px; width:65%; height:6px; background:var(--green-100); border-radius:3px; opacity:.7; }
+  .deco-doc:nth-child(3) { transform:rotate(3deg); top:36px; right:36px; opacity:.9; }
+  .deco-doc:nth-child(3)::before { content:''; position:absolute; top:20px; left:16px; right:16px; height:8px; background:var(--terra-100); border-radius:4px; }
+  .deco-doc:nth-child(3)::after { content:''; position:absolute; top:36px; left:16px; width:70%; height:6px; background:var(--line); border-radius:3px; opacity:.6; }
+
+  .top { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; }
+  .logo { display:inline-flex; align-items:center; gap:.55rem; font-weight:800; font-size:1.15rem; color:var(--green-800); }
+  .logo .mark { width:32px; height:32px; border-radius:8px; background:var(--green-800); display:grid; place-items:center; color:#fff; font-size:.95rem; font-weight:800; }
+  .logo .ai { color:var(--terra); }
+  .series-badge { text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:700; color:var(--green-800); background:var(--green-50); border:1px solid var(--green-100); padding:.35rem .9rem; border-radius:999px; }
+
+  .body { position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; gap:0; }
+
+  .eyebrow { font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before { content:''; display:block; width:28px; height:2px; background:var(--terra); border-radius:2px; }
+
+  .big-number { font-size:190px; font-weight:900; color:var(--green-800); letter-spacing:-.06em; line-height:.82; }
+  .big-unit { font-family:"DM Serif Display",serif; font-size:2.5rem; color:var(--terra); margin-top:10px; }
+
+  .tagline { font-family:"DM Serif Display",serif; font-size:2.2rem; color:var(--green-800); letter-spacing:-.02em; line-height:1.2; margin-top:22px; max-width:24ch; }
+
+  .sub { font-size:1rem; color:var(--muted); line-height:1.6; margin-top:14px; max-width:38ch; font-weight:500; }
+
+  .bottom { position:relative; z-index:1; display:flex; align-items:stretch; gap:12px; }
+  .pill { flex:1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:5px; }
+  .pill .p-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+  .pill .p-value { font-size:1.05rem; font-weight:800; color:var(--green-800); letter-spacing:-.01em; line-height:1.2; }
+  .pill.featured { background:var(--green-800); border-color:var(--green-800); flex:1.6; }
+  .pill.featured .p-label { color:var(--green-100); }
+  .pill.featured .p-value { color:#fff; font-size:1rem; }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="deco-docs">
+    <div class="deco-doc"></div>
+    <div class="deco-doc"></div>
+    <div class="deco-doc"></div>
+  </div>
+
+  <div class="top">
+    <div class="logo"><div class="mark">p</div>prakrit<span class="ai">.ai</span></div>
+    <div class="series-badge">Doctor Visit</div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">What Prakrit does for your family</div>
+    <div class="big-number">3</div>
+    <div class="big-unit">reports the specialist asked for.</div>
+    <div class="tagline">She had them — somewhere.</div>
+    <div class="sub">One specialist. Three departments. Four WhatsApp threads.<br>Walk into your next appointment with everything, instantly.</div>
+  </div>
+
+  <div class="bottom">
+    <div class="pill featured">
+      <div class="p-label">Pre-consultation prep</div>
+      <div class="p-value">Walk in with every report, every trend, every question already answered.</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">Typical search time</div>
+      <div class="p-value">12 of 15 mins</div>
+    </div>
+    <div class="pill">
+      <div class="p-label">With Prakrit</div>
+      <div class="p-value">30 seconds</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
