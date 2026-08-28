@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prakrit for Hospitals — Platform Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:  #0d3b2e;
+    --green:   #2a7a4b;
+    --terra:   #c85b2a;
+    --sand:    #f6f4f0;
+    --ink:     #1a1a1a;
+    --muted:   #5a6b63;
+    --rule:    #d4d9d6;
+    --serif:   'Source Serif 4', Georgia, serif;
+    --sans:    'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono:    'JetBrains Mono', ui-monospace, monospace;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: var(--sans); color: var(--ink); background: #0d3b2e; -webkit-font-smoothing: antialiased; }
+
+  /* ── Deck & Slides ── */
+  .deck { height: 100vh; overflow: hidden; }
+  .slide { display: none; height: 100vh; width: 100vw; background: var(--sand); padding: 7vh 9vw 8vh; flex-direction: column; position: relative; }
+  .slide.active { display: flex; }
+
+  /* ── Masthead ── */
+  .masthead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: .85rem; margin-bottom: auto; }
+  .wordmark { font-family: var(--sans); font-weight: 700; font-size: 1rem; letter-spacing: -.01em; color: var(--forest); }
+  .wordmark span { color: var(--terra); }
+  .folio { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .05em; }
+
+  /* ── Body area ── */
+  .body-area { margin: auto 0; max-width: 64rem; }
+  .eyebrow { font-family: var(--mono); text-transform: uppercase; letter-spacing: .22em; font-size: .7rem; color: var(--terra); margin-bottom: 1.3rem; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: 4.6rem; line-height: 1.03; letter-spacing: -.02em; color: var(--forest); }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: 2.8rem; line-height: 1.08; letter-spacing: -.015em; margin-bottom: 1.5rem; max-width: 26ch; color: var(--forest); }
+  h3 { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; line-height: 1.3; color: var(--forest); }
+  p { font-size: 1.1rem; line-height: 1.65; color: var(--ink); max-width: 60ch; }
+  p.lead { font-family: var(--serif); font-size: 1.45rem; line-height: 1.5; color: var(--ink); max-width: 46ch; }
+  p + p { margin-top: 1rem; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--terra); }
+
+  /* ── Rule mark ── */
+  .rule-mark { width: 56px; height: 3px; background: var(--terra); margin: 2rem 0; border-radius: 2px; }
+
+  /* ── Footnote ── */
+  .footnote { font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .04em; border-top: 1px solid var(--rule); padding-top: .75rem; margin-top: auto; display: flex; justify-content: space-between; }
+
+  /* ── Row list ── */
+  .rows { display: grid; gap: 0; }
+  .row { display: grid; grid-template-columns: 3rem 1fr; gap: 1.2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .row:first-child { border-top: 1px solid var(--rule); }
+  .row .n { font-family: var(--mono); font-size: .88rem; color: var(--terra); padding-top: .1rem; }
+  .row h3 { margin-bottom: .2rem; }
+  .row p { font-size: 1rem; color: var(--muted); max-width: 64ch; }
+
+  /* ── Two columns ── */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+
+  /* ── Portal bullet list ── */
+  .portal-bullets { list-style: none; margin-top: .55rem; display: flex; flex-direction: column; gap: .3rem; }
+  .portal-bullets li { font-size: .98rem; color: var(--muted); padding-left: 1.1rem; position: relative; line-height: 1.55; }
+  .portal-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--terra); font-family: var(--mono); font-size: .8rem; }
+  .portal-who { font-family: var(--mono); font-size: .65rem; color: var(--forest); background: #e6f4ec; padding: .2rem .55rem; border-radius: 2px; margin-top: .65rem; display: inline-block; letter-spacing: .03em; }
+
+  /* ── Feature grid ── */
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 1.2rem; border-top: 1px solid var(--rule); }
+  .feat { padding: 1rem 1.2rem 1rem 0; border-bottom: 1px solid var(--rule); }
+  .feat:nth-child(even) { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+  .feat h3 { font-size: .98rem; margin-bottom: .25rem; }
+  .feat p { font-size: .92rem; color: var(--muted); max-width: none; }
+
+  /* ── Setup steps ── */
+  .setup-rows .row p { font-size: .97rem; }
+
+  /* ── Cover specifics ── */
+  .cover h1 { font-size: 5.2rem; }
+  .cover .sub { font-family: var(--serif); font-size: 1.55rem; color: var(--muted); margin-top: 1.5rem; max-width: 38ch; line-height: 1.45; }
+
+  /* ── Closing slide ── */
+  .closing { background: var(--forest); }
+  .closing .masthead { border-color: rgba(255,255,255,.12); }
+  .closing .wordmark { color: #fff; }
+  .closing .wordmark span { color: var(--terra); }
+  .closing .folio { color: rgba(255,255,255,.35); }
+  .closing h2 { color: #fff; max-width: 22ch; }
+  .closing p { color: rgba(255,255,255,.7); }
+  .closing .lead { color: rgba(255,255,255,.85); }
+  .closing .eyebrow { color: var(--terra); }
+  .closing .rule-mark { background: var(--terra); }
+  .closing .footnote { color: rgba(255,255,255,.3); border-color: rgba(255,255,255,.12); }
+  .closing .rows { margin-top: 1.8rem; }
+  .closing .row { border-color: rgba(255,255,255,.1); }
+  .closing .row:first-child { border-top-color: rgba(255,255,255,.1); }
+  .closing .row h3 { color: #fff; }
+  .closing .row p { color: rgba(255,255,255,.5); }
+  .closing .row .n { color: var(--terra); }
+
+  /* ── Nav ── */
+  .nav { position: fixed; bottom: 16px; right: 20px; display: flex; gap: 6px; z-index: 50; }
+  .nav button { background: var(--sand); border: 1px solid var(--rule); color: var(--forest); width: 34px; height: 34px; font-size: 1rem; cursor: pointer; font-family: var(--serif); border-radius: 2px; }
+  .nav button:hover { background: #fff; }
+
+  /* ── Print ── */
+  @media print {
+    body { background: #fff; }
+    .deck { height: auto; overflow: visible; }
+    .slide { display: flex !important; page-break-after: always; height: 100vh; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1. Cover -->
+  <section class="slide cover active">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">For Hospitals</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Prakrit for Hospitals</div>
+      <h1>Wards tracked.<br/>Doctors informed.</h1>
+      <div class="rule-mark"></div>
+      <p class="sub">A three-portal platform for hospital inpatient care — vitals, medications, deterioration alerts, and family visibility. Across every ward, in real time.</p>
+    </div>
+    <div class="footnote"><span>prakrit.ai</span><span>Pilot Edition · August 2026</span></div>
+  </section>
+
+  <!-- 2. The Problem -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">02 — The Problem</span>
+    </div>
+    <div class="body-area" style="max-width:none;">
+      <div class="eyebrow">What's broken today</div>
+      <h2>Patient data is scattered across charts, calls, and memory.</h2>
+      <div class="rows" style="margin-top:.5rem;">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Bedside charts don't surface trends</h3>
+            <p>Vitals are written on paper charts at the bedside. A nurse can see today's reading, but not whether BP has been climbing for 36 hours. Deterioration hides in the pattern, not the number.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>The attending doctor hears about it late</h3>
+            <p>A nurse notices a worrying reading during rounds. They note it, finish the ward, then call the doctor — if the shift allows. By then, two more rounds have passed and the context is fragmented.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Families wait outside with no information</h3>
+            <p>Family members call the nursing station repeatedly, or wait in the corridor hoping someone will come out. There is no structured way for them to know what happened on today's shift.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>The problem is not care. The problem is information flow.</span><span>02</span></div>
+  </section>
+
+  <!-- 3. Platform Overview -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">03 — The Platform</span>
+    </div>
+    <div class="body-area" style="max-width:none;">
+      <div class="eyebrow">Three portals. One platform.</div>
+      <h2>Every role in the ward gets exactly what they need.</h2>
+      <div class="rows" style="margin-top:.3rem;">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Ward Staff Portal</h3>
+            <ul class="portal-bullets">
+              <li>Mobile-first — works on any phone, no app download</li>
+              <li>Patients sorted by Early Warning Score — deterioration risk first</li>
+              <li>Vitals entry in under 60 seconds per patient</li>
+              <li>Medication confirmation per shift; shift handover generated automatically</li>
+            </ul>
+            <span class="portal-who">Nurses · Ward Staff · Junior Doctors</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Doctor / Admin Portal</h3>
+            <ul class="portal-bullets">
+              <li>Live patient status board by ward — Stable, Watch, or Critical at a glance</li>
+              <li>Real-time deterioration alerts with AI-generated clinical narrative</li>
+              <li>Pre-round briefing card per patient, ready before the doctor walks in</li>
+              <li>Department-level weekly reports; medication adherence heatmap per ward</li>
+            </ul>
+            <span class="portal-who">Attending Doctors · Head Nurse · Hospital Admin</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Patient &amp; Family Portal</h3>
+            <ul class="portal-bullets">
+              <li>Read-only access — families see today's status without calling the nurse station</li>
+              <li>Today's vitals, medication status, and any open alerts for their relative</li>
+              <li>48-hour vitals history and discharge summary when ready</li>
+            </ul>
+            <span class="portal-who">Patient's Family Members</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Staff enter once. Doctor and family see instantly.</span><span>03</span></div>
+  </section>
+
+  <!-- 4. Ward Staff Portal -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">04 — Ward Staff Portal</span>
+    </div>
+    <div class="body-area" style="max-width:none;">
+      <div class="eyebrow">How a ward round works</div>
+      <h2>From login to completed round in one uninterrupted flow.</h2>
+      <div class="rows" style="margin-top:.5rem;">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Open the ward list</h3>
+            <p>Patients are sorted automatically by deterioration risk — those with worsening trends or critical readings appear first. Staff always know who to see first without consulting a separate list.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Enter vitals for each patient</h3>
+            <p>Large touch targets for BP (systolic/diastolic), SpO2, pulse rate, temperature, and blood sugar. Save with one tap. Not every field is required on every round.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Deterioration alert fires automatically</h3>
+            <p>After each save, the system checks for dangerous readings and three-reading trends. A critical alert reaches the attending doctor instantly — no phone call from the nurse needed.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Confirm medications and hand over</h3>
+            <p>The Meds tab shows every medication scheduled for the current shift. Mark each as Given or Missed. At shift end, a handover note is written before the next team arrives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Ward staff complete a full round on any phone, in any ward.</span><span>04</span></div>
+  </section>
+
+  <!-- 5. Doctor / Admin Portal -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">05 — Doctor / Admin Portal</span>
+    </div>
+    <div class="body-area" style="max-width:none;">
+      <div class="eyebrow">What doctors and admin can see</div>
+      <h2>Everything that matters, without digging for it.</h2>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>Patient status board</h3>
+          <p>One screen shows every patient's status by ward — Stable, Watch, or Critical — updated in real time as nurses complete their rounds. Click any patient for their full vitals history and medication list.</p>
+        </div>
+        <div class="feat">
+          <h3>Deterioration alerts</h3>
+          <p>Critical alerts (BP above threshold, falling SpO2, escalating three-reading trends) and watch-level warnings are separated. Each alert carries an AI-generated narrative with the clinical context.</p>
+        </div>
+        <div class="feat">
+          <h3>Pre-round briefing</h3>
+          <p>One click generates a patient summary before rounds — recent vitals, alerts raised, medications missed, and any nursing notes from the previous shift. Ready to read before walking into the ward.</p>
+        </div>
+        <div class="feat">
+          <h3>Medication adherence heatmap</h3>
+          <p>A 7-day grid for every patient in the ward. Green means all doses confirmed. Amber means partial. Red means repeated misses. Sorted automatically by lowest adherence.</p>
+        </div>
+        <div class="feat">
+          <h3>Department &amp; weekly reports</h3>
+          <p>Generate on demand per ward or department. Covers vitals coverage rate, adherence percentage, open alerts, and active staff. Download as Excel or print directly.</p>
+        </div>
+        <div class="feat">
+          <h3>Audit log</h3>
+          <p>Every action is recorded with a timestamp — who entered what, when. Append-only. Useful for incident reconstruction, compliance reviews, and medicolegal documentation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Real-time data. No manual collation. No end-of-shift report filing.</span><span>05</span></div>
+  </section>
+
+  <!-- 6. Patient & Family Portal -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">06 — Patient &amp; Family Portal</span>
+    </div>
+    <div class="body-area" style="max-width:none;">
+      <div class="eyebrow">What families see</div>
+      <div class="cols">
+        <div>
+          <h2>Your family member's status — visible, without asking.</h2>
+          <p class="lead">Family members get a read-only window into care that updates as nurses complete each round — no calls to the nurse station, no waiting in the corridor.</p>
+          <p class="muted" style="margin-top:1.2rem;">Access is granted by the hospital. The family member signs in using the mobile number registered at admission. They see only their relative's data.</p>
+        </div>
+        <div>
+          <div class="rows">
+            <div class="row">
+              <span class="n">—</span>
+              <div>
+                <h3>Today's summary</h3>
+                <p>Today's vitals (if entered), medication status — all given, some missed, or pending — and any open alerts for their relative.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="n">—</span>
+              <div>
+                <h3>48-hour vitals history</h3>
+                <p>BP, SpO2, pulse, temperature, and blood sugar across the last two days. Readings above threshold are highlighted so families can see what the care team already knows.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="n">—</span>
+              <div>
+                <h3>Medication log</h3>
+                <p>Every medication prescribed, with today's given or missed status and the name of the nurse who confirmed it.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="n">—</span>
+              <div>
+                <h3>Discharge summary</h3>
+                <p>When the patient is discharged, a summary covering the admission vitals history, medications given, and any incidents is available to the family in the same portal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Read-only access. Families see everything. They can change nothing.</span><span>06</span></div>
+  </section>
+
+  <!-- 7. Getting Started -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">07 — Getting Started</span>
+    </div>
+    <div class="body-area" style="max-width:none;">
+      <div class="eyebrow">Setup &amp; onboarding</div>
+      <h2>A ward is live in under a day.</h2>
+      <div class="rows setup-rows" style="margin-top:.5rem;">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Register the hospital and wards</h3>
+            <p>We set up your hospital in the system with ward names and bed counts. Each portal gets its own URL — staff, doctor/admin, and family. No app download needed; everything runs in the browser.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Add the inpatient roster</h3>
+            <p>Name, date of birth, gender, bed number, ward, diagnosis, and attending doctor. Existing conditions and medications added alongside. Bulk import supported for larger wards.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Add staff with ward assignments</h3>
+            <p>We create login credentials for each nurse and ward staff member. They log in on their phone — the round flow is self-explanatory from the first shift.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Link family to patients</h3>
+            <p>Register one family member's mobile number per patient at admission. They receive a link and sign up to see their relative's data immediately — no setup on their end.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>We handle the setup. Your ward starts using it the same day.</span><span>07</span></div>
+  </section>
+
+  <!-- 8. Closing -->
+  <section class="slide closing">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">08 — Pilot</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Now onboarding pilot hospitals</div>
+      <h2>The ward is ready.<br/>So are we.</h2>
+      <div class="rule-mark"></div>
+      <p class="lead">We are onboarding a small cohort of hospitals and nursing homes for the pilot. All three portals are active and ready to deploy — one ward at a time if needed.</p>
+      <div class="rows" style="margin-top:2rem;">
+        <div class="row">
+          <span class="n">→</span>
+          <div>
+            <h3>For hospitals interested in joining the pilot</h3>
+            <p>Full platform access, setup handled by us, no lock-in. Start with one ward. Reach us at prakrit.ai to get started.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">→</span>
+          <div>
+            <h3>What the pilot includes</h3>
+            <p>All three portals configured for your ward. Staff and family onboarded within the day. Your feedback shapes the next release.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>prakrit.ai</span><span>Pilot Edition · 2026</span></div>
+  </section>
+
+</div><!-- /deck -->
+
+<!-- Navigation -->
+<div class="nav">
+  <button id="prev" title="Previous (←)">&#8592;</button>
+  <button id="next" title="Next (→)">&#8594;</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+
+  function goTo(n) {
+    slides[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(n, slides.length - 1));
+    slides[cur].classList.add('active');
+  }
+
+  document.getElementById('prev').addEventListener('click', () => goTo(cur - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(cur + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(cur + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                     { e.preventDefault(); goTo(cur - 1); }
+  });
+</script>
+</body>
+</html>
