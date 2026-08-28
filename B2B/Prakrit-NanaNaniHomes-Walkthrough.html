@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prakrit AI — Ananya's Nana Nani Homes Product Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ── */
+:root {
+  --navy:    #1a3057;
+  --navy2:   #2b5699;
+  --navyLt:  #e8eef8;
+  --gold:    #c9a227;
+  --goldLt:  #fdf5e0;
+  --sand:    #f6f4f0;
+  --ink:     #1a1a1a;
+  --muted:   #5a6373;
+  --rule:    #d4d9de;
+  --serif:   'Source Serif 4', Georgia, serif;
+  --sans:    'DM Sans', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:var(--sans);color:var(--ink);background:#0a1e3d;-webkit-font-smoothing:antialiased;}
+
+/* ── Deck ── */
+.deck{height:100vh;overflow:hidden;}
+.slide{display:none;height:100vh;width:100vw;background:var(--sand);padding:6vh 8vw 7vh;flex-direction:column;position:relative;}
+.slide.active{display:flex;}
+
+/* ── Masthead ── */
+.masthead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:.8rem;margin-bottom:auto;}
+.brand-logo{height:30px;width:auto;}
+.brand-right{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.05em;}
+.folio{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.05em;}
+.footnote{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.04em;border-top:1px solid var(--rule);padding-top:.7rem;margin-top:auto;display:flex;justify-content:space-between;}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;color:var(--gold);margin-bottom:1rem;}
+
+/* ── Two-panel layout ── */
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin:auto 0;flex:1;}
+.panel.admin-panel{grid-template-columns:1fr 1.5fr;}
+.panel-text h2{font-family:var(--serif);font-weight:700;font-size:2.1rem;line-height:1.1;letter-spacing:-.015em;color:var(--navy);margin-bottom:.9rem;}
+.panel-text p{font-size:.98rem;line-height:1.65;color:var(--muted);max-width:44ch;margin-bottom:1.1rem;}
+
+/* ── Callout list ── */
+.callouts{display:flex;flex-direction:column;gap:.5rem;margin-top:.2rem;}
+.callout{display:flex;align-items:flex-start;gap:.6rem;font-size:.87rem;line-height:1.5;color:var(--ink);}
+.callout .cn{font-family:var(--mono);font-size:.7rem;font-weight:500;color:#fff;background:var(--gold);padding:.15rem .45rem;border-radius:2px;flex-shrink:0;margin-top:.1rem;}
+.callout span{color:var(--muted);}
+.callout strong{color:var(--ink);font-weight:600;}
+
+/* ── Portal badge ── */
+.portal-badge{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;padding:.25rem .7rem;border-radius:2px;margin-bottom:.9rem;}
+.portal-badge.staff{background:var(--navyLt);color:var(--navy);}
+.portal-badge.admin{background:#e8f0fe;color:#1a3a7a;}
+.portal-badge.family{background:var(--goldLt);color:#7a5a10;}
+
+/* ── Phone frame ── */
+.phone-wrap{display:flex;justify-content:center;align-items:center;}
+.phone{width:295px;height:570px;background:#111;border-radius:40px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
+.phone-screen{width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff;display:flex;flex-direction:column;}
+.phone-status{background:var(--navy);height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;}
+.phone-status span{color:rgba(255,255,255,.7);font-size:9px;font-family:var(--mono);}
+
+/* ── App header ── */
+.app-header{background:var(--navy);padding:10px 14px;flex-shrink:0;}
+.app-header-row{display:flex;justify-content:space-between;align-items:center;}
+.app-header p{color:rgba(255,255,255,.6);font-size:9px;}
+.app-header h4{color:#fff;font-size:12px;font-weight:600;}
+
+/* ── App bottom nav ── */
+.app-nav{background:#fff;border-top:1px solid #e8e8e8;display:flex;padding:6px 0 4px;flex-shrink:0;}
+.app-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;color:#aaa;}
+.app-nav-item.active{color:var(--navy);}
+.app-nav-dot{width:18px;height:3px;border-radius:2px;background:transparent;}
+.app-nav-item.active .app-nav-dot{background:var(--gold);}
+
+/* ── Scroll area ── */
+.scroll-area{flex:1;overflow:hidden;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#f6f4f0;}
+.scroll-area.white{background:#fff;}
+
+/* ── UI components ── */
+.ui-card{background:#fff;border-radius:10px;border:1px solid #ebebeb;padding:10px 12px;}
+.ui-card-title{font-size:10px;font-weight:600;color:var(--navy);margin-bottom:4px;}
+.ui-muted{font-size:9px;color:#888;}
+.ui-badge{display:inline-block;font-size:8px;font-weight:600;padding:2px 7px;border-radius:10px;}
+.ui-badge.critical{background:#fee2e2;color:#b91c1c;}
+.ui-badge.watch{background:#fef3c7;color:#92400e;}
+.ui-badge.ok{background:#dcfce7;color:#166534;}
+.ui-badge.pending{background:#f1f5f9;color:#64748b;}
+.ui-badge.given{background:#dcfce7;color:#166534;}
+.ui-badge.missed{background:#fee2e2;color:#b91c1c;}
+.ui-badge.info{background:var(--navyLt);color:var(--navy);}
+.ui-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;}
+.ui-row:last-child{border-bottom:none;}
+.ui-row p{font-size:10px;color:var(--ink);}
+.ui-row small{font-size:9px;color:#888;}
+.ui-btn{border-radius:8px;font-size:10px;font-weight:600;padding:8px;text-align:center;cursor:pointer;}
+.ui-btn.primary{background:var(--navy);color:#fff;}
+.ui-btn.gold{background:var(--gold);color:#fff;}
+.ui-btn.given-btn{background:#16a34a;color:#fff;flex:1;}
+.ui-btn.missed-btn{background:#fff;color:#555;border:1px solid #e0e0e0;flex:1;}
+.ui-btn-row{display:flex;gap:6px;margin-top:8px;}
+
+/* ── KPI strip ── */
+.kpi-strip{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;}
+.kpi-card{background:#fff;border-radius:8px;border:1px solid #ebebeb;padding:8px 10px;}
+.kpi-card .kv{font-size:20px;font-weight:700;color:var(--navy);}
+.kpi-card .kl{font-size:8px;color:#888;margin-top:2px;}
+.kpi-card.alert-card{border-color:#fca5a5;background:#fff8f8;}
+.kpi-card.alert-card .kv{color:#dc2626;}
+
+/* ── Vitals input ── */
+.vitals-section{background:#fff;border-radius:10px;border:1px solid #ebebeb;padding:10px 12px;margin-bottom:6px;}
+.vitals-label{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#888;margin-bottom:6px;}
+.vitals-inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.vitals-box{border:1px solid #e0e0e0;border-radius:8px;padding:6px;text-align:center;}
+.vitals-box span{display:block;font-size:8px;color:#888;margin-bottom:2px;}
+.vitals-box strong{display:block;font-size:16px;font-weight:700;color:var(--navy);}
+.vitals-box.empty strong{color:#ccc;}
+
+/* ── Browser frame (Admin) ── */
+.browser-wrap{display:flex;justify-content:center;align-items:center;}
+.browser{width:100%;max-width:580px;background:#fff;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden;}
+.browser-bar{background:#e8e8e8;padding:8px 12px;display:flex;align-items:center;gap:6px;}
+.browser-dot{width:10px;height:10px;border-radius:50%;}
+.browser-url{flex:1;background:#fff;border-radius:4px;padding:3px 8px;font-size:10px;font-family:var(--mono);color:#666;margin:0 8px;}
+.browser-body{display:flex;height:430px;overflow:hidden;}
+.ab-sidebar{width:110px;background:var(--navy);flex-shrink:0;display:flex;flex-direction:column;padding:10px 0;}
+.ab-logo{padding:8px 10px 12px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:8px;font-size:9px;font-weight:700;color:#fff;}
+.ab-logo span{color:var(--gold);}
+.ab-nav-item{padding:7px 10px;font-size:9px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:6px;}
+.ab-nav-item.active{background:rgba(255,255,255,.1);color:#fff;}
+.ab-nav-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.25);flex-shrink:0;}
+.ab-nav-dot.active{background:var(--gold);}
+.ab-main{flex:1;overflow:hidden;background:#f6f4f0;padding:14px;font-family:var(--sans);}
+.ab-title{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:10px;}
+
+/* ── Alert cards ── */
+.alert-card-ui{background:#fff8f8;border:1px solid #fca5a5;border-radius:10px;padding:10px 12px;margin-bottom:6px;}
+.alert-card-ui.watch{background:#fffbeb;border-color:#fcd34d;}
+.alert-card-ui .ah{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.alert-card-ui p{font-size:9px;color:#555;line-height:1.4;}
+
+/* ── Heatmap ── */
+.heatmap{background:#fff;border-radius:8px;border:1px solid #ebebeb;overflow:hidden;}
+.heatmap-head{display:grid;grid-template-columns:62px repeat(7,1fr);background:#f8f8f8;border-bottom:1px solid #ebebeb;}
+.heatmap-head div{font-size:7px;color:#888;padding:5px 3px;text-align:center;font-family:var(--mono);}
+.heatmap-row{display:grid;grid-template-columns:62px repeat(7,1fr);border-bottom:1px solid #f0f0f0;}
+.heatmap-row:last-child{border-bottom:none;}
+.heatmap-name{font-size:8.5px;padding:7px 6px;color:var(--ink);font-weight:500;}
+.hm-cell{padding:5px 3px;display:flex;justify-content:center;align-items:center;}
+.hm-dot{width:22px;height:18px;border-radius:4px;font-size:7px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;}
+.hm-dot.g{background:#22c55e;}
+.hm-dot.a{background:#f59e0b;}
+.hm-dot.r{background:#ef4444;}
+.hm-dot.n{background:#e5e7eb;color:#9ca3af;}
+
+/* ── Cover ── */
+.cover-body{margin:auto 0;flex:1;display:flex;flex-direction:column;justify-content:center;}
+.cover-body h1{font-family:var(--serif);font-weight:700;font-size:3.8rem;line-height:1.05;letter-spacing:-.02em;color:var(--navy);}
+.rule-mark{width:52px;height:3px;background:var(--gold);margin:1.8rem 0;border-radius:2px;}
+.portal-pills{display:flex;gap:.6rem;margin-top:1.5rem;flex-wrap:wrap;}
+.pill{font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;padding:.3rem .8rem;border-radius:20px;border:1px solid var(--rule);color:var(--muted);}
+
+/* ── Login ── */
+.login-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:#fff;}
+.login-logo{width:42px;height:42px;border-radius:12px;background:var(--navyLt);display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--navy);}
+.login-title{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;text-align:center;}
+.login-sub{font-size:8.5px;color:#888;margin-bottom:14px;text-align:center;}
+.login-field{width:100%;margin-bottom:7px;}
+.login-field label{display:block;font-size:8.5px;font-weight:600;color:#555;margin-bottom:3px;}
+.login-field input{width:100%;border:1px solid #e0e0e0;border-radius:8px;padding:6px 9px;font-size:10px;color:#333;}
+.login-btn{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:8px;font-size:11px;font-weight:600;margin-top:4px;}
+
+/* ── Closing ── */
+.closing{background:var(--navy);}
+.closing .masthead{border-color:rgba(255,255,255,.12);}
+.closing .folio{color:rgba(255,255,255,.3);}
+.closing .cover-body h1{color:#fff;}
+.closing .cover-body p{color:rgba(255,255,255,.6);font-family:var(--serif);font-size:1.3rem;line-height:1.5;max-width:38ch;margin-top:1rem;}
+.closing .rule-mark{background:var(--gold);}
+.closing .footnote{color:rgba(255,255,255,.3);border-color:rgba(255,255,255,.12);}
+
+/* ── Nav ── */
+.nav{position:fixed;bottom:16px;right:20px;display:flex;gap:6px;z-index:50;}
+.nav button{background:var(--sand);border:1px solid var(--rule);color:var(--navy);width:34px;height:34px;font-size:1rem;cursor:pointer;border-radius:2px;}
+.nav button:hover{background:#fff;}
+.slide-counter{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;}
+.closing .slide-counter{color:rgba(255,255,255,.3);}
+
+@media print{body{background:#fff;}.deck{height:auto;overflow:visible;}.slide{display:flex!important;page-break-after:always;height:100vh;}.nav,.slide-counter{display:none;}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 1 — Cover
+══════════════════════════════════════════════ -->
+<section class="slide active">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">Powered by Prakrit AI</span>
+  </div>
+  <div class="cover-body">
+    <div class="eyebrow">Product Walkthrough</div>
+    <h1>Screen by screen.<br/>How the platform works.</h1>
+    <div class="rule-mark"></div>
+    <p style="font-family:var(--serif);font-size:1.3rem;color:var(--muted);max-width:44ch;line-height:1.55;">A complete walkthrough of all three portals — Staff, Admin, and Family — built for Ananya's Nana Nani Homes.</p>
+    <div class="portal-pills">
+      <span class="pill">Staff Portal · 9 screens</span>
+      <span class="pill">Admin Portal · 8 screens</span>
+      <span class="pill">Family Portal · 5 screens</span>
+    </div>
+  </div>
+  <div class="footnote"><span>Use ← → arrow keys or buttons to navigate</span><span>25 slides</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 2 — How it works (3 portals overview)
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">Overview</span>
+  </div>
+  <div style="margin:auto 0;flex:1;display:flex;flex-direction:column;justify-content:center;">
+    <div class="eyebrow">Three portals. One platform.</div>
+    <h2 style="font-family:var(--serif);font-weight:700;font-size:2.3rem;line-height:1.1;color:var(--navy);margin-bottom:.6rem;">Three logins. Each sees only what they need.</h2>
+    <p style="font-size:1rem;color:var(--muted);max-width:56ch;line-height:1.6;margin-bottom:2.2rem;">Caretakers log vitals from their phone. The admin sees it live on a dashboard. Families get daily updates without having to call the facility.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;">
+      <!-- Staff -->
+      <div style="background:#fff;border-radius:12px;border:2px solid var(--navyLt);padding:1.4rem;">
+        <div style="display:inline-block;background:var(--navyLt);color:var(--navy);font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;padding:.2rem .6rem;border-radius:3px;margin-bottom:.8rem;">Staff Portal</div>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:.3rem;">9 screens</div>
+        <div style="font-size:.88rem;color:var(--muted);line-height:1.55;margin-bottom:.9rem;">Used by caretakers and nurses during daily rounds. Mobile-first.</div>
+        <div style="display:flex;flex-direction:column;gap:.3rem;">
+          <div style="font-size:.8rem;color:var(--ink);">→ Morning dashboard</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Vitals entry (BP, sugar, weight)</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Medication round</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Shift handover</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ WhatsApp log mode</div>
+        </div>
+      </div>
+      <!-- Admin -->
+      <div style="background:#fff;border-radius:12px;border:2px solid #c7d8f8;padding:1.4rem;">
+        <div style="display:inline-block;background:#e8f0fe;color:#1a3a7a;font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;padding:.2rem .6rem;border-radius:3px;margin-bottom:.8rem;">Admin Portal</div>
+        <div style="font-size:1.5rem;font-weight:700;color:#1a3a7a;margin-bottom:.3rem;">8 screens</div>
+        <div style="font-size:.88rem;color:var(--muted);line-height:1.55;margin-bottom:.9rem;">Used by the head nurse or facility manager. Tablet / desktop browser.</div>
+        <div style="display:flex;flex-direction:column;gap:.3rem;">
+          <div style="font-size:.8rem;color:var(--ink);">→ Real-time dashboard</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Alert queue</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Medication heatmap</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Doctor briefings</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Weekly report &amp; audit trail</div>
+        </div>
+      </div>
+      <!-- Family -->
+      <div style="background:#fff;border-radius:12px;border:2px solid #f0dfa0;padding:1.4rem;">
+        <div style="display:inline-block;background:var(--goldLt);color:#7a5a10;font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;padding:.2rem .6rem;border-radius:3px;margin-bottom:.8rem;">Family Portal</div>
+        <div style="font-size:1.5rem;font-weight:700;color:#7a5a10;margin-bottom:.3rem;">5 screens</div>
+        <div style="font-size:.88rem;color:var(--muted);line-height:1.55;margin-bottom:.9rem;">Read-only mobile access for families. Plain language, no medical jargon.</div>
+        <div style="display:flex;flex-direction:column;gap:.3rem;">
+          <div style="font-size:.8rem;color:var(--ink);">→ Today's status</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Vitals history &amp; charts</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Medication log</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Activity log</div>
+          <div style="font-size:.8rem;color:var(--ink);">→ Monthly AI report</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>All three portals share the same resident data — logged once, visible everywhere.</span><span>01 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 3 — Staff: Login
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S00 — Staff Login</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>Staff sign in with email and password</h2>
+      <p>No app to install. Caretakers open a browser on their phone and sign in. Admin creates their credentials before the first shift.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Facility name</strong> shown at the top — each facility has its own login page.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Staff Portal badge</strong> distinguishes this from Admin or Family login.</div></div>
+        <div class="callout"><span class="cn">C</span><div>First login <strong>activates the account</strong> and links the staff member to their assigned wards.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>9:41</span><span>●●●</span></div>
+          <div class="login-wrap">
+            <div class="login-logo">NNH</div>
+            <div class="login-title">Ananya's Nana Nani Homes<!-- A --></div>
+            <div style="background:var(--navyLt);color:var(--navy);padding:2px 10px;border-radius:10px;font-size:8.5px;font-weight:600;margin-bottom:14px;">Staff Portal <!-- B --></div>
+            <div class="login-field"><label>Email</label><input type="email" value="staff@nnh.in" readonly/></div>
+            <div class="login-field"><label>Password</label><input type="password" value="••••••••" readonly/></div>
+            <button class="login-btn">Sign In <!-- C --></button>
+            <p style="font-size:8px;color:#aaa;margin-top:12px;text-align:center;">Contact your admin if you need access</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Each facility has a separate login URL — no staff from other facilities can access your data.</span><span>02 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 4 — Staff: Morning Dashboard
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S01 — Morning Dashboard</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>First screen of the shift</h2>
+      <p>The caretaker sees this right after login. Flagged residents are already at the top. Two buttons start the round — vitals or meds.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Shift greeting</strong> with date and shift name so staff know exactly where they are.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>4 KPI tiles</strong> — Critical, Watch, Pending, Done — updated live as the round progresses.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Priority residents</strong> — flagged and watch cases float to the top automatically.</div></div>
+        <div class="callout"><span class="cn">D</span><div><strong>Start Round</strong> and <strong>Medication Round</strong> CTAs launch the two main workflows.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>8:05</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Good morning, Priya <!-- A --></p><h4>Morning Shift · 28 Aug</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area" style="gap:7px;">
+            <!-- KPI tiles B -->
+            <div class="kpi-strip" style="margin-bottom:0;">
+              <div class="kpi-card alert-card"><div class="kv">1</div><div class="kl">Critical</div></div>
+              <div class="kpi-card" style="border-color:#fcd34d;background:#fffbeb;"><div class="kv" style="color:#92400e;">1</div><div class="kl">Watch</div></div>
+              <div class="kpi-card"><div class="kv">3</div><div class="kl">Pending</div></div>
+              <div class="kpi-card"><div class="kv">0</div><div class="kl">Done</div></div>
+            </div>
+            <!-- Priority residents C -->
+            <div style="font-size:8px;color:#888;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;">Priority</div>
+            <div class="ui-card" style="border-left:3px solid #dc2626;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div class="ui-card-title">Rajan Menon</div><div class="ui-muted">Rm A-101 · 4-day BP rise</div></div>
+                <span class="ui-badge critical">Critical</span>
+              </div>
+            </div>
+            <div class="ui-card" style="border-left:3px solid #f59e0b;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div class="ui-card-title">Savitri Devi</div><div class="ui-muted">Rm A-102 · High sugar</div></div>
+                <span class="ui-badge watch">Watch</span>
+              </div>
+            </div>
+            <!-- CTAs D -->
+            <div class="ui-btn primary" style="margin-top:4px;">▶ Start Vitals Round</div>
+            <div class="ui-btn" style="border:1px solid var(--navy);color:var(--navy);text-align:center;border-radius:8px;padding:8px;font-size:10px;font-weight:600;">💊 Medication Round</div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Home</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Round</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Handover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>The dashboard refreshes in real time — if another staff member logs a reading, the count updates instantly.</span><span>03 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 5 — Staff: Resident List
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S02 — Resident List</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>Residents sorted by priority, critical first</h2>
+      <p>Staff work through this list during the round. The app already sorted by severity, so there's no manual triage. Progress updates as they go.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Progress bar</strong> — live count of vitals logged vs. total residents this shift.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Flagged residents</strong> rise to the top — Critical and Watch before Pending and Done.</div></div>
+        <div class="callout"><span class="cn">C</span><div>Tap any row to open <strong>Vitals Entry</strong> for that resident.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>8:10</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Ananya's Nana Nani Homes</p><h4>Vitals Round</h4></div>
+            </div>
+          </div>
+          <!-- Progress A -->
+          <div style="background:#fff;padding:8px 12px;border-bottom:1px solid #f0f0f0;flex-shrink:0;">
+            <div style="display:flex;justify-content:space-between;font-size:8px;color:#888;margin-bottom:4px;"><span>Round progress</span><span>0 / 5 logged</span></div>
+            <div style="height:5px;background:#e5e7eb;border-radius:3px;overflow:hidden;"><div style="width:0%;height:100%;background:var(--navy);border-radius:3px;"></div></div>
+          </div>
+          <div class="scroll-area" style="gap:6px;">
+            <div style="font-size:8px;color:#888;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;">Priority (2)</div>
+            <!-- B - flagged -->
+            <div class="ui-card" style="border-left:3px solid #dc2626;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="ui-card-title">Rajan Menon</div><div class="ui-muted">Rm A-101 · Phase 1</div></div><span class="ui-badge critical">Critical</span></div>
+            </div>
+            <div class="ui-card" style="border-left:3px solid #f59e0b;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="ui-card-title">Savitri Devi</div><div class="ui-muted">Rm A-102 · Phase 1</div></div><span class="ui-badge watch">Watch</span></div>
+            </div>
+            <div style="font-size:8px;color:#888;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-top:4px;">Pending (3)</div>
+            <div class="ui-card" style="border-left:3px solid #e5e7eb;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="ui-card-title">Mohan Rao</div><div class="ui-muted">Rm B-201 · Phase 2</div></div><span class="ui-badge pending">Pending</span></div>
+            </div>
+            <div class="ui-card" style="border-left:3px solid #e5e7eb;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="ui-card-title">Kamala Iyer</div><div class="ui-muted">Rm B-202 · Phase 2</div></div><span class="ui-badge pending">Pending</span></div>
+            </div>
+            <div class="ui-card" style="border-left:3px solid #e5e7eb;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="ui-card-title">Suresh Nair</div><div class="ui-muted">Rm B-203 · Phase 2</div></div><span class="ui-badge pending">Pending</span></div>
+            </div>
+            <div style="font-size:8px;color:var(--gold);text-align:center;margin-top:2px;">Tap a resident to log vitals → <!-- C --></div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Home</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Round</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Handover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>The list is ward-aware — staff only see residents in their assigned wards.</span><span>04 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 6 — Staff: Vitals Entry
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S03 — Vitals Entry</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>Enter a resident's vitals in under 10 seconds</h2>
+      <p>Large tap-friendly inputs designed for one-handed use. Resident context is always visible so staff are briefed before they type.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Resident header</strong> — name, room, age, and current flag visible at the top. No navigating away to check.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>BP fields</strong> — systolic and diastolic side by side with large font. Numeric keyboard auto-opens.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Blood sugar and weight</strong> — same pattern. Fill only what was measured.</div></div>
+        <div class="callout"><span class="cn">D</span><div>Tap <strong>Save Vitals</strong> — AI threshold check fires in the background immediately after.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>8:12</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>← Rajan Menon <!-- A --></p><h4>Vitals Entry</h4></div>
+              <div style="font-size:9px;color:rgba(255,255,255,.6);">Profile</div>
+            </div>
+            <div style="font-size:9px;color:rgba(255,255,255,.6);margin-top:2px;">Rm A-101 · Phase 1 · 78 yrs · 4-day BP rise</div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:6px;">
+            <div class="vitals-section">
+              <div class="vitals-label">Blood Pressure (mmHg) <!-- B --></div>
+              <div class="vitals-inputs">
+                <div class="vitals-box"><span>Systolic</span><strong>168</strong></div>
+                <div class="vitals-box"><span>Diastolic</span><strong>102</strong></div>
+              </div>
+            </div>
+            <div class="vitals-section">
+              <div class="vitals-label">Blood Sugar (mg/dL) <!-- C --></div>
+              <div class="vitals-inputs">
+                <div class="vitals-box"><span>Fasting</span><strong>118</strong></div>
+                <div class="vitals-box empty"><span>Random</span><strong>—</strong></div>
+              </div>
+            </div>
+            <div class="vitals-section">
+              <div class="vitals-label">Other</div>
+              <div class="vitals-inputs">
+                <div class="vitals-box"><span>Weight (kg)</span><strong>72</strong></div>
+                <div class="vitals-box empty"><span>Temp (°C)</span><strong>—</strong></div>
+              </div>
+            </div>
+            <div class="ui-btn primary" style="margin-top:4px;">Save Vitals <!-- D --></div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Home</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Round</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Handover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Large tap-friendly inputs reduce entry errors during busy rounds.</span><span>05 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 7 — Staff: AI Alert
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S04 — AI Alert</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>High reading? The alert fires automatically</h2>
+      <p>After saving, if a reading is out of range, the system flags it on the spot. Admin sees the same alert at the same moment — without anyone picking up the phone.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Critical alert banner</strong> with AI narrative — plain English, not clinical jargon.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Admin is already notified</strong> — the alert appears in the Admin portal simultaneously.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Next Resident</strong> button keeps the round moving without returning to the list manually.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>8:13</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Ananya's Nana Nani Homes</p><h4>Vitals Saved ✓</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:8px;">
+            <!-- Alert A -->
+            <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:10px 12px;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
+                <span class="ui-badge critical">Critical Alert</span>
+              </div>
+              <p style="font-size:9px;color:#7f1d1d;line-height:1.5;">BP 168/102 mmHg is critically high. This is the 4th consecutive rise. Notify the head nurse immediately. <!-- A --></p>
+              <p style="font-size:8px;color:#aaa;margin-top:5px;">Admin notified automatically. <!-- B --></p>
+            </div>
+            <!-- Summary -->
+            <div class="ui-card">
+              <div class="ui-muted" style="margin-bottom:4px;">Logged for</div>
+              <div class="ui-card-title" style="font-size:12px;">Rajan Menon</div>
+              <div class="ui-muted">Rm A-101 · 8:12 AM</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">
+                <div style="background:#f8f8f8;border-radius:6px;padding:6px;text-align:center;"><div style="font-size:8px;color:#888;">BP</div><div style="font-size:13px;font-weight:700;color:#dc2626;">168/102</div></div>
+                <div style="background:#f8f8f8;border-radius:6px;padding:6px;text-align:center;"><div style="font-size:8px;color:#888;">Sugar</div><div style="font-size:13px;font-weight:700;color:var(--navy);">118</div></div>
+              </div>
+            </div>
+            <div class="ui-btn primary" style="display:flex;align-items:center;justify-content:center;gap:4px;">Next: Savitri Devi → <!-- C --></div>
+            <div style="border:1px solid #e0e0e0;color:#555;text-align:center;border-radius:8px;padding:8px;font-size:10px;">Back to round</div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Home</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Round</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Handover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Thresholds: BP &gt; 160/100 → Critical · BP &gt; 140/90 → Watch · Sugar &gt; 200 mg/dL → Critical</span><span>06 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 8 — Staff: Resident Profile
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S05 — Resident Profile</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>Full resident context on one screen</h2>
+      <p>Tapping a resident's name from anywhere opens their profile. Staff get the full picture before making a care decision.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Demographics</strong> — age, blood type, admitted date, assigned doctor.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>7-day trend strip</strong> — colour-coded dots for each reading. Green = normal, amber = watch, red = critical.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Active medications</strong> with today's confirmation status so staff know what's pending.</div></div>
+        <div class="callout"><span class="cn">D</span><div><strong>Emergency contact</strong> with one-tap call button.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>8:15</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>← Back</p><h4>Rajan Menon</h4></div>
+            </div>
+            <div style="font-size:9px;color:rgba(255,255,255,.6);margin-top:2px;">Rm A-101 · Phase 1 <!-- A --></div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:7px;">
+            <!-- Demographics A -->
+            <div class="ui-card">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:8.5px;background:var(--navyLt);color:var(--navy);padding:2px 8px;border-radius:10px;">78 yrs · Male</span>
+                <span style="font-size:8.5px;background:var(--navyLt);color:var(--navy);padding:2px 8px;border-radius:10px;">B+</span>
+                <span style="font-size:8.5px;background:var(--navyLt);color:var(--navy);padding:2px 8px;border-radius:10px;">Hypertension · Diabetes</span>
+              </div>
+            </div>
+            <!-- Trend B -->
+            <div class="ui-card">
+              <div class="ui-card-title">7-Day BP Trend <!-- B --></div>
+              <div style="display:flex;gap:5px;margin-top:6px;align-items:flex-end;">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:18px;height:18px;border-radius:50%;background:#22c55e;"></div><div style="font-size:7px;color:#888;">M</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:18px;height:18px;border-radius:50%;background:#22c55e;"></div><div style="font-size:7px;color:#888;">T</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:18px;height:18px;border-radius:50%;background:#f59e0b;"></div><div style="font-size:7px;color:#888;">W</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:18px;height:18px;border-radius:50%;background:#f59e0b;"></div><div style="font-size:7px;color:#888;">T</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:18px;height:18px;border-radius:50%;background:#ef4444;"></div><div style="font-size:7px;color:#888;">F</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:18px;height:18px;border-radius:50%;background:#ef4444;"></div><div style="font-size:7px;color:#888;">S</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="width:18px;height:18px;border-radius:50%;background:#ef4444;"></div><div style="font-size:7px;color:#888;">S</div></div>
+              </div>
+            </div>
+            <!-- Meds C -->
+            <div class="ui-card">
+              <div class="ui-card-title">Active Medications <!-- C --></div>
+              <div class="ui-row"><p>Amlodipine 5mg</p><span class="ui-badge pending">Pending</span></div>
+              <div class="ui-row" style="border:none;"><p>Metformin 500mg</p><span class="ui-badge given">Given</span></div>
+            </div>
+            <!-- Emergency D -->
+            <div class="ui-card">
+              <div class="ui-card-title">Emergency Contact <!-- D --></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+                <div><div style="font-size:10px;color:var(--ink);">Priya Menon (Daughter)</div><div style="font-size:9px;color:#888;">+91 98765 43210</div></div>
+                <div style="background:var(--navy);color:#fff;border-radius:8px;padding:5px 10px;font-size:9px;font-weight:600;">📞 Call</div>
+              </div>
+            </div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Home</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Round</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Handover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Profile is read-only for staff — all edits to resident records are done by admin.</span><span>07 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 9 — Staff: Medication Round
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S06 — Medication Round</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>Confirm every dose with a single tap</h2>
+      <p>Medications are filtered by shift — only what's due now appears. Staff mark Given or Missed per dose. Every action is logged with a timestamp and staff name.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Shift label</strong> — Morning, Afternoon, Evening, or Night. Auto-filters by time.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Progress bar</strong> — confirmed vs. total for this shift.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Given</strong> (green) or <strong>Missed</strong> (outline) — one tap per dose. Log is instant.</div></div>
+        <div class="callout"><span class="cn">D</span><div>3 consecutive misses auto-raises a <strong>Watch alert</strong> to admin.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>8:30</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Morning Shift <!-- A --></p><h4>Medication Round</h4></div>
+            </div>
+          </div>
+          <div style="background:#fff;padding:8px 12px;border-bottom:1px solid #f0f0f0;flex-shrink:0;">
+            <div style="display:flex;justify-content:space-between;font-size:8px;color:#888;margin-bottom:4px;"><span>Confirmed <!-- B --></span><span>1 / 3</span></div>
+            <div style="height:5px;background:#e5e7eb;border-radius:3px;overflow:hidden;"><div style="width:33%;height:100%;background:var(--navy);border-radius:3px;"></div></div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:8px;">
+            <div style="font-size:8px;color:#888;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;">Pending (2)</div>
+            <div class="ui-card">
+              <div style="margin-bottom:6px;">
+                <div class="ui-card-title">Rajan Menon</div>
+                <div class="ui-muted">Rm A-101 · Amlodipine 5mg</div>
+                <span style="font-size:8px;background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:8px;margin-top:3px;display:inline-block;">Missed 2× recently <!-- D --></span>
+              </div>
+              <div class="ui-btn-row"><!-- C --><div class="ui-btn given-btn">✓ Given</div><div class="ui-btn missed-btn">✕ Missed</div></div>
+            </div>
+            <div class="ui-card">
+              <div style="margin-bottom:6px;">
+                <div class="ui-card-title">Savitri Devi</div>
+                <div class="ui-muted">Rm A-102 · Metformin 500mg</div>
+              </div>
+              <div class="ui-btn-row"><div class="ui-btn given-btn">✓ Given</div><div class="ui-btn missed-btn">✕ Missed</div></div>
+            </div>
+            <div style="font-size:8px;color:#888;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;">Confirmed (1)</div>
+            <div class="ui-card" style="background:#f8f8f8;">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="ui-card-title" style="color:#555;">Kamala Iyer</div><div class="ui-muted">Atorvastatin 10mg</div></div><span class="ui-badge given">Given</span></div>
+            </div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Home</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Round</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Handover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Every confirmation is logged with staff name + timestamp. Full audit trail available in Admin portal.</span><span>08 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 10 — Staff: WhatsApp Log Mode
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S07 — WhatsApp Log Mode</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>Log vitals by typing in a WhatsApp group</h2>
+      <p>Staff already use WhatsApp during rounds. Prakrit AI reads the ward group, pulls out the vitals, and logs them. Nothing extra to open or install.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div>Staff type naturally: <strong>"BP 142/90 Rajan"</strong> — AI parses name, metric, and value.</div></div>
+        <div class="callout"><span class="cn">B</span><div>AI replies instantly: <strong>confirms the reading</strong> and flags if it's above threshold.</div></div>
+        <div class="callout"><span class="cn">C</span><div>The reading is <strong>saved to the database</strong> exactly as if entered via the app — Admin sees it in real time.</div></div>
+        <div class="callout"><span class="cn">D</span><div>Works for any format: "Sugar 178 Savitri", "Meera BP 118/76 wt 54".</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>8:45</span><span>●●●</span></div>
+          <!-- WhatsApp-style header -->
+          <div style="background:#075e54;padding:10px 12px;display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <div style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:700;">NNH</div>
+            <div><div style="font-size:11px;font-weight:600;color:#fff;">NNH Ward A – Staff</div><div style="font-size:9px;color:rgba(255,255,255,.6);">5 members</div></div>
+          </div>
+          <!-- Chat area -->
+          <div style="flex:1;overflow:hidden;background:#ece5dd;padding:8px 10px;display:flex;flex-direction:column;gap:7px;">
+            <!-- Staff message A -->
+            <div style="align-self:flex-end;background:#dcf8c6;border-radius:10px 10px 0 10px;padding:7px 10px;max-width:75%;">
+              <p style="font-size:10px;color:#111;line-height:1.4;">BP 168/102 Rajan <!-- A --></p>
+              <p style="font-size:7.5px;color:#888;text-align:right;margin-top:2px;">8:43 ✓✓</p>
+            </div>
+            <!-- Bot reply B -->
+            <div style="align-self:flex-start;background:#fff;border-radius:10px 10px 10px 0;padding:7px 10px;max-width:80%;">
+              <p style="font-size:8.5px;color:#c85b2a;font-weight:600;margin-bottom:3px;">Prakrit AI <!-- B --></p>
+              <p style="font-size:9.5px;color:#111;line-height:1.45;">✅ Logged: Rajan Menon — BP 168/102 mmHg at 8:43 AM</p>
+              <p style="font-size:9px;color:#b91c1c;margin-top:3px;">⚠️ Critical — BP exceeds 160/100. Admin notified. <!-- C --></p>
+              <p style="font-size:7.5px;color:#888;text-align:right;margin-top:3px;">8:43</p>
+            </div>
+            <!-- Staff message D -->
+            <div style="align-self:flex-end;background:#dcf8c6;border-radius:10px 10px 0 10px;padding:7px 10px;max-width:75%;">
+              <p style="font-size:10px;color:#111;line-height:1.4;">Sugar 118 Rajan, BP 144/92 Savitri <!-- D --></p>
+              <p style="font-size:7.5px;color:#888;text-align:right;margin-top:2px;">8:44 ✓✓</p>
+            </div>
+            <div style="align-self:flex-start;background:#fff;border-radius:10px 10px 10px 0;padding:7px 10px;max-width:80%;">
+              <p style="font-size:8.5px;color:#c85b2a;font-weight:600;margin-bottom:3px;">Prakrit AI</p>
+              <p style="font-size:9.5px;color:#111;line-height:1.45;">✅ Logged: Rajan — Sugar 118 mg/dL<br/>⚠️ Savitri — BP 144/92 (Watch range)</p>
+              <p style="font-size:7.5px;color:#888;text-align:right;margin-top:3px;">8:44</p>
+            </div>
+          </div>
+          <!-- Input bar -->
+          <div style="background:#f0f0f0;padding:6px 10px;display:flex;gap:8px;align-items:center;flex-shrink:0;">
+            <div style="flex:1;background:#fff;border-radius:20px;padding:6px 12px;font-size:9px;color:#aaa;">Type a message...</div>
+            <div style="width:28px;height:28px;border-radius:50%;background:#075e54;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Only messages from registered ward group numbers are processed — all others are ignored.</span><span>09 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 11 — Staff: Shift Handover
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S08 — Shift Handover</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>Handover note written before the shift ends</h2>
+      <p>Prakrit AI drafts it: critical residents first, vitals summary, medication status. Staff read it, make any edits, and send in one tap.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Critical residents first</strong> — the incoming staff know exactly who needs immediate attention.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Vitals summary</strong> — total logged, alerts raised, any pending readings.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Medication summary</strong> — confirmed vs. missed for this shift.</div></div>
+        <div class="callout"><span class="cn">D</span><div>Tap <strong>Send Handover</strong> — note goes to the incoming staff via WhatsApp and in-app notification.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>14:00</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Morning Shift ending</p><h4>Shift Handover</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:7px;">
+            <div style="font-size:9px;color:#888;font-family:var(--mono);font-weight:500;margin-bottom:2px;">AUTO-GENERATED · 14:00</div>
+            <!-- Critical A -->
+            <div class="ui-card" style="border-left:3px solid #dc2626;">
+              <div class="ui-card-title" style="color:#dc2626;">⚠ Needs attention <!-- A --></div>
+              <div class="ui-row"><p>Rajan Menon · Rm A-101</p></div>
+              <div style="font-size:9px;color:#7f1d1d;line-height:1.4;margin-top:4px;">BP 168/102 at 8:12 AM. 4th consecutive rise. Doctor briefing scheduled for 3 PM.</div>
+            </div>
+            <!-- Vitals B -->
+            <div class="ui-card">
+              <div class="ui-card-title">Vitals Summary <!-- B --></div>
+              <div class="ui-row"><p>Logged</p><span style="font-size:10px;font-weight:600;color:var(--navy);">5 / 5</span></div>
+              <div class="ui-row"><p>Alerts raised</p><span class="ui-badge critical">1 critical</span></div>
+              <div class="ui-row" style="border:none;"><p>Pending</p><span style="font-size:10px;color:#888;">None</span></div>
+            </div>
+            <!-- Meds C -->
+            <div class="ui-card">
+              <div class="ui-card-title">Medications <!-- C --></div>
+              <div class="ui-row"><p>Given</p><span style="font-size:10px;font-weight:600;color:#16a34a;">8 / 9</span></div>
+              <div class="ui-row" style="border:none;"><p>Missed</p><span style="font-size:10px;font-weight:600;color:#dc2626;">1</span></div>
+            </div>
+            <div class="ui-btn primary" style="margin-top:4px;">Send Handover <!-- D --></div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Home</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Round</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Handover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Handover notes are archived and accessible to admin — full shift-by-shift history retained.</span><span>10 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 12 — Staff: Round Complete
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">S09 — Round Complete</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge staff">Staff Portal · Mobile</div>
+      <h2>Round complete — AI summarises what happened</h2>
+      <p>After the last resident is logged, staff see a summary of the entire round — what was flagged, what was done, and what the AI handled automatically.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Completion banner</strong> — all vitals logged, time taken.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Round stats</strong> — readings logged, alerts raised, medications confirmed.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>AI auto-actions</strong> — what the system did automatically (family notifications, doctor alerts).</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>9:55</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Ananya's Nana Nani Homes</p><h4>Round Complete</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:8px;">
+            <!-- A Completion banner -->
+            <div style="background:var(--navyLt);border-radius:12px;padding:14px;text-align:center;">
+              <div style="font-size:22px;margin-bottom:6px;">✅</div>
+              <div style="font-size:12px;font-weight:700;color:var(--navy);">All vitals logged <!-- A --></div>
+              <div style="font-size:9px;color:#888;margin-top:3px;">5 residents · 1h 43min</div>
+            </div>
+            <!-- B Stats -->
+            <div class="ui-card">
+              <div class="ui-card-title">Round Summary <!-- B --></div>
+              <div class="ui-row"><p>Vitals logged</p><span style="font-size:10px;font-weight:700;color:var(--navy);">5</span></div>
+              <div class="ui-row"><p>Alerts raised</p><span class="ui-badge critical">1</span></div>
+              <div class="ui-row" style="border:none;"><p>Medications confirmed</p><span style="font-size:10px;font-weight:700;color:#16a34a;">8 / 9</span></div>
+            </div>
+            <!-- C AI auto-actions -->
+            <div class="ui-card">
+              <div class="ui-card-title">AI Auto-Actions <!-- C --></div>
+              <div style="font-size:9px;color:#555;line-height:1.55;">
+                <div style="padding:4px 0;border-bottom:1px solid #f0f0f0;">📨 Family of Rajan Menon notified via WhatsApp</div>
+                <div style="padding:4px 0;border-bottom:1px solid #f0f0f0;">🩺 Doctor briefing queued for 3 PM</div>
+                <div style="padding:4px 0;">⚠️ Admin alerted: 1 critical, 1 watch</div>
+              </div>
+            </div>
+            <div class="ui-btn" style="border:1px solid var(--navy);color:var(--navy);text-align:center;border-radius:8px;padding:8px;font-size:10px;font-weight:600;">View full report</div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Home</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Round</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Handover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Staff can start the next round or medication round directly from this screen.</span><span>11 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 13 — Admin: Dashboard Overview
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">A01 — Dashboard Overview</span>
+  </div>
+  <div class="panel admin-panel">
+    <div class="panel-text">
+      <div class="portal-badge admin">Admin Portal · Browser</div>
+      <h2>Every resident's status, live</h2>
+      <p>The admin overview updates as staff complete rounds. New vitals and alerts appear the moment they're logged.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>KPI strip</strong> — total residents, open alerts, vitals logged today, active staff on duty.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Resident table</strong> — sorted by severity. Critical → Watch → Pending → OK.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Live activity feed</strong> — every reading and alert with timestamps as they happen.</div></div>
+      </div>
+    </div>
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56;"></div>
+          <div class="browser-dot" style="background:#ffbd2e;"></div>
+          <div class="browser-dot" style="background:#27c93f;"></div>
+          <div class="browser-url">prakrit.ai/institution/nnh/admin</div>
+        </div>
+        <div class="browser-body">
+          <div class="ab-sidebar">
+            <div class="ab-logo">NNH <span>Admin</span></div>
+            <div class="ab-nav-item active"><div class="ab-nav-dot active"></div>Overview</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Alerts</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Warnings</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Meds</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Briefing</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Report</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Audit</div>
+          </div>
+          <div class="ab-main">
+            <div class="ab-title">Ananya's Nana Nani Homes — Overview</div>
+            <div class="kpi-strip"><!-- A -->
+              <div class="kpi-card"><div class="kv">5</div><div class="kl">Residents</div></div>
+              <div class="kpi-card alert-card"><div class="kv">1</div><div class="kl">Open alerts</div></div>
+              <div class="kpi-card"><div class="kv">4/5</div><div class="kl">Vitals today</div></div>
+              <div class="kpi-card"><div class="kv">2</div><div class="kl">Staff active</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:8px;">
+              <div style="background:#fff;border-radius:8px;border:1px solid #ebebeb;overflow:hidden;"><!-- B -->
+                <div style="padding:6px 10px;border-bottom:1px solid #f0f0f0;font-size:9px;font-weight:600;color:var(--navy);">Residents</div>
+                <div class="ui-row" style="padding:5px 10px;"><div><p>Rajan Menon</p><small>Rm A-101</small></div><span class="ui-badge critical">Critical</span></div>
+                <div class="ui-row" style="padding:5px 10px;"><div><p>Savitri Devi</p><small>Rm A-102</small></div><span class="ui-badge watch">Watch</span></div>
+                <div class="ui-row" style="padding:5px 10px;"><div><p>Mohan Rao</p><small>Rm B-201</small></div><span class="ui-badge pending">Pending</span></div>
+                <div class="ui-row" style="padding:5px 10px;"><div><p>Kamala Iyer</p><small>Rm B-202</small></div><span class="ui-badge ok">OK</span></div>
+                <div class="ui-row" style="padding:5px 10px;border:none;"><div><p>Suresh Nair</p><small>Rm B-203</small></div><span class="ui-badge ok">OK</span></div>
+              </div>
+              <div style="background:#fff;border-radius:8px;border:1px solid #ebebeb;overflow:hidden;"><!-- C -->
+                <div style="padding:6px 10px;border-bottom:1px solid #f0f0f0;font-size:9px;font-weight:600;color:var(--navy);">Live Activity</div>
+                <div class="ui-row" style="padding:4px 10px;"><div style="display:flex;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#ef4444;margin-top:3px;flex-shrink:0;"></span><div><p style="font-size:8.5px;">Rajan Menon</p><small>Critical alert</small></div></div><small>8:13</small></div>
+                <div class="ui-row" style="padding:4px 10px;"><div style="display:flex;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;margin-top:3px;flex-shrink:0;"></span><div><p style="font-size:8.5px;">Rajan Menon</p><small>Vitals logged</small></div></div><small>8:12</small></div>
+                <div class="ui-row" style="padding:4px 10px;"><div style="display:flex;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#22c55e;margin-top:3px;flex-shrink:0;"></span><div><p style="font-size:8.5px;">Kamala Iyer</p><small>Vitals logged</small></div></div><small>8:05</small></div>
+                <div class="ui-row" style="padding:4px 10px;border:none;"><div style="display:flex;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#c9a227;margin-top:3px;flex-shrink:0;"></span><div><p style="font-size:8.5px;">Priya (staff)</p><small>Round started</small></div></div><small>8:05</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Click any resident row to open their full 30-day history, chart, and medication log.</span><span>12 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 14 — Admin: Alert Queue
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">A02 — Alert Queue</span>
+  </div>
+  <div class="panel admin-panel">
+    <div class="panel-text">
+      <div class="portal-badge admin">Admin Portal · Browser</div>
+      <h2>Alerts with a plain-language explanation attached</h2>
+      <p>Every breach comes with two sentences: what the reading means, and what to do next. Admin doesn't have to call the ward to figure out what happened.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Critical alerts</strong> — BP &gt; 160/100 or sugar &gt; 200. Require immediate action.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>AI narrative</strong> — two sentences: what the reading means, what to do next.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Watch alerts</strong> — borderline readings or repeated medication misses.</div></div>
+        <div class="callout"><span class="cn">D</span><div>Admin can <strong>Escalate to Doctor</strong> or <strong>Mark Resolved</strong>. Alert stays open until actioned.</div></div>
+      </div>
+    </div>
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56;"></div>
+          <div class="browser-dot" style="background:#ffbd2e;"></div>
+          <div class="browser-dot" style="background:#27c93f;"></div>
+          <div class="browser-url">prakrit.ai/institution/nnh/admin/alerts</div>
+        </div>
+        <div class="browser-body">
+          <div class="ab-sidebar">
+            <div class="ab-logo">NNH <span>Admin</span></div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Overview</div>
+            <div class="ab-nav-item active"><div class="ab-nav-dot active"></div>Alerts</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Warnings</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Meds</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Briefing</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Report</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Audit</div>
+          </div>
+          <div class="ab-main">
+            <div class="ab-title">Alerts <span style="font-size:9px;background:#fee2e2;color:#dc2626;padding:2px 8px;border-radius:10px;margin-left:6px;">1 critical</span></div>
+            <div class="alert-card-ui"><!-- A -->
+              <div class="ah">
+                <div style="display:flex;align-items:center;gap:6px;"><span class="ui-badge critical">Critical</span><span style="font-size:9px;font-weight:600;color:#b91c1c;">Rajan Menon</span></div>
+                <span style="font-size:8px;color:#aaa;">8:13 AM</span>
+              </div>
+              <p>BP 168/102 mmHg — critically high and rising for 4 days. Notify the head nurse immediately and consider contacting the attending physician.<!-- B --></p>
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <div style="flex:1;background:#dc2626;color:#fff;border-radius:6px;padding:5px;font-size:8px;font-weight:600;text-align:center;">Escalate to Doctor <!-- D --></div>
+                <div style="flex:1;background:#f8f8f8;border:1px solid #e0e0e0;border-radius:6px;padding:5px;font-size:8px;font-weight:600;text-align:center;color:#555;">Mark Resolved</div>
+              </div>
+            </div>
+            <div style="font-size:9px;font-weight:600;color:var(--navy);margin:8px 0 5px;">Watch Alerts</div>
+            <div class="alert-card-ui watch"><!-- C -->
+              <div class="ah">
+                <div style="display:flex;align-items:center;gap:6px;"><span class="ui-badge watch">Watch</span><span style="font-size:9px;font-weight:600;color:#92400e;">Savitri Devi</span></div>
+                <span style="font-size:8px;color:#aaa;">7:30 AM</span>
+              </div>
+              <p>Blood sugar 178 mg/dL — above the 140 watch threshold. Monitor the next two readings before escalating.</p>
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <div style="flex:1;background:#f8f8f8;border:1px solid #e0e0e0;border-radius:6px;padding:5px;font-size:8px;font-weight:600;text-align:center;color:#555;">Mark Resolved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Alerts stay open until a human acts. They cannot be auto-dismissed by the system.</span><span>13 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 15 — Admin: Resident Detail
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">A03 — Resident Detail</span>
+  </div>
+  <div class="panel admin-panel">
+    <div class="panel-text">
+      <div class="portal-badge admin">Admin Portal · Browser</div>
+      <h2>30-day vitals chart with AI insight per resident</h2>
+      <p>Click any resident to open their full record — a 30-day BP trend chart, readings table, and an AI-generated insight explaining what the data means.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>30-day chart</strong> — colour segments shift green → amber → red as readings escalate. Threshold line at 140 mmHg.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>AI insight</strong> — two-sentence plain-language summary of the trend and recommended next step.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Readings table</strong> — every entry with value, staff name, and timestamp.</div></div>
+      </div>
+    </div>
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56;"></div>
+          <div class="browser-dot" style="background:#ffbd2e;"></div>
+          <div class="browser-dot" style="background:#27c93f;"></div>
+          <div class="browser-url">prakrit.ai/institution/nnh/admin/residents/rajan-menon</div>
+        </div>
+        <div class="browser-body">
+          <div class="ab-sidebar">
+            <div class="ab-logo">NNH <span>Admin</span></div>
+            <div class="ab-nav-item active"><div class="ab-nav-dot active"></div>Overview</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Alerts</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Warnings</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Meds</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Briefing</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Report</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Audit</div>
+          </div>
+          <div class="ab-main">
+            <div class="ab-title">← Rajan Menon &nbsp;·&nbsp; Rm A-101 &nbsp;·&nbsp; 78 yrs &nbsp;<span class="ui-badge critical">Critical</span></div>
+            <!-- Chart A -->
+            <div style="background:#fff;border-radius:8px;border:1px solid #ebebeb;padding:10px 12px;margin-bottom:8px;">
+              <div style="font-size:9px;font-weight:600;color:var(--navy);margin-bottom:6px;">BP Systolic — Last 30 Days <!-- A --></div>
+              <svg width="100%" height="60" viewBox="0 0 340 60" preserveAspectRatio="none">
+                <line x1="0" y1="30" x2="340" y2="30" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4"/>
+                <text x="2" y="28" font-size="7" fill="#aaa">140</text>
+                <polyline points="0,45 40,43 80,40 120,38 160,35 200,32 240,28 280,22 320,16 340,14"
+                  fill="none" stroke="url(#bp-grad)" stroke-width="2.5" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="bp-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#22c55e"/>
+                    <stop offset="50%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#ef4444"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div style="display:flex;justify-content:space-between;font-size:7px;color:#aaa;margin-top:2px;"><span>Aug 1</span><span>Aug 28</span></div>
+            </div>
+            <!-- AI insight B -->
+            <div style="background:#fdf5e0;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 10px;margin-bottom:8px;font-size:9px;color:#555;line-height:1.5;">
+              <span style="font-weight:700;color:var(--gold);font-size:8.5px;display:block;margin-bottom:3px;">AI INSIGHT <!-- B --></span>
+              Rajan's BP has increased steadily over the last 4 days, crossing the critical threshold today. A medication review with the attending physician is recommended before the next scheduled visit.
+            </div>
+            <!-- Readings C -->
+            <div style="background:#fff;border-radius:8px;border:1px solid #ebebeb;overflow:hidden;">
+              <div style="padding:6px 10px;border-bottom:1px solid #f0f0f0;font-size:9px;font-weight:600;color:var(--navy);">Recent Readings <!-- C --></div>
+              <div class="ui-row" style="padding:4px 10px;"><p>168/102</p><small>Today 8:12 AM · Priya</small><span class="ui-badge critical">Critical</span></div>
+              <div class="ui-row" style="padding:4px 10px;"><p>162/98</p><small>Yesterday 8:20 AM · Anita</small><span class="ui-badge critical">Critical</span></div>
+              <div class="ui-row" style="padding:4px 10px;border:none;"><p>155/94</p><small>26 Aug 8:15 AM · Priya</small><span class="ui-badge watch">Watch</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Charts are built inline — no third-party chart library, no external dependencies.</span><span>14 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 16 — Admin: Medication Heatmap
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">A04 — Medication Heatmap</span>
+  </div>
+  <div class="panel admin-panel">
+    <div class="panel-text">
+      <div class="portal-badge admin">Admin Portal · Browser</div>
+      <h2>7-day adherence grid — spot patterns before they become problems</h2>
+      <p>Every resident's medication compliance for the last 7 days in one view. A red cell means a missed dose. Three reds in a row means an automatic alert was already raised.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Green</strong> — dose confirmed by staff.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Amber</strong> — partial dose or late confirmation.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Red</strong> — dose missed. Three consecutive reds already triggered a Watch alert.</div></div>
+        <div class="callout"><span class="cn">D</span><div>Click any resident row to open their full medication log and audit trail.</div></div>
+      </div>
+    </div>
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56;"></div>
+          <div class="browser-dot" style="background:#ffbd2e;"></div>
+          <div class="browser-dot" style="background:#27c93f;"></div>
+          <div class="browser-url">prakrit.ai/institution/nnh/admin/medications</div>
+        </div>
+        <div class="browser-body">
+          <div class="ab-sidebar">
+            <div class="ab-logo">NNH <span>Admin</span></div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Overview</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Alerts</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Warnings</div>
+            <div class="ab-nav-item active"><div class="ab-nav-dot active"></div>Meds</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Briefing</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Report</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Audit</div>
+          </div>
+          <div class="ab-main">
+            <div class="ab-title">Medication Adherence — Last 7 Days</div>
+            <div style="font-size:8px;color:#888;margin-bottom:8px;">Morning shift · All wards</div>
+            <div class="heatmap">
+              <div class="heatmap-head">
+                <div>Resident</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div>S</div>
+              </div>
+              <div class="heatmap-row">
+                <div class="heatmap-name">Rajan M.</div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot a">P</div></div><!-- B -->
+                <div class="hm-cell"><div class="hm-dot r">M</div></div><!-- C -->
+                <div class="hm-cell"><div class="hm-dot r">M</div></div>
+                <div class="hm-cell"><div class="hm-dot r">M</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+              </div>
+              <div class="heatmap-row">
+                <div class="heatmap-name">Savitri D.</div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot a">P</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+              </div>
+              <div class="heatmap-row">
+                <div class="heatmap-name">Mohan R.</div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+              </div>
+              <div class="heatmap-row">
+                <div class="heatmap-name">Kamala I.</div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot r">M</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+              </div>
+              <div class="heatmap-row">
+                <div class="heatmap-name">Suresh N.</div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot n">—</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+                <div class="hm-cell"><div class="hm-dot g">G</div></div>
+              </div>
+            </div>
+            <div style="font-size:8px;color:#888;margin-top:8px;display:flex;gap:12px;">
+              <span><span style="display:inline-block;width:10px;height:10px;background:#22c55e;border-radius:2px;margin-right:3px;"></span>Given<!-- A --></span>
+              <span><span style="display:inline-block;width:10px;height:10px;background:#f59e0b;border-radius:2px;margin-right:3px;"></span>Partial<!-- B --></span>
+              <span><span style="display:inline-block;width:10px;height:10px;background:#ef4444;border-radius:2px;margin-right:3px;"></span>Missed<!-- C --></span>
+              <span><span style="display:inline-block;width:10px;height:10px;background:#e5e7eb;border-radius:2px;margin-right:3px;"></span>N/A</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Click any cell to see which staff member logged it and at what time. <!-- D --></span><span>15 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 17 — Admin: AI Warning Feed
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">A05 — AI Warning Feed</span>
+  </div>
+  <div class="panel admin-panel">
+    <div class="panel-text">
+      <div class="portal-badge admin">Admin Portal · Browser</div>
+      <h2>AI looks across the whole facility, not one reading at a time</h2>
+      <p>The warning feed runs every 15 minutes. It looks for things a single reading won't show — a BP creeping up over four days, or a pattern of missed doses that lines up with worsening vitals.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Escalation pattern</strong> — 3+ consecutive readings trending the same direction.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Missed-dose correlation</strong> — vitals trending bad AND doses missed this week.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Confidence level</strong> — AI shows how certain it is. Low confidence = monitor, don't act.</div></div>
+        <div class="callout"><span class="cn">D</span><div><strong>Recommended action</strong> clearly stated — admin doesn't have to interpret the data.</div></div>
+      </div>
+    </div>
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56;"></div>
+          <div class="browser-dot" style="background:#ffbd2e;"></div>
+          <div class="browser-dot" style="background:#27c93f;"></div>
+          <div class="browser-url">prakrit.ai/institution/nnh/admin/warnings</div>
+        </div>
+        <div class="browser-body">
+          <div class="ab-sidebar">
+            <div class="ab-logo">NNH <span>Admin</span></div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Overview</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Alerts</div>
+            <div class="ab-nav-item active"><div class="ab-nav-dot active"></div>Warnings</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Meds</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Briefing</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Report</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Audit</div>
+          </div>
+          <div class="ab-main">
+            <div class="ab-title">AI Warning Feed <span style="font-size:8.5px;color:#888;font-weight:400;">· Updated 2 min ago</span></div>
+            <!-- Warning A -->
+            <div style="background:#fff8f8;border:1px solid #fca5a5;border-radius:8px;padding:10px 12px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:5px;">
+                <div><span class="ui-badge critical" style="margin-right:5px;">Critical</span><span style="font-size:9px;font-weight:600;color:#b91c1c;">Rajan Menon — Escalation<!-- A --></span></div>
+                <span style="font-size:8px;background:#fee2e2;color:#b91c1c;padding:2px 6px;border-radius:8px;">Confidence: 94%<!-- C --></span>
+              </div>
+              <p style="font-size:9px;color:#555;line-height:1.5;">BP has risen 6+ mmHg each day for 4 consecutive days. This is a statistically significant escalation pattern.<!-- A --></p>
+              <p style="font-size:8.5px;color:#b91c1c;margin-top:4px;font-weight:500;">Action: Schedule physician review today.<!-- D --></p>
+            </div>
+            <!-- Warning B -->
+            <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:10px 12px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:5px;">
+                <div><span class="ui-badge watch" style="margin-right:5px;">Watch</span><span style="font-size:9px;font-weight:600;color:#92400e;">Rajan Menon — Missed-dose correlation<!-- B --></span></div>
+                <span style="font-size:8px;background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:8px;">Confidence: 78%</span>
+              </div>
+              <p style="font-size:9px;color:#555;line-height:1.5;">3 Amlodipine doses missed this week correlate with the BP rise. The pattern is consistent with medication non-adherence.</p>
+              <p style="font-size:8.5px;color:#92400e;margin-top:4px;font-weight:500;">Action: Confirm remaining doses and review with doctor.</p>
+            </div>
+            <div style="font-size:8.5px;color:#888;text-align:center;">No other warnings · Next refresh in 13 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Warnings are advisory — they suggest, they don't decide. A human must review and act.</span><span>16 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 18 — Admin: Doctor Briefing
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">A06 — Doctor Briefing</span>
+  </div>
+  <div class="panel admin-panel">
+    <div class="panel-text">
+      <div class="portal-badge admin">Admin Portal · Browser</div>
+      <h2>Briefing ready 2 hours before the doctor arrives</h2>
+      <p>The AI pulls together a briefing card for every flagged resident. The doctor walks in already knowing who needs attention and why — without the admin having to write a word.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Sorted by severity</strong> — critical residents first, then watch, then stable.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>AI summary per resident</strong> — trend narrative, key readings, medication status.</div></div>
+        <div class="callout"><span class="cn">C</span><div>Admin can <strong>add a note</strong> before the doctor arrives — context the AI wouldn't know.</div></div>
+        <div class="callout"><span class="cn">D</span><div><strong>Print or share as PDF</strong> — one click for a clean, branded handout.</div></div>
+      </div>
+    </div>
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56;"></div>
+          <div class="browser-dot" style="background:#ffbd2e;"></div>
+          <div class="browser-dot" style="background:#27c93f;"></div>
+          <div class="browser-url">prakrit.ai/institution/nnh/admin/briefing</div>
+        </div>
+        <div class="browser-body">
+          <div class="ab-sidebar">
+            <div class="ab-logo">NNH <span>Admin</span></div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Overview</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Alerts</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Warnings</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Meds</div>
+            <div class="ab-nav-item active"><div class="ab-nav-dot active"></div>Briefing</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Report</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Audit</div>
+          </div>
+          <div class="ab-main">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div class="ab-title" style="margin:0;">Doctor Briefing · 28 Aug 2026 · 3:00 PM</div>
+              <div style="background:var(--navy);color:#fff;border-radius:6px;padding:4px 10px;font-size:8.5px;font-weight:600;cursor:pointer;">🖨 Print PDF <!-- D --></div>
+            </div>
+            <!-- Briefing card A, B -->
+            <div style="background:#fff;border:1px solid #ebebeb;border-radius:8px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #dc2626;">
+              <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:5px;">
+                <div><span class="ui-badge critical" style="margin-right:5px;">Critical<!-- A --></span><span style="font-size:10px;font-weight:700;color:var(--navy);">Rajan Menon — Rm A-101</span></div>
+                <span style="font-size:8px;color:#888;">78 yrs · Hypertension</span>
+              </div>
+              <p style="font-size:9px;color:#555;line-height:1.55;">BP has risen steadily for 4 days — today 168/102, up from 155/92 on Monday. Three Amlodipine doses missed this week. Recommend medication review and possible dose adjustment.<!-- B --></p>
+              <div style="margin-top:6px;background:#f8f8f8;border-radius:5px;padding:6px 8px;">
+                <div style="font-size:8px;color:#888;margin-bottom:3px;">Admin note <!-- C --></div>
+                <div style="font-size:9px;color:#555;">Family requested callback after visit.</div>
+              </div>
+            </div>
+            <div style="background:#fff;border:1px solid #ebebeb;border-radius:8px;padding:10px 12px;border-left:3px solid #f59e0b;">
+              <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:5px;">
+                <div><span class="ui-badge watch" style="margin-right:5px;">Watch</span><span style="font-size:10px;font-weight:700;color:var(--navy);">Savitri Devi — Rm A-102</span></div>
+                <span style="font-size:8px;color:#888;">71 yrs · Diabetes</span>
+              </div>
+              <p style="font-size:9px;color:#555;line-height:1.55;">Sugar at 178 mg/dL this morning, up from 142 last week. Otherwise stable. No missed doses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Briefings are stored and timestamped — full history of every doctor visit is available in Audit Trail.</span><span>17 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 19 — Admin: Weekly Report
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">A07 — Weekly Report</span>
+  </div>
+  <div class="panel admin-panel">
+    <div class="panel-text">
+      <div class="portal-badge admin">Admin Portal · Browser</div>
+      <h2>Weekly report, ready every Monday morning</h2>
+      <p>Vitals stats, medication adherence, alerts raised, staff activity. Ready to share with management. Nobody has to compile it by hand.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>3 KPI tiles</strong> — total readings this week, overall adherence %, critical alerts.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Per-resident summary table</strong> — avg BP, avg sugar, adherence %, alerts count.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Export PDF or Excel</strong> — branded PDF for management, Excel for data analysis.</div></div>
+      </div>
+    </div>
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56;"></div>
+          <div class="browser-dot" style="background:#ffbd2e;"></div>
+          <div class="browser-dot" style="background:#27c93f;"></div>
+          <div class="browser-url">prakrit.ai/institution/nnh/admin/report</div>
+        </div>
+        <div class="browser-body">
+          <div class="ab-sidebar">
+            <div class="ab-logo">NNH <span>Admin</span></div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Overview</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Alerts</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Warnings</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Meds</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Briefing</div>
+            <div class="ab-nav-item active"><div class="ab-nav-dot active"></div>Report</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Audit</div>
+          </div>
+          <div class="ab-main">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div class="ab-title" style="margin:0;">Week of 21–28 Aug 2026</div>
+              <div style="display:flex;gap:6px;">
+                <div style="background:var(--navy);color:#fff;border-radius:5px;padding:4px 9px;font-size:8px;font-weight:600;">Export PDF<!-- C --></div>
+                <div style="background:#f0f0f0;color:#555;border-radius:5px;padding:4px 9px;font-size:8px;font-weight:600;">Export Excel</div>
+              </div>
+            </div>
+            <!-- KPI A -->
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
+              <div class="kpi-card"><div class="kv" style="font-size:16px;">35</div><div class="kl">Readings logged</div></div>
+              <div class="kpi-card"><div class="kv" style="font-size:16px;">94%</div><div class="kl">Med adherence</div></div>
+              <div class="kpi-card alert-card"><div class="kv" style="font-size:16px;">2</div><div class="kl">Critical alerts</div></div>
+            </div>
+            <!-- Table B -->
+            <div style="background:#fff;border-radius:8px;border:1px solid #ebebeb;overflow:hidden;">
+              <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;background:#f8f8f8;border-bottom:1px solid #ebebeb;">
+                <div style="padding:6px 8px;font-size:8px;font-weight:700;color:#888;">Resident</div>
+                <div style="padding:6px 4px;font-size:8px;font-weight:700;color:#888;text-align:center;">Avg BP</div>
+                <div style="padding:6px 4px;font-size:8px;font-weight:700;color:#888;text-align:center;">Avg Sugar</div>
+                <div style="padding:6px 4px;font-size:8px;font-weight:700;color:#888;text-align:center;">Adherence</div>
+                <div style="padding:6px 4px;font-size:8px;font-weight:700;color:#888;text-align:center;">Alerts</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;border-bottom:1px solid #f0f0f0;">
+                <div style="padding:6px 8px;font-size:8.5px;font-weight:600;color:var(--navy);">Rajan M.</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;color:#dc2626;">162/98</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;">115</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;color:#dc2626;">71%</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;"><span class="ui-badge critical">2</span></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;border-bottom:1px solid #f0f0f0;">
+                <div style="padding:6px 8px;font-size:8.5px;font-weight:600;color:var(--navy);">Savitri D.</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;">138/86</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;color:#92400e;">164</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;color:#22c55e;">100%</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;"><span class="ui-badge watch">1</span></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;">
+                <div style="padding:6px 8px;font-size:8.5px;font-weight:600;color:var(--navy);">Kamala I.</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;">128/80</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;">104</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;color:#22c55e;">100%</div>
+                <div style="padding:6px 4px;font-size:8.5px;text-align:center;color:#888;">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Previous week reports are stored and accessible — full history retained indefinitely.</span><span>18 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 20 — Admin: Audit Trail
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">A08 — Audit Trail</span>
+  </div>
+  <div class="panel admin-panel">
+    <div class="panel-text">
+      <div class="portal-badge admin">Admin Portal · Browser</div>
+      <h2>Every action logged — who did what and when</h2>
+      <p>The audit trail is append-only. No entry can be edited or deleted. Every vitals reading, alert action, medication confirmation, and login is recorded permanently.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Actor + role</strong> — staff name and their role for every entry.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Action type</strong> — vitals logged, alert resolved, medication confirmed, login.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Filter and search</strong> — by resident, staff member, action type, or date range.</div></div>
+        <div class="callout"><span class="cn">D</span><div><strong>Export</strong> — full log downloadable as CSV for regulatory or family requests.</div></div>
+      </div>
+    </div>
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot" style="background:#ff5f56;"></div>
+          <div class="browser-dot" style="background:#ffbd2e;"></div>
+          <div class="browser-dot" style="background:#27c93f;"></div>
+          <div class="browser-url">prakrit.ai/institution/nnh/admin/audit</div>
+        </div>
+        <div class="browser-body">
+          <div class="ab-sidebar">
+            <div class="ab-logo">NNH <span>Admin</span></div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Overview</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Alerts</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Warnings</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Meds</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Briefing</div>
+            <div class="ab-nav-item"><div class="ab-nav-dot"></div>Report</div>
+            <div class="ab-nav-item active"><div class="ab-nav-dot active"></div>Audit</div>
+          </div>
+          <div class="ab-main">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div class="ab-title" style="margin:0;">Audit Trail</div>
+              <div style="background:#f0f0f0;color:#555;border-radius:5px;padding:4px 9px;font-size:8px;font-weight:600;">Export CSV <!-- D --></div>
+            </div>
+            <!-- Filters C -->
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <div style="background:var(--navyLt);color:var(--navy);border-radius:5px;padding:3px 8px;font-size:8px;font-weight:600;">All types</div>
+              <div style="background:#f0f0f0;color:#555;border-radius:5px;padding:3px 8px;font-size:8px;">All staff</div>
+              <div style="background:#f0f0f0;color:#555;border-radius:5px;padding:3px 8px;font-size:8px;">Today</div>
+            </div>
+            <!-- Table -->
+            <div style="background:#fff;border-radius:8px;border:1px solid #ebebeb;overflow:hidden;">
+              <div style="display:grid;grid-template-columns:80px 1.2fr 1fr 80px;background:#f8f8f8;border-bottom:1px solid #ebebeb;">
+                <div style="padding:5px 8px;font-size:8px;font-weight:700;color:#888;">Time</div>
+                <div style="padding:5px 8px;font-size:8px;font-weight:700;color:#888;">Action <!-- B --></div>
+                <div style="padding:5px 8px;font-size:8px;font-weight:700;color:#888;">Actor <!-- A --></div>
+                <div style="padding:5px 8px;font-size:8px;font-weight:700;color:#888;">Resident</div>
+              </div>
+              <div style="display:grid;grid-template-columns:80px 1.2fr 1fr 80px;border-bottom:1px solid #f0f0f0;">
+                <div style="padding:5px 8px;font-size:8.5px;color:#888;font-family:var(--mono);">8:13 AM</div>
+                <div style="padding:5px 8px;font-size:8.5px;"><span class="ui-badge critical" style="font-size:7.5px;">Alert raised</span></div>
+                <div style="padding:5px 8px;font-size:8.5px;">System (AI)</div>
+                <div style="padding:5px 8px;font-size:8.5px;">Rajan M.</div>
+              </div>
+              <div style="display:grid;grid-template-columns:80px 1.2fr 1fr 80px;border-bottom:1px solid #f0f0f0;">
+                <div style="padding:5px 8px;font-size:8.5px;color:#888;font-family:var(--mono);">8:12 AM</div>
+                <div style="padding:5px 8px;font-size:8.5px;"><span class="ui-badge info" style="font-size:7.5px;">Vitals logged</span></div>
+                <div style="padding:5px 8px;font-size:8.5px;">Priya (Staff)</div>
+                <div style="padding:5px 8px;font-size:8.5px;">Rajan M.</div>
+              </div>
+              <div style="display:grid;grid-template-columns:80px 1.2fr 1fr 80px;border-bottom:1px solid #f0f0f0;">
+                <div style="padding:5px 8px;font-size:8.5px;color:#888;font-family:var(--mono);">8:30 AM</div>
+                <div style="padding:5px 8px;font-size:8.5px;"><span class="ui-badge given" style="font-size:7.5px;">Med confirmed</span></div>
+                <div style="padding:5px 8px;font-size:8.5px;">Priya (Staff)</div>
+                <div style="padding:5px 8px;font-size:8.5px;">Kamala I.</div>
+              </div>
+              <div style="display:grid;grid-template-columns:80px 1.2fr 1fr 80px;">
+                <div style="padding:5px 8px;font-size:8.5px;color:#888;font-family:var(--mono);">8:05 AM</div>
+                <div style="padding:5px 8px;font-size:8.5px;"><span class="ui-badge info" style="font-size:7.5px;">Login</span></div>
+                <div style="padding:5px 8px;font-size:8.5px;">Priya (Staff)</div>
+                <div style="padding:5px 8px;font-size:8.5px;">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Audit log is append-only at the database level — no row can be updated or deleted.</span><span>19 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 21 — Family: Today's Status
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">F01 — Today's Status</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge family">Family Portal · Mobile</div>
+      <h2>One screen. Families know how their parent is doing today.</h2>
+      <p>Read-only, plain language. Designed for someone checking in from home, not a clinician reading a chart.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Status hero</strong> — one plain-English sentence: "Papa's BP is high today. Staff have been informed."</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Today's vitals</strong> — the readings logged by staff this morning, simply displayed.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>WhatsApp alert</strong> — if a critical reading was logged, a WhatsApp message was already sent. This confirms it.</div></div>
+        <div class="callout"><span class="cn">D</span><div><strong>Recent activity</strong> — last few things logged: vitals, medications, notes from staff.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>10:30</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Ananya's Nana Nani Homes</p><h4>Rajan Menon</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area" style="gap:7px;">
+            <!-- Status hero A -->
+            <div style="background:#fee2e2;border-radius:12px;padding:12px 14px;">
+              <div style="font-size:9px;font-weight:700;color:#b91c1c;margin-bottom:4px;">TODAY'S STATUS<!-- A --></div>
+              <div style="font-size:11px;font-weight:600;color:#7f1d1d;line-height:1.45;">Papa's BP is high today. The care team has been informed and will check in again this afternoon.</div>
+            </div>
+            <!-- Vitals B -->
+            <div class="ui-card">
+              <div class="ui-card-title">Today's Vitals · 8:12 AM<!-- B --></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+                <div style="background:#fff0f0;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:8px;color:#888;">BP</div><div style="font-size:14px;font-weight:700;color:#dc2626;">168/102</div></div>
+                <div style="background:#f8f8f8;border-radius:8px;padding:8px;text-align:center;"><div style="font-size:8px;color:#888;">Sugar</div><div style="font-size:14px;font-weight:700;color:var(--navy);">118</div></div>
+              </div>
+            </div>
+            <!-- WhatsApp C -->
+            <div style="background:#e8f5e9;border-radius:10px;padding:10px 12px;display:flex;align-items:start;gap:8px;">
+              <span style="font-size:16px;">📲</span>
+              <div><div style="font-size:9.5px;font-weight:600;color:#2e7d32;">WhatsApp alert sent<!-- C --></div><div style="font-size:8.5px;color:#555;margin-top:2px;">A message was sent to you at 8:13 AM about this reading.</div></div>
+            </div>
+            <!-- Activity D -->
+            <div class="ui-card">
+              <div class="ui-card-title">Recent Activity<!-- D --></div>
+              <div class="ui-row"><p>Vitals logged by Priya</p><small>8:12 AM</small></div>
+              <div class="ui-row" style="border:none;"><p>Amlodipine — Given</p><small>8:30 AM</small></div>
+            </div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Today</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Vitals</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Report</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Family portal is read-only — families see information, they cannot edit any resident record.</span><span>20 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 22 — Family: Vitals History
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">F02 — Vitals History</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge family">Family Portal · Mobile</div>
+      <h2>30-day chart — see the trend, not just today's number</h2>
+      <p>Families can switch between BP, Sugar, and Weight. Each comes with an AI insight that explains the trend in plain terms so they're prepared for the next doctor conversation.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Tab selector</strong> — switch between BP, Sugar, and Weight with a single tap.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>30-day chart</strong> — visual trend over a month. Rising, falling, or stable — instantly readable.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>AI insight</strong> — plain language: "Blood pressure has been rising this week. It may be worth discussing with the doctor at the next visit."</div></div>
+        <div class="callout"><span class="cn">D</span><div><strong>Readings list</strong> — every reading with date, value, and whether it was flagged.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>10:32</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Rajan Menon</p><h4>Vitals History</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:7px;">
+            <!-- Tab A -->
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#f0f0f0;border-radius:8px;padding:3px;">
+              <div style="background:#fff;border-radius:6px;padding:5px;text-align:center;font-size:9px;font-weight:600;color:var(--navy);">BP<!-- A --></div>
+              <div style="padding:5px;text-align:center;font-size:9px;color:#888;">Sugar</div>
+              <div style="padding:5px;text-align:center;font-size:9px;color:#888;">Weight</div>
+            </div>
+            <!-- Chart B -->
+            <div style="background:#f8f8f8;border-radius:10px;padding:10px;">
+              <div style="font-size:8.5px;color:#888;margin-bottom:6px;">Systolic BP — Last 30 Days<!-- B --></div>
+              <svg width="100%" height="50" viewBox="0 0 230 50" preserveAspectRatio="none">
+                <line x1="0" y1="25" x2="230" y2="25" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3"/>
+                <text x="2" y="23" font-size="6" fill="#aaa">140</text>
+                <polyline points="0,38 30,36 60,33 90,30 120,27 150,23 180,17 210,12 230,10"
+                  fill="none" stroke="url(#fam-bp)" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="fam-bp" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#22c55e"/>
+                    <stop offset="60%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#ef4444"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div style="display:flex;justify-content:space-between;font-size:7px;color:#aaa;"><span>Aug 1</span><span>Aug 28</span></div>
+            </div>
+            <!-- AI insight C -->
+            <div style="background:var(--goldLt);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 10px;font-size:9px;color:#555;line-height:1.5;">
+              <span style="font-size:8px;font-weight:700;color:var(--gold);display:block;margin-bottom:2px;">INSIGHT<!-- C --></span>
+              Blood pressure has been rising steadily for the past week. It may be worth mentioning to the doctor at Papa's next visit.
+            </div>
+            <!-- Readings D -->
+            <div class="ui-card">
+              <div class="ui-card-title">Readings<!-- D --></div>
+              <div class="ui-row"><p>168/102</p><small>Today · 8:12 AM</small><span class="ui-badge critical">High</span></div>
+              <div class="ui-row"><p>162/98</p><small>Yesterday</small><span class="ui-badge critical">High</span></div>
+              <div class="ui-row" style="border:none;"><p>145/90</p><small>26 Aug</small><span class="ui-badge watch">Watch</span></div>
+            </div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Today</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Vitals</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Report</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Charts update automatically as staff log new readings — families always see the latest picture.</span><span>21 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 23 — Family: Medication Log
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">F03 — Medication Log</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge family">Family Portal · Mobile</div>
+      <h2>Families can see every dose — given, missed, or pending</h2>
+      <p>The medication log shows what's prescribed, what was given this week, and who confirmed each dose. Families can check at any time without calling the facility.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>Adherence banner</strong> — this week's overall medication compliance as a percentage.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Active medications</strong> — name, dosage, and frequency for each prescription.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Weekly log</strong> — each dose for the past 7 days: Given (green), Missed (red), or Pending (grey).</div></div>
+        <div class="callout"><span class="cn">D</span><div>Each <strong>Given</strong> entry shows which staff member confirmed it and at what time.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>10:35</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Rajan Menon</p><h4>Medications</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:7px;">
+            <!-- Adherence A -->
+            <div style="background:var(--navyLt);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+              <div><div style="font-size:9px;color:var(--navy);font-weight:600;">This Week<!-- A --></div><div style="font-size:8.5px;color:#888;margin-top:2px;">Adherence</div></div>
+              <div style="font-size:22px;font-weight:700;color:var(--navy);">71%</div>
+            </div>
+            <!-- Medications B -->
+            <div class="ui-card">
+              <div class="ui-card-title">Active Medications<!-- B --></div>
+              <div class="ui-row"><div><p>Amlodipine 5mg</p><small>Once daily · Morning</small></div></div>
+              <div class="ui-row" style="border:none;"><div><p>Metformin 500mg</p><small>Twice daily · Morning &amp; Night</small></div></div>
+            </div>
+            <!-- Weekly log C -->
+            <div class="ui-card">
+              <div class="ui-card-title">Amlodipine — This Week<!-- C --></div>
+              <div style="margin-top:6px;">
+                <div class="ui-row"><p>Thu 28 Aug</p><span class="ui-badge given">Given<!-- D --> · Priya 8:30 AM</span></div>
+                <div class="ui-row"><p>Wed 27 Aug</p><span class="ui-badge missed">Missed</span></div>
+                <div class="ui-row"><p>Tue 26 Aug</p><span class="ui-badge missed">Missed</span></div>
+                <div class="ui-row"><p>Mon 25 Aug</p><span class="ui-badge missed">Missed</span></div>
+                <div class="ui-row" style="border:none;"><p>Sun 24 Aug</p><span class="ui-badge given">Given · Anita 8:15 AM</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Today</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Vitals</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Report</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>If 3 consecutive doses are missed, the family receives a WhatsApp alert automatically — before they have to ask.</span><span>22 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 24 — Family: Activity Log
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">F04 — Activity Log</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge family">Family Portal · Mobile</div>
+      <h2>A day-by-day log of everything that happened</h2>
+      <p>The activity log is a chronological record of every event for the resident — vitals, medications, alerts, and notes — grouped by day for easy scanning.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div>Events are <strong>grouped by day</strong> — newest first, 7 days visible by default.</div></div>
+        <div class="callout"><span class="cn">B</span><div>Each entry shows the <strong>event type, time, and staff member</strong> who logged it.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Alert events</strong> are highlighted in red so they stand out immediately in the feed.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>10:38</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Rajan Menon</p><h4>Activity Log</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:6px;">
+            <!-- Day A -->
+            <div style="font-size:8px;font-weight:700;color:#888;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;">Today · 28 Aug</div>
+            <!-- Alert event C -->
+            <div style="background:#fff0f0;border-radius:8px;border:1px solid #fca5a5;padding:8px 10px;display:flex;gap:8px;align-items:start;">
+              <span style="font-size:14px;">⚠️</span>
+              <div><div style="font-size:9.5px;font-weight:600;color:#b91c1c;">Critical BP alert raised<!-- C --></div><div style="font-size:8.5px;color:#888;margin-top:2px;">8:13 AM · System</div></div>
+            </div>
+            <div class="ui-card" style="padding:8px 10px;display:flex;gap:8px;align-items:start;">
+              <span style="font-size:14px;">📊</span>
+              <div><div style="font-size:9.5px;font-weight:500;color:var(--ink);">Vitals logged: BP 168/102<!-- B --></div><div style="font-size:8.5px;color:#888;margin-top:2px;">8:12 AM · Priya</div></div>
+            </div>
+            <div class="ui-card" style="padding:8px 10px;display:flex;gap:8px;align-items:start;">
+              <span style="font-size:14px;">💊</span>
+              <div><div style="font-size:9.5px;font-weight:500;color:var(--ink);">Metformin 500mg — Given</div><div style="font-size:8.5px;color:#888;margin-top:2px;">8:30 AM · Priya</div></div>
+            </div>
+            <!-- Yesterday A -->
+            <div style="font-size:8px;font-weight:700;color:#888;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-top:4px;">Yesterday · 27 Aug</div>
+            <div class="ui-card" style="padding:8px 10px;display:flex;gap:8px;align-items:start;">
+              <span style="font-size:14px;">📊</span>
+              <div><div style="font-size:9.5px;font-weight:500;color:var(--ink);">Vitals logged: BP 162/98</div><div style="font-size:8.5px;color:#888;margin-top:2px;">8:20 AM · Anita</div></div>
+            </div>
+            <div class="ui-card" style="padding:8px 10px;display:flex;gap:8px;align-items:start;">
+              <span style="font-size:14px;">💊</span>
+              <div><div style="font-size:9.5px;font-weight:500;color:var(--ink);">Amlodipine — Missed</div><div style="font-size:8.5px;color:#dc2626;margin-top:2px;">8:25 AM · Anita</div></div>
+            </div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Today</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Vitals</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Log</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>The activity log goes back 30 days. Full history available on request from admin.</span><span>23 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 25 — Family: Monthly Report
+══════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes"/>
+    <span class="folio">F05 — Monthly Report</span>
+  </div>
+  <div class="panel">
+    <div class="panel-text">
+      <div class="portal-badge family">Family Portal · Mobile</div>
+      <h2>A full month's picture, sent without anyone having to ask</h2>
+      <p>Generated on the 1st of every month and sent via WhatsApp. Families get a readable summary of their parent's health for the month.</p>
+      <div class="callouts">
+        <div class="callout"><span class="cn">A</span><div><strong>AI health summary</strong> — one paragraph written in plain language summarising the month's trends.</div></div>
+        <div class="callout"><span class="cn">B</span><div><strong>Month-at-a-glance table</strong> — avg BP, avg sugar, adherence %, alerts raised.</div></div>
+        <div class="callout"><span class="cn">C</span><div><strong>Previous months</strong> — tap any past month to view its report.</div></div>
+        <div class="callout"><span class="cn">D</span><div><strong>Share button</strong> — forward the report to another family member or doctor via WhatsApp.</div></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status"><span>10:40</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-header-row">
+              <div><p>Rajan Menon</p><h4>Monthly Report</h4></div>
+            </div>
+          </div>
+          <div class="scroll-area white" style="padding:10px;gap:7px;">
+            <!-- AI summary A -->
+            <div style="background:var(--goldLt);border-radius:10px;padding:10px 12px;">
+              <div style="font-size:8.5px;font-weight:700;color:var(--gold);margin-bottom:5px;">AUGUST 2026 — AI SUMMARY<!-- A --></div>
+              <div style="font-size:9.5px;color:#555;line-height:1.55;">Papa's blood pressure has been rising this month, particularly in the last week. Medication adherence dipped to 71% — three Amlodipine doses were missed. Overall condition is stable but the BP trend warrants a doctor review in September.</div>
+            </div>
+            <!-- Month table B -->
+            <div class="ui-card">
+              <div class="ui-card-title">August at a Glance<!-- B --></div>
+              <div class="ui-row"><p>Avg BP (systolic)</p><span style="font-size:10px;font-weight:600;color:#dc2626;">154 mmHg</span></div>
+              <div class="ui-row"><p>Avg Blood Sugar</p><span style="font-size:10px;font-weight:600;color:var(--navy);">116 mg/dL</span></div>
+              <div class="ui-row"><p>Medication adherence</p><span style="font-size:10px;font-weight:600;color:#dc2626;">71%</span></div>
+              <div class="ui-row" style="border:none;"><p>Alerts raised</p><span class="ui-badge critical">2</span></div>
+            </div>
+            <!-- Previous months C -->
+            <div class="ui-card">
+              <div class="ui-card-title">Previous Reports<!-- C --></div>
+              <div class="ui-row"><p>July 2026</p><span style="font-size:9px;color:var(--navy);">View →</span></div>
+              <div class="ui-row" style="border:none;"><p>June 2026</p><span style="font-size:9px;color:var(--navy);">View →</span></div>
+            </div>
+            <!-- Share D -->
+            <div class="ui-btn gold" style="display:flex;align-items:center;justify-content:center;gap:6px;">📤 Share Report<!-- D --></div>
+          </div>
+          <div class="app-nav">
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Today</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Vitals</div>
+            <div class="app-nav-item"><div class="app-nav-dot"></div>Meds</div>
+            <div class="app-nav-item active"><div class="app-nav-dot"></div>Report</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Monthly reports are also delivered via WhatsApp automatically on the 1st of each month.</span><span>24 / 25</span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 26 — Closing
+══════════════════════════════════════════════ -->
+<section class="slide closing">
+  <div class="masthead">
+    <img class="brand-logo" src="https://nanananihomes.in/wp-content/uploads/2025/09/NNH_logo_Color-03-1-scaled.png" alt="Ananya's Nana Nani Homes" style="filter:brightness(0) invert(1);opacity:.8;"/>
+    <span class="folio" style="color:rgba(255,255,255,.35);">Powered by Prakrit AI</span>
+  </div>
+  <div class="cover-body">
+    <div class="eyebrow" style="color:var(--gold);">Ready to run a pilot?</div>
+    <h1 style="font-size:3.5rem;">Residents tracked.<br/>Families in the loop.<br/>No one waiting for a phone call.</h1>
+    <div class="rule-mark"></div>
+    <p>Prakrit AI for Ananya's Nana Nani Homes — live in under one week from first contact. 30-day pilot, zero cost.</p>
+    <div class="portal-pills" style="margin-top:1.8rem;">
+      <span class="pill" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6);">Staff Portal</span>
+      <span class="pill" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6);">Admin Portal</span>
+      <span class="pill" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6);">Family Portal</span>
+    </div>
+  </div>
+  <div class="footnote" style="color:rgba(255,255,255,.3);border-color:rgba(255,255,255,.1);">
+    <span>prakrit.ai &nbsp;·&nbsp; pratikgade@perfectskills.in</span>
+    <span>25 / 25</span>
+  </div>
+</section>
+
+</div><!-- .deck -->
+
+<!-- Nav -->
+<div class="nav">
+  <button onclick="go(-1)">←</button>
+  <button onclick="go(1)">→</button>
+</div>
+<div class="slide-counter" id="counter"></div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let cur = 0;
+function show(n){
+  slides[cur].classList.remove('active');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+}
+function go(d){ show(cur + d); }
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight') go(1);
+  if(e.key === 'ArrowLeft') go(-1);
+});
+show(0);
+</script>
+</body>
+</html>
