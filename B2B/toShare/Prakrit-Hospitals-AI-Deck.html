@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit for Hospitals — AI Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── DESIGN TOKENS ─────────────────────────────────────────────────────── */
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-200:#a8dccb; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-500:#d97445; --terra-700:#b83f1c; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --sand-2:#efece5; --ink:#1a1714; --charcoal:#2e2a25; --muted:#6b655c; --line:#e3ded4; --white:#fff;
+    --good:#2a7a4b; --good-50:#e8f5ee; --warn:#b87c0a; --warn-50:#fef6e0; --bad:#b82a2a;
+    --ai:#4f46e5; --ai-50:#eef2ff; --ai-100:#e0e7ff;
+  }
+
+  /* ── RESET + BASE ──────────────────────────────────────────────────────── */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--charcoal); background:#e7e3da;
+    -webkit-font-smoothing:antialiased; letter-spacing:-.005em;
+  }
+
+  /* ── DECK + SLIDE ──────────────────────────────────────────────────────── */
+  .deck { height:900.00px; overflow:hidden; }
+  .slide {
+    display:none; height:900.00px; width:1600.00px; padding:54.00px 112.00px;
+    flex-direction:column; justify-content:center; position:relative;
+    background:var(--white); overflow:hidden;
+  }
+  .slide.active { display:flex; }
+  .slide.sand   { background:var(--sand); }
+  .hero {
+    background:
+      radial-gradient(120% 80% at 78% 18%, var(--green-50) 0%, rgba(237,248,243,0) 55%),
+      radial-gradient(90% 70% at 12% 92%, var(--terra-50) 0%, rgba(253,244,239,0) 50%),
+      var(--white);
+  }
+
+  /* ── TYPOGRAPHY ────────────────────────────────────────────────────────── */
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:700;
+    color:var(--terra); margin-bottom:1.1rem;
+  }
+  h1 { font-size:60.80px; line-height:1.04; font-weight:800; color:var(--green-800); letter-spacing:-.03em; }
+  h2 { font-size:40.00px; line-height:1.08; font-weight:800; color:var(--green-800); letter-spacing:-.02em; margin-bottom:1.4rem; }
+  h3 { font-size:17.60px; font-weight:700; color:var(--green-700); letter-spacing:-.01em; }
+  p  { font-size:16.00px; line-height:1.6; color:var(--charcoal); max-width:62ch; }
+  p.lead { font-size:21.60px; line-height:1.5; color:var(--muted); max-width:54ch; }
+  .hero h1 { font-size:67.20px; }
+  .hero .tag { font-size:20.80px; color:var(--muted); margin-top:1.4rem; max-width:50ch; line-height:1.45; }
+  .muted  { color:var(--muted); }
+  .accent { color:var(--terra); }
+  .grn    { color:var(--green-700); }
+
+  /* ── LAYOUT HELPERS ────────────────────────────────────────────────────── */
+  .cols   { display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center; }
+  .cols-top { align-items:start; }
+  .cols-2 { display:grid; grid-template-columns:1fr 1fr;          gap:1.3rem; margin-top:.4rem; }
+  .cols-3 { display:grid; grid-template-columns:repeat(3,1fr);    gap:1.3rem; margin-top:.4rem; }
+  .cols-4 { display:grid; grid-template-columns:repeat(4,1fr);    gap:1.2rem; margin-top:.4rem; }
+
+  /* ── CARDS ─────────────────────────────────────────────────────────────── */
+  .card {
+    background:var(--white); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.45rem;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .slide.sand .card { background:#fff; }
+  .card .ico { width:44px;height:44px;border-radius:11px;background:var(--green-50);color:var(--green-700);display:grid;place-items:center;font-size:1.35rem;margin-bottom:.85rem; }
+  .card h3 { margin-bottom:.4rem; }
+  .card p  { font-size:1.02rem; color:var(--muted); line-height:1.5; }
+
+  /* ── AI COMPONENTS ──────────────────────────────────────────────────────── */
+  .ai-pill { display:inline-flex; align-items:center; gap:.35rem; background:var(--ai-50); color:var(--ai); border:1px solid var(--ai-100); border-radius:999px; padding:.2rem .7rem; font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; vertical-align:middle; margin-left:.5rem; }
+  .ai-pill::before { content:"✦ "; font-size:.6rem; }
+  .card.ai-card { border-color:var(--ai-100); }
+  .card.ai-card .ico { background:var(--ai-50); color:var(--ai); }
+  .ews-badge { display:inline-flex; align-items:center; gap:.4rem; border-radius:999px; padding:.3rem .9rem; font-size:.85rem; font-weight:700; }
+  .ews-stable   { background:var(--good-50); color:var(--good); }
+  .ews-watch    { background:var(--warn-50); color:var(--warn); }
+  .ews-critical { background:#fef2f2; color:var(--bad); }
+
+  /* ── PILLS / BADGES ────────────────────────────────────────────────────── */
+  .pill    { display:inline-flex; align-items:center; gap:.5rem; background:var(--green-50); color:var(--green-700); border:1px solid var(--green-100); border-radius:999px; padding:.4rem 1rem; font-size:.95rem; font-weight:600; }
+  .pill-sm { font-size:.74rem; padding:.22rem .65rem; }
+  .badge-row { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.6rem; }
+
+  /* ── STEPS ─────────────────────────────────────────────────────────────── */
+  .step { display:flex; gap:1.1rem; align-items:flex-start; margin-bottom:1.25rem; }
+  .step .num { flex:none; width:46px;height:46px;border-radius:12px; background:var(--green-800); color:#fff; display:grid; place-items:center; font-weight:800; font-size:1.2rem; }
+  .step h3 { margin-bottom:.15rem; }
+  .step p  { font-size:1.08rem; color:var(--muted); }
+
+  /* ── LISTS ─────────────────────────────────────────────────────────────── */
+  ul.feat { list-style:none; margin-top:.4rem; }
+  ul.feat li { font-size:1.02rem; padding:.45rem 0 .45rem 2rem; position:relative; color:var(--charcoal); }
+  ul.feat li::before { content:"✓"; position:absolute; left:0; color:var(--green-400); font-weight:800; }
+
+  /* ── STATS ─────────────────────────────────────────────────────────────── */
+  .stat { background:#fff; border:1px solid var(--line); border-radius:18px; padding:1.6rem 1.5rem; }
+  .stat .big  { font-size:3.4rem; font-weight:900; color:var(--green-800); line-height:1; letter-spacing:-.04em; }
+  .stat .big .unit { font-size:1.6rem; font-weight:800; color:var(--terra); }
+  .stat .lbl  { margin-top:.6rem; font-size:1rem; color:var(--muted); line-height:1.4; }
+  .stat.feature { background:var(--green-800); border-color:var(--green-800); }
+  .stat.feature .big, .stat.feature .lbl { color:#fff; }
+  .stat.feature .big .unit { color:var(--terra-100); }
+
+  /* ── CALLOUT ────────────────────────────────────────────────────────────── */
+  .callout { border-left:4px solid var(--terra); background:var(--terra-50); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem; }
+  .callout p { font-size:1.05rem; color:var(--green-800); font-weight:600; line-height:1.55; margin:0; max-width:none; }
+
+  /* ── GAP ANALYSIS CARDS ────────────────────────────────────────────────── */
+  .gap-card  { display:flex; gap:1rem; align-items:flex-start; padding:1rem 1.1rem; background:#fff; border:1px solid var(--line); border-radius:14px; }
+  .gap-n     { flex:none; width:36px; height:36px; border-radius:50%; background:var(--green-800); color:#fff; font-weight:800; font-size:1rem; display:grid; place-items:center; }
+  .gap-title { font-size:1.02rem; font-weight:700; color:var(--green-800); margin-bottom:.25rem; }
+  .gap-desc  { font-size:.9rem; color:var(--muted); line-height:1.45; }
+
+  /* ── CHROME ─────────────────────────────────────────────────────────────── */
+  .footnote { position:absolute; bottom:28.80px; left:112.00px; right:112.00px; font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; }
+  .progress  { position:fixed; top:0; left:0; height:3px; background:var(--green-700); z-index:60; transition:width .25s ease; }
+  .counter   { position:fixed; bottom:20px; left:24px; color:var(--muted); font-size:.82rem; z-index:50; font-family:"DM Mono",monospace; }
+  .nav       { position:fixed; bottom:16px; right:22px; display:flex; gap:8px; z-index:50; }
+  .nav button { background:#fff; border:1px solid var(--line); color:var(--green-800); border-radius:9px; width:40px;height:40px; font-size:1.2rem; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .nav button:hover { background:var(--green-50); }
+
+  /* ── LOGO LOCKUP ─────────────────────────────────────────────────────────── */
+  .logo { display:inline-flex; align-items:center; gap:.55rem; font-weight:800; font-size:1.25rem; color:var(--green-800); }
+
+  /* ── INLINE GRIDS ───────────────────────────────────────────────────────── */
+  .inline-grid-2 { display:grid; grid-template-columns:1fr 1fr; }
+  .inline-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; }
+  
+  
+
+  /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+  
+
+  
+
+  
+
+  
+
+  /* ── FIXED-SIZE LAYOUT (print-safe): every slide is a 1600x900px box, independent of viewport or paper ── */
+  html,body { height:auto; }
+  body { background:#e7e3da; }
+  @media screen { body { zoom:var(--fit,1); } }
+  .deck { height:auto; overflow:visible; display:flex; flex-direction:column; align-items:center; gap:24px; padding:24px 0; }
+  .slide { display:flex !important; width:1600px; height:900px; flex:none; overflow:hidden; }
+  @page { size:1600px 900px; margin:0; }
+  @media print {
+    html,body { background:#fff; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; animation:none !important; transition:none !important; }
+    .deck { display:block; padding:0; gap:0; }
+    .slide { break-after:page; page-break-after:always; break-inside:avoid; page-break-inside:avoid; }
+    .slide:last-child { break-after:auto; page-break-after:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- 1. COVER -->
+  <section class="slide hero active">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">Prakrit for Hospitals · AI Edition</div>
+      <h1>AI-powered ward care.<br/><span style="color:var(--terra)">Earlier alerts.</span></h1>
+      <p class="tag">The platform tracks vitals, scores each reading for deterioration risk, and sends the doctor an AI-written alert. Ward staff enter the data; the system handles what happens next.</p>
+      <div class="badge-row">
+        <span class="pill">Built for hospital inpatient care</span>
+        <span class="pill" style="background:var(--ai-50);color:var(--ai);border-color:var(--ai-100);">✦ AI-powered</span>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit.ai</span><span>For Hospitals · AI Edition</span></div>
+  </section>
+
+  <!-- 2. THE PROBLEM -->
+  <section class="slide sand">
+    <div class="eyebrow">What breaks today</div>
+    <h2>Vitals are recorded. Patterns go unnoticed. Alerts arrive late.</h2>
+    <div style="display:flex; flex-direction:column; gap:.9rem; margin-top:.2rem;">
+      <div class="gap-card">
+        <div class="gap-n">01</div>
+        <div>
+          <div class="gap-title">A single reading never shows a trend</div>
+          <div class="gap-desc">A nurse records BP at 148/92. Normal for this patient? Or the third day of a rising pattern? Paper charts cannot answer that question at the bedside.</div>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-n">02</div>
+        <div>
+          <div class="gap-title">The doctor hears about it after the window closes</div>
+          <div class="gap-desc">A nurse flags a concern at the end of rounds. By the time the doctor responds, an hour has passed and the clinical picture has changed.</div>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-n">03</div>
+        <div>
+          <div class="gap-title">Families wait outside, uninformed</div>
+          <div class="gap-desc">Family members call the nursing station repeatedly, or wait in the corridor hoping someone will update them. There is no way to find out what happened between visits.</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:1.1rem;">
+      <p>AI changes when the alert fires. Instead of waiting for the nurse to call, the doctor is notified as soon as the reading is saved.</p>
+    </div>
+    <div class="footnote"><span>The problem is not care. The problem is timing.</span><span>02</span></div>
+  </section>
+
+  <!-- 3. THREE PORTALS + AI LAYER -->
+  <section class="slide">
+    <div class="eyebrow">Three portals. One AI layer.</div>
+    <h2>Each portal scoped to a role, with AI running across all three.</h2>
+    <div class="cols cols-top">
+      <div>
+        <p>Staff enter vitals once. AI scores the reading immediately. If the score crosses a threshold, an alert with a clinical narrative goes to the doctor directly.</p>
+        <div class="callout" style="margin-top:1.2rem;">
+          <p>AI does not replace clinical judgment. It gets the right information to the doctor before they have to ask for it.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="card ai-card">
+          <div class="ico">N</div>
+          <h3>Ward Staff</h3>
+          <p>Mobile-first. Vitals in under 60 seconds. AI scores each reading on save. When a critical threshold is crossed, the alert goes to the doctor directly.</p>
+          <span class="ai-pill">AI Scoring</span>
+        </div>
+        <div class="card ai-card">
+          <div class="ico">D</div>
+          <h3>Doctor / Admin</h3>
+          <p>Live status board sorted by risk. Deterioration alerts include an AI-written clinical narrative. One click generates a pre-round briefing per patient.</p>
+          <span class="ai-pill">AI Briefing</span>
+        </div>
+        <div class="card">
+          <div class="ico">F</div>
+          <h3>Patient &amp; Family</h3>
+          <p>Read-only access. Today's vitals, medication status and any open alerts. 48-hour history. Discharge summary when ready.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Staff enter vitals. AI scores. Doctor gets the alert. Family can check.</span><span>03</span></div>
+  </section>
+
+  <!-- 4. EARLY WARNING SCORE -->
+  <section class="slide sand">
+    <div class="eyebrow">AI | Early Warning Score</div>
+    <h2>AI turns a reading into a risk classification in under a second.</h2>
+    <div class="cols cols-top" style="margin-top:.3rem;">
+      <div>
+        <p>After each vitals save, the system computes an Early Warning Score using BP, SpO2, pulse rate and temperature. The score maps to one of three states:</p>
+        <div style="display:flex; flex-direction:column; gap:.75rem; margin-top:1.2rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="ews-badge ews-stable">● Stable</span>
+            <span style="font-size:.95rem; color:var(--muted);">All readings within range, score below threshold</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="ews-badge ews-watch">● Watch</span>
+            <span style="font-size:.95rem; color:var(--muted);">One reading out of range or a mild rising trend</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span class="ews-badge ews-critical">● Critical</span>
+            <span style="font-size:.95rem; color:var(--muted);">Threshold crossed or three-reading trend detected</span>
+          </div>
+        </div>
+        <p style="margin-top:1.2rem;">Patients on the ward list are sorted by score, Critical at the top. Staff see who to visit first before they take a step.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="stat feature">
+          <div class="big">&lt; 1s</div>
+          <div class="lbl">to compute Early Warning Score after vitals are saved</div>
+        </div>
+        <div class="stat">
+          <div class="big">3</div>
+          <div class="lbl">readings in a rising trend trigger a Critical alert automatically</div>
+        </div>
+        <div class="callout">
+          <p>The score recalculates after each vitals save. A patient who was Stable at 8 AM can be Watch by 10 AM, and the doctor sees it before rounds.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>AI EWS | Stable · Watch · Critical</span><span>04</span></div>
+  </section>
+
+  <!-- 5. WARD STAFF WORKFLOW -->
+  <section class="slide">
+    <div class="eyebrow">Ward Staff Portal</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.5rem;">The round runs in sequence. AI alerts fire automatically.</h2>
+    <p class="lead" style="font-size:1.05rem; margin-bottom:1rem;">Works on any phone, in any ward. AI scores each reading the moment it is saved.</p>
+    <div class="inline-grid-2" style="gap:1rem;">
+      <div>
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Open the ward list</h3>
+            <p>Patients sorted by Early Warning Score — Critical at the top. Staff see who to visit first before they take a step.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Enter vitals for each patient</h3>
+            <p>Large touch targets for BP, SpO2, pulse, temperature and blood sugar. Save with one tap. AI scores the reading immediately.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>AI alert fires automatically <span class="ai-pill">AI Alert</span></h3>
+            <p>If a reading crosses a threshold or a trend is detected, a critical alert with an AI-written narrative goes to the doctor directly.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>Confirm medications and generate handover</h3>
+            <p>Mark each dose as Given or Missed. AI writes the shift handover note before the next team arrives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:.5rem;">
+      <p>Vitals, AI scoring, meds and handover are all done on the same phone the nurse already carries.</p>
+    </div>
+    <div class="footnote"><span>Ward Staff Portal | AI fires the alert. Nurse completes the round.</span><span>05</span></div>
+  </section>
+
+  <!-- 6. AI DETERIORATION ALERTS -->
+  <section class="slide sand">
+    <div class="eyebrow">AI | Clinical Narrative</div>
+    <h2>AI catches the pattern and writes the doctor's brief before the nurse finishes the round.</h2>
+    <div class="cols cols-top" style="margin-top:.3rem;">
+      <div>
+        <p>When a Critical alert fires, the doctor receives more than a number. The AI-generated clinical narrative includes:</p>
+        <ul class="feat" style="margin-top:.8rem;">
+          <li>The reading that triggered the alert and how it compares to the patient's recent baseline</li>
+          <li>The trend across the prior three readings (rising, falling or stable before the break)</li>
+          <li>Medications that were missed in the relevant window</li>
+          <li>A plain-English summary the doctor can read and respond to in under a minute</li>
+        </ul>
+        <div class="callout" style="margin-top:1rem;">
+          <p>The doctor reads the narrative on their phone and decides whether to respond immediately or review at rounds. The decision is based on data, not instinct.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="stat feature">
+          <div class="big">0</div>
+          <div class="lbl">phone calls. The alert reaches the doctor directly.</div>
+        </div>
+        <div class="stat">
+          <div class="big">24/7</div>
+          <div class="lbl">continuous monitoring. AI runs after each vitals save, around the clock.</div>
+        </div>
+        <div class="card ai-card" style="margin-top:.2rem;">
+          <div class="ico">✦</div>
+          <h3>Alert levels</h3>
+          <p>Critical alerts demand immediate review. Watch alerts are queued for the pre-round briefing. Both arrive with the full clinical context.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>AI writes the brief. Doctor reads. Acts.</span><span>06</span></div>
+  </section>
+
+  <!-- 7. DOCTOR PORTAL + AI BRIEFING -->
+  <section class="slide">
+    <div class="eyebrow">Doctor / Admin Portal | AI-enhanced</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.35rem;">The briefing is written before the doctor walks in.</h2>
+    <p class="lead" style="font-size:1.05rem; margin-bottom:.4rem;">AI generates a patient summary card per patient before rounds.</p>
+    <div class="cols-3" style="margin-top:.3rem;">
+      <div class="card ai-card">
+        <div class="ico">📊</div>
+        <h3>Patient status board <span class="ai-pill">AI Ranked</span></h3>
+        <p>Live ward view sorted by EWS. Updated as nurses complete rounds; AI re-ranks after each save.</p>
+      </div>
+      <div class="card ai-card">
+        <div class="ico">📋</div>
+        <h3>Pre-round briefing <span class="ai-pill">AI Written</span></h3>
+        <p>One click generates a patient summary covering recent vitals, EWS trend, alerts raised, missed medications and nursing notes. AI writes the draft; the doctor reviews.</p>
+      </div>
+      <div class="card ai-card">
+        <div class="ico">🔔</div>
+        <h3>Deterioration alerts <span class="ai-pill">AI Narrative</span></h3>
+        <p>Critical and watch-level alerts, each with an AI clinical narrative, separated by severity. The doctor can see what needs attention right now versus what can wait for rounds.</p>
+      </div>
+      <div class="card ai-card">
+        <div class="ico">🗓</div>
+        <h3>Medication heatmap <span class="ai-pill">AI Sorted</span></h3>
+        <p>7-day grid per patient. AI sorts by lowest adherence automatically. Green = all confirmed. Amber = partial. Red = repeated misses.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📈</div>
+        <h3>Department reports</h3>
+        <p>Generate on demand per ward — vitals coverage rate, adherence percentage, open alerts, active staff. Download as Excel.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔒</div>
+        <h3>Audit log</h3>
+        <p>Every action is timestamped: who entered what, when. Append-only, as required for most compliance audits and medicolegal documentation.</p>
+      </div>
+    </div>
+    <div class="footnote"><span>By the time the doctor opens the app, the data is there.</span><span>07</span></div>
+  </section>
+
+  <!-- 8. PATIENT & FAMILY PORTAL -->
+  <section class="slide sand">
+    <div class="eyebrow">Patient &amp; Family Portal</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.5rem;">Your family member's status, visible without asking.</h2>
+    <div class="cols cols-top" style="margin-top:.3rem;">
+      <div>
+        <p class="lead" style="font-size:1.25rem;">As nurses complete each round, the family portal updates. Family members stop calling the nursing station and stop waiting in the corridor for news.</p>
+        <p class="muted" style="margin-top:1.2rem; font-size:1rem;">Access is granted by the hospital. The family member signs in using the mobile number registered at admission. They see only their relative's data.</p>
+      </div>
+      <div class="cols-2" style="margin-top:0; align-self:start;">
+        <div class="card">
+          <div class="ico">📅</div>
+          <h3>Today's summary</h3>
+          <p>Today's vitals (if entered), medication status (all given, some missed, or pending), and any open alerts for their relative.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📉</div>
+          <h3>48-hour history</h3>
+          <p>BP, SpO2, pulse, temperature and blood sugar across the last two days. Readings above threshold are highlighted.</p>
+        </div>
+        <div class="card">
+          <div class="ico">💊</div>
+          <h3>Medication log</h3>
+          <p>Every medication prescribed, with today's given or missed status and the name of the nurse who confirmed it.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📄</div>
+          <h3>Discharge summary</h3>
+          <p>When the patient is discharged, a structured summary of the stay is available through the same portal.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Family sees what the care team already knows.</span><span>08</span></div>
+  </section>
+
+  <!-- 9. GETTING STARTED -->
+  <section class="slide">
+    <div class="eyebrow">Getting started</div>
+    <h2>Live in one ward within two weeks — AI active from day one.</h2>
+    <div class="cols cols-top" style="margin-top:.3rem;">
+      <div>
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Ward configuration &amp; AI calibration</h3>
+            <p>We map your ward structure and calibrate AI alert thresholds to your patient population baseline. Takes two to three days.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Staff onboarding</h3>
+            <p>Ward nurses and the attending doctor complete a one-hour walkthrough. AI alerts are reviewed in a live session so staff know what to expect. Three to five days.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>Go-live</h3>
+            <p>The portal goes live with AI active. We monitor alert thresholds, tune for false-positive rate and support through the first full week.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="cols-2" style="margin-top:0;">
+          <div class="stat">
+            <div class="big">2<span class="unit">wk</span></div>
+            <div class="lbl">from sign-off to a live, AI-active ward pilot</div>
+          </div>
+          <div class="stat">
+            <div class="big">1<span class="unit">hr</span></div>
+            <div class="lbl">typical staff onboarding including AI alert walkthrough</div>
+          </div>
+        </div>
+        <div class="callout">
+          <p>AI thresholds are tuned to your patient population in the first two weeks. The goal is alerts that mean something, not a flood of false positives.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Typical pilot go-live: 2 weeks</span><span>Ward config · AI calibration · Staff onboarding · Go-live</span></div>
+  </section>
+
+  <!-- 10. CLOSING -->
+  <section class="slide hero">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">The next step</div>
+      <h1>Pilot in one ward<br/><span style="color:var(--terra)">in two weeks.</span></h1>
+      <p class="tag">See the platform in use with real patients before committing to a full deployment. We calibrate the alerts, train your staff and set up family access — all in the first week.</p>
+      <div style="background:var(--green-800); border-radius:16px; padding:1.2rem 1.6rem; margin-top:1.5rem; display:inline-flex; align-items:center; gap:1.5rem;">
+        <span style="color:var(--terra-100); font-size:1.05rem; font-weight:600;">Contact Prakrit.ai to schedule a demo</span>
+      </div>
+      <div class="badge-row">
+        <span class="pill" style="background:var(--ai-50);color:var(--ai);border-color:var(--ai-100);">✦ AI-powered ward care</span>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit.ai</span><span>For Hospitals · AI Edition</span></div>
+  </section>
+
+</div>
+
+<script>
+  // Screen only: scale the slide column to fit the window (CSS applies it under @media screen only).
+  const fit = () => document.documentElement.style.setProperty('--fit', Math.min(1, (window.innerWidth - 8) / 1600));
+  window.addEventListener('resize', fit); fit();
+</script>
+
+</body>
+</html>

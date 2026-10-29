@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit for Hospitals — Regular vs AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-200:#a8dccb; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-500:#d97445; --terra-700:#b83f1c; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --sand-2:#efece5; --ink:#1a1714; --charcoal:#2e2a25; --muted:#6b655c; --line:#e3ded4; --white:#fff;
+    --good:#2a7a4b; --good-50:#e8f5ee; --warn:#b87c0a; --warn-50:#fef6e0; --bad:#b82a2a;
+    --ai:#4f46e5; --ai-50:#eef2ff; --ai-100:#e0e7ff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { min-height:100%; }
+  body {
+    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--charcoal); background:var(--sand);
+    -webkit-font-smoothing:antialiased; letter-spacing:-.005em;
+  }
+
+  .page { max-width:900px; margin:0 auto; padding:3rem 2rem 5rem; }
+
+  .section { margin-top:3rem; }
+
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.18em; font-size:.75rem; font-weight:700;
+    color:var(--terra); margin-bottom:.9rem;
+  }
+
+  h1 { font-size:2.4rem; font-weight:800; color:var(--green-800); line-height:1.1; letter-spacing:-.025em; margin-bottom:.75rem; }
+  h2 { font-size:1.6rem; font-weight:800; color:var(--green-800); letter-spacing:-.02em; margin-bottom:.75rem; }
+  h3 { font-size:1.05rem; font-weight:700; color:var(--green-700); margin-bottom:.5rem; }
+  p  { font-size:1.05rem; line-height:1.6; color:var(--charcoal); max-width:68ch; }
+  p.sub { color:var(--muted); margin-bottom:1.2rem; }
+
+  .badge-row { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.2rem; }
+  .pill { display:inline-flex; align-items:center; gap:.5rem; background:var(--green-50); color:var(--green-700); border:1px solid var(--green-100); border-radius:999px; padding:.4rem 1rem; font-size:.9rem; font-weight:600; }
+  .pill.ai { background:var(--ai-50); color:var(--ai); border-color:var(--ai-100); }
+
+  .cols-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:1.2rem; }
+  .cols-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1.2rem; }
+
+  .card {
+    background:var(--white); border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.3rem;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .card .ico { width:40px; height:40px; border-radius:10px; background:var(--green-50); color:var(--green-700); display:grid; place-items:center; font-size:1.2rem; font-weight:700; margin-bottom:.75rem; }
+
+  ul.feat { list-style:none; margin-top:.5rem; }
+  ul.feat li { font-size:.97rem; padding:.3rem 0 .3rem 1.8rem; position:relative; color:var(--charcoal); line-height:1.45; }
+  ul.feat li::before { content:"✓"; position:absolute; left:0; color:var(--green-400); font-weight:800; }
+
+  .callout { border-left:4px solid var(--terra); background:var(--terra-50); border-radius:0 14px 14px 0; padding:1rem 1.2rem; margin-top:1.2rem; }
+  .callout p { font-size:1rem; color:var(--green-800); font-weight:600; line-height:1.55; margin:0; max-width:none; }
+
+  /* ── TABLE ── */
+  table { width:100%; border-collapse:collapse; margin-top:1.2rem; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  thead th { background:var(--green-800); color:#fff; padding:.75rem 1rem; text-align:left; font-size:.88rem; font-weight:700; letter-spacing:.01em; }
+  thead th:first-child { border-radius:12px 0 0 0; }
+  thead th:last-child  { border-radius:0 12px 0 0; }
+  tbody td { padding:.65rem 1rem; font-size:.93rem; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.45; }
+  tbody tr:nth-child(odd)  td { background:#fff; }
+  tbody tr:nth-child(even) td { background:var(--sand); }
+  tbody tr:last-child td { border-bottom:none; }
+  .yes { color:var(--good); font-weight:700; }
+  .no  { color:var(--muted); }
+  .ai-feature { color:var(--ai); font-weight:600; }
+  .feat-label { font-weight:600; color:var(--green-800); }
+
+  /* ── ONBOARDING CARDS ── */
+  .card.regular { border-left:4px solid var(--green-700); }
+  .card.ai-card { border-left:4px solid var(--ai); }
+  .card.ai-card h3 { color:var(--ai); }
+
+  /* ── FOOTER ── */
+  .footer { margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.8rem; color:var(--muted); font-family:"DM Mono",monospace; }
+
+  @media (max-width:640px) {
+    .cols-3 { grid-template-columns:1fr; }
+    .cols-2 { grid-template-columns:1fr; }
+    h1 { font-size:1.8rem; }
+    table { font-size:.82rem; }
+    td, th { padding:.55rem .7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div>
+    <div class="eyebrow">Prakrit for Hospitals</div>
+    <h1>What's included: Regular vs AI</h1>
+    <p class="sub">Both builds include all three portals. The AI build adds Early Warning Scoring after every vitals save. When a score crosses the threshold, the alert goes to the attending doctor directly.</p>
+    <div class="badge-row">
+      <span class="pill">Regular</span>
+      <span class="pill ai">✦ AI</span>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="section">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:44%">Feature</th>
+          <th style="width:24%">Regular</th>
+          <th style="width:32%">AI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="feat-label">Ward Staff portal (all modules)</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Doctor / Admin portal (all modules)</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Patient &amp; Family portal</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Vitals entry (BP, SpO2, pulse, temp, sugar)</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Medication confirmation per shift</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Patient status board (Stable / Watch / Critical)</td>
+          <td>Manual review</td>
+          <td class="ai-feature">AI-scored and auto-updated</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Patient list sorting</td>
+          <td>By ward / bed number</td>
+          <td class="ai-feature">By Early Warning Score, highest risk first</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Early Warning Score computation</td>
+          <td class="no">—</td>
+          <td class="ai-feature">✓ After every vitals save, under 1 second</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Three-reading trend detection</td>
+          <td class="no">—</td>
+          <td class="ai-feature">✓ Rising trends trigger Critical alert</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Deterioration alert to attending doctor</td>
+          <td>Nurse calls manually</td>
+          <td class="ai-feature">Fires automatically; nurse does not need to call</td>
+        </tr>
+        <tr>
+          <td class="feat-label">AI clinical narrative with alert</td>
+          <td class="no">—</td>
+          <td class="ai-feature">✓ Trigger reading, trend, missed meds</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Shift handover note</td>
+          <td>Manual draft by nurse</td>
+          <td class="ai-feature">AI writes the note; nurse reviews before sharing</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Pre-round briefing card</td>
+          <td>Available on click</td>
+          <td class="ai-feature">AI-written; includes EWS trend and missed meds</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Medication adherence heatmap</td>
+          <td>Sorted by bed / location</td>
+          <td class="ai-feature">AI sorts by lowest adherence automatically</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Department reports</td>
+          <td class="yes">✓ On demand</td>
+          <td class="yes">✓ On demand</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Audit log</td>
+          <td class="yes">✓ Append-only</td>
+          <td class="yes">✓ Append-only</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Family portal</td>
+          <td class="yes">✓ Read-only</td>
+          <td class="yes">✓ Read-only</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Discharge summary</td>
+          <td class="yes">✓</td>
+          <td class="yes">✓</td>
+        </tr>
+        <tr>
+          <td class="feat-label">Alert threshold calibration</td>
+          <td class="no">N/A</td>
+          <td class="ai-feature">Tuned to ward patient population in first 2 weeks</td>
+        </tr>
+        <tr>
+          <td class="feat-label">24/7 continuous monitoring</td>
+          <td class="no">—</td>
+          <td class="ai-feature">✓ Runs after every save, day and night</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+</div>
+</body>
+</html>

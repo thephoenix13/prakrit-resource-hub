@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how Prakrit AI helps retirement-home teams record and review everyday resident-care information.">
+  <meta name="theme-color" content="#0d3b2e">
+  <title>Prakrit AI for retirement homes | Care, better connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #0d3b2e;
+      --forest-deep: #092c23;
+      --forest-mid: #175441;
+      --leaf: #dceee4;
+      --leaf-pale: #f1f7f2;
+      --clay: #a74623;
+      --clay-pale: #f8e9df;
+      --paper: #fbfaf7;
+      --white: #fff;
+      --ink: #1e2722;
+      --muted: #59665e;
+      --line: #d8e0d8;
+      --measure: 72rem;
+      font-family: "DM Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    ::selection { color: var(--white); background: var(--forest-mid); }
+
+    .page {
+      width: min(100% - 56px, var(--measure));
+      margin-inline: auto;
+    }
+
+    .masthead {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      color: var(--forest);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -.045em;
+      text-decoration: none;
+    }
+
+    .wordmark span { color: var(--clay); }
+    .mast-note { color: var(--muted); font-size: .9rem; font-weight: 600; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5.5rem);
+      padding-block: clamp(3.5rem, 8vw, 6.7rem) clamp(3rem, 6vw, 5rem);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 12ch;
+      margin-bottom: 1.25rem;
+      color: var(--forest);
+      font-size: clamp(3.2rem, 6.2vw, 5.5rem);
+      line-height: .99;
+      letter-spacing: -.035em;
+      font-weight: 700;
+    }
+
+    .hero-copy {
+      max-width: 55ch;
+      margin-bottom: 1.65rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+      line-height: 1.65;
+    }
+
+    .hero-copy strong { color: var(--forest); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid var(--forest);
+      border-radius: 7px;
+      background: var(--forest);
+      color: var(--white);
+      font-size: .94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .button:hover { background: var(--forest-mid); transform: translateY(-1px); }
+    .button svg { width: 17px; height: 17px; }
+    .action-note { color: var(--muted); font-size: .85rem; }
+
+    .care-map {
+      position: relative;
+      padding: 25px;
+      border: 1px solid #d3dfd5;
+      border-radius: 18px;
+      background: var(--leaf-pale);
+      box-shadow: 0 18px 44px rgb(13 59 46 / 8%);
+    }
+
+    .map-heading {
+      margin: 0 0 18px;
+      color: var(--forest);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .care-step {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 66px;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .care-step + .care-step { margin-top: 10px; }
+    .step-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--leaf);
+      color: var(--forest);
+    }
+
+    .step-mark svg { width: 19px; height: 19px; }
+    .care-step strong { display: block; color: var(--forest); font-size: .9rem; }
+    .care-step small { color: var(--muted); font-size: .77rem; }
+    .step-role {
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: var(--clay-pale);
+      color: #753519;
+      font-size: .74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .map-foot {
+      margin: 15px 2px 0;
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+
+    .section-rule { border: 0; border-top: 1px solid var(--line); }
+    .value-section { padding-block: 2.4rem 2.8rem; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      max-width: 22ch;
+      margin-bottom: 0;
+      color: var(--forest);
+      font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .section-head p {
+      max-width: 36ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.6;
+    }
+
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .role {
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+
+    .role:nth-child(2) h3 { color: var(--clay); }
+    .role:nth-child(3) h3 { color: var(--forest-mid); }
+    .role h3 {
+      margin: 0 0 7px;
+      color: var(--forest);
+      font-size: 1.06rem;
+      letter-spacing: -.02em;
+    }
+
+    .role p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+    .close-band {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      margin-block: 0 26px;
+      padding: 25px 28px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: var(--white);
+    }
+
+    .close-band h2 {
+      max-width: 20ch;
+      margin-bottom: 7px;
+      color: var(--white);
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+    }
+
+    .close-band p { margin: 0; color: #dbe9df; font-size: .9rem; line-height: 1.55; }
+    .contact-prompt { max-width: 22ch; margin: 0; color: #dbe9df; font-size: .9rem; line-height: 1.55; }
+
+    .fine-print {
+      max-width: 100ch;
+      padding-bottom: 25px;
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 36px, 560px); }
+      .masthead { min-height: 66px; }
+      .hero { grid-template-columns: 1fr; gap: 34px; padding-block: 3.2rem 2.8rem; }
+      h1 { max-width: 13ch; font-size: clamp(3.1rem, 12vw, 4.8rem); }
+      .care-map { max-width: 520px; }
+      .section-head { display: block; }
+      .section-head h2 { margin-bottom: 12px; }
+      .section-head p { max-width: 55ch; }
+      .roles { grid-template-columns: 1fr; gap: 17px; }
+      .role { display: grid; grid-template-columns: minmax(125px, .36fr) 1fr; gap: 14px; align-items: start; }
+      .role h3 { margin: 1px 0 0; }
+      .close-band { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+    }
+
+    @media (max-width: 420px) {
+      .page { width: min(100% - 28px, 360px); }
+      .mast-note { max-width: 13ch; text-align: right; font-size: .72rem; }
+      .hero { padding-top: 2.7rem; }
+      .hero-copy { font-size: 1rem; }
+      .care-map { padding: 17px; border-radius: 14px; }
+      .care-step { grid-template-columns: 38px 1fr; }
+      .step-role { grid-column: 2; justify-self: start; margin-top: -5px; }
+      .role { grid-template-columns: 1fr; gap: 4px; }
+      .action-note { flex-basis: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      :root { font-size: 10pt; }
+      body { background: white; }
+      .page { width: 100%; max-width: none; }
+      .masthead { min-height: 42px; }
+      .hero { grid-template-columns: 1.08fr .92fr; gap: 24px; padding-block: 25px 22px; }
+      h1 { font-size: 38pt; }
+      .hero-copy { font-size: 10pt; margin-bottom: 12px; }
+      .care-map { padding: 15px; box-shadow: none; }
+      .care-step { min-height: 51px; padding: 7px 9px; }
+      .value-section { padding-block: 18px 20px; }
+      .section-head { margin-bottom: 14px; }
+      h2 { font-size: 21pt; }
+      .roles { gap: 14px; }
+      .role p { font-size: 8.5pt; }
+      .close-band { margin-bottom: 15px; padding: 16px 18px; }
+      .close-band h2 { font-size: 16pt; }
+      .button { min-height: 38px; }
+      .action-note { display: none; }
+      .fine-print { font-size: 8pt; padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page masthead">
+    <a class="wordmark" href="#" aria-label="Prakrit AI">prakrit<span>ai</span></a>
+    <div class="mast-note">For retirement homes and senior care</div>
+  </header>
+
+  <main>
+    <section class="page hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Care, connected.</h1>
+          <p class="hero-copy">For retirement homes, <strong>Prakrit AI brings daily resident-care tasks and records into role-based views</strong> for staff, doctors and administrators.</p>
+        <div class="actions">
+          <a class="button" href="#conversation">
+            See how it could fit your home
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <span class="action-note">Start with the routine your team wants to improve.</span>
+        </div>
+      </div>
+
+      <aside class="care-map" aria-label="Example of care information recorded and reviewed across roles">
+        <p class="map-heading">ONE RESIDENT · A CONNECTED CARE RECORD</p>
+        <div class="care-step">
+          <span class="step-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4v4h4M8.5 13h7M8.5 16.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span><strong>Record the round</strong><small>Vitals and care activity</small></span>
+          <span class="step-role">STAFF</span>
+        </div>
+        <div class="care-step">
+          <span class="step-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 18.5V5.5m0 13h16M7 15l3.3-3.6 3 2.1L19 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 7H19v3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span><strong>Review and follow up</strong><small>Resident details and alerts</small></span>
+          <span class="step-role">CARE TEAM</span>
+        </div>
+        <div class="care-step">
+          <span class="step-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20m6-8a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-6.5a3.5 3.5 0 0 1 0 6.8m3 8.2v-1.5a3.5 3.5 0 0 0-2.7-3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span><strong>Share authorized updates</strong><small>Access set by the home</small></span>
+          <span class="step-role">FAMILY</span>
+        </div>
+        <p class="map-foot">A simple view of the work: staff record care, the team reviews it, and residents or families see only what the home authorizes.</p>
+      </aside>
+    </section>
+
+    <div class="page"><hr class="section-rule"></div>
+
+    <section class="page value-section" aria-labelledby="value-title">
+      <div class="section-head">
+        <h2 id="value-title">Built around the people who share care.</h2>
+        <p>Each role has its own view of resident information and daily work. The home controls setup and access.</p>
+      </div>
+      <div class="roles">
+        <article class="role">
+          <h3>On the floor</h3>
+          <p>Staff can find residents by area, record vitals and medication activity, log incidents, and prepare shift handovers.</p>
+        </article>
+        <article class="role">
+          <h3>Keeping oversight</h3>
+          <p>Administrators and doctors can review resident details, alerts, appointments, medication views and reports.</p>
+        </article>
+        <article class="role">
+          <h3>In the resident's hands</h3>
+          <p>Where enabled, residents can view selected health information and report whether they took a medicine. Family access follows the home's permissions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page close-band" id="conversation" aria-labelledby="close-title">
+      <div>
+        <h2 id="close-title">Start with one routine.</h2>
+        <p>Choose rounds, medication recording or shift handover. We can walk through the relevant workflow and discuss whether a small pilot makes sense for your home.</p>
+      </div>
+      <p class="contact-prompt">Ask your Prakrit AI contact to walk through the routine with your team.</p>
+    </section>
+
+    <p class="page fine-print">Prakrit AI helps organize care information. It does not diagnose, prescribe or replace qualified clinical judgment, emergency services or professional medical advice. Features and access depend on deployment, configuration and authorization. Pilot scope, availability, data handling and commercial terms should be confirmed directly.</p>
+  </main>
+</body>
+</html>

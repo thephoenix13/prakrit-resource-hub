@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit for Hospitals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── DESIGN TOKENS ─────────────────────────────────────────────────────── */
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-200:#a8dccb; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-500:#d97445; --terra-700:#b83f1c; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --sand-2:#efece5; --ink:#1a1714; --charcoal:#2e2a25; --muted:#6b655c; --line:#e3ded4; --white:#fff;
+    --good:#2a7a4b; --good-50:#e8f5ee; --warn:#b87c0a; --warn-50:#fef6e0; --bad:#b82a2a;
+  }
+
+  /* ── RESET + BASE ──────────────────────────────────────────────────────── */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--charcoal); background:#e7e3da;
+    -webkit-font-smoothing:antialiased; letter-spacing:-.005em;
+  }
+
+  /* ── DECK + SLIDE ──────────────────────────────────────────────────────── */
+  .deck { height:100vh; overflow:hidden; }
+  .slide {
+    display:none; height:100vh; width:100vw; padding:6vh 7vw;
+    flex-direction:column; justify-content:center; position:relative;
+    background:var(--white); overflow:hidden;
+  }
+  .slide.active { display:flex; }
+  .slide.sand   { background:var(--sand); }
+  .hero {
+    background:
+      radial-gradient(120% 80% at 78% 18%, var(--green-50) 0%, rgba(237,248,243,0) 55%),
+      radial-gradient(90% 70% at 12% 92%, var(--terra-50) 0%, rgba(253,244,239,0) 50%),
+      var(--white);
+  }
+
+  /* ── TYPOGRAPHY ────────────────────────────────────────────────────────── */
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:700;
+    color:var(--terra); margin-bottom:1.1rem;
+  }
+  h1 { font-size:clamp(1.9rem,3.8vw,4.2rem); line-height:1.04; font-weight:800; color:var(--green-800); letter-spacing:-.03em; }
+  h2 { font-size:clamp(1.35rem,2.5vw,2.7rem); line-height:1.08; font-weight:800; color:var(--green-800); letter-spacing:-.02em; margin-bottom:1.4rem; }
+  h3 { font-size:clamp(1rem,1.1vw,1.2rem); font-weight:700; color:var(--green-700); letter-spacing:-.01em; }
+  p  { font-size:clamp(.88rem,1vw,1.22rem); line-height:1.6; color:var(--charcoal); max-width:62ch; }
+  p.lead { font-size:clamp(1rem,1.35vw,1.5rem); line-height:1.5; color:var(--muted); max-width:54ch; }
+  .hero h1 { font-size:clamp(2.1rem,4.2vw,4.7rem); }
+  .hero .tag { font-size:clamp(1rem,1.3vw,1.45rem); color:var(--muted); margin-top:1.4rem; max-width:50ch; line-height:1.45; }
+  .muted  { color:var(--muted); }
+  .accent { color:var(--terra); }
+  .grn    { color:var(--green-700); }
+
+  /* ── LAYOUT HELPERS ────────────────────────────────────────────────────── */
+  .cols   { display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center; }
+  .cols-top { align-items:start; }
+  .cols-2 { display:grid; grid-template-columns:1fr 1fr;          gap:1.3rem; margin-top:.4rem; }
+  .cols-3 { display:grid; grid-template-columns:repeat(3,1fr);    gap:1.3rem; margin-top:.4rem; }
+  .cols-4 { display:grid; grid-template-columns:repeat(4,1fr);    gap:1.2rem; margin-top:.4rem; }
+
+  /* ── CARDS ─────────────────────────────────────────────────────────────── */
+  .card {
+    background:var(--white); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.45rem;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .slide.sand .card { background:#fff; }
+  .card .ico { width:44px;height:44px;border-radius:11px;background:var(--green-50);color:var(--green-700);display:grid;place-items:center;font-size:1.35rem;margin-bottom:.85rem; }
+  .card h3 { margin-bottom:.4rem; }
+  .card p  { font-size:1.02rem; color:var(--muted); line-height:1.5; }
+
+  /* ── PILLS / BADGES ────────────────────────────────────────────────────── */
+  .pill    { display:inline-flex; align-items:center; gap:.5rem; background:var(--green-50); color:var(--green-700); border:1px solid var(--green-100); border-radius:999px; padding:.4rem 1rem; font-size:.95rem; font-weight:600; }
+  .pill-sm { font-size:.74rem; padding:.22rem .65rem; }
+  .badge-row { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.6rem; }
+
+  /* ── STEPS ─────────────────────────────────────────────────────────────── */
+  .step { display:flex; gap:1.1rem; align-items:flex-start; margin-bottom:1.25rem; }
+  .step .num { flex:none; width:46px;height:46px;border-radius:12px; background:var(--green-800); color:#fff; display:grid; place-items:center; font-weight:800; font-size:1.2rem; }
+  .step h3 { margin-bottom:.15rem; }
+  .step p  { font-size:1.08rem; color:var(--muted); }
+
+  /* ── LISTS ─────────────────────────────────────────────────────────────── */
+  ul.feat { list-style:none; margin-top:.4rem; }
+  ul.feat li { font-size:1.02rem; padding:.45rem 0 .45rem 2rem; position:relative; color:var(--charcoal); }
+  ul.feat li::before { content:"✓"; position:absolute; left:0; color:var(--green-400); font-weight:800; }
+  ul.cross { list-style:none; }
+  ul.cross li { font-size:1.02rem; padding:.45rem 0 .45rem 1.8rem; position:relative; color:var(--muted); }
+  ul.cross li::before { content:"✕"; position:absolute; left:0; color:var(--bad); font-weight:800; }
+
+  /* ── STATS ─────────────────────────────────────────────────────────────── */
+  .stat { background:#fff; border:1px solid var(--line); border-radius:18px; padding:1.6rem 1.5rem; }
+  .stat .big  { font-size:3.4rem; font-weight:900; color:var(--green-800); line-height:1; letter-spacing:-.04em; }
+  .stat .big .unit { font-size:1.6rem; font-weight:800; color:var(--terra); }
+  .stat .lbl  { margin-top:.6rem; font-size:1rem; color:var(--muted); line-height:1.4; }
+  .stat.feature { background:var(--green-800); border-color:var(--green-800); }
+  .stat.feature .big, .stat.feature .lbl { color:#fff; }
+  .stat.feature .big .unit { color:var(--terra-100); }
+
+  /* ── CALLOUT ────────────────────────────────────────────────────────────── */
+  .callout { border-left:4px solid var(--terra); background:var(--terra-50); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem; }
+  .callout p { font-size:1.05rem; color:var(--green-800); font-weight:600; line-height:1.55; margin:0; max-width:none; }
+
+  /* ── GAP ANALYSIS CARDS ────────────────────────────────────────────────── */
+  .gap-card  { display:flex; gap:1rem; align-items:flex-start; padding:1rem 1.1rem; background:#fff; border:1px solid var(--line); border-radius:14px; }
+  .gap-n     { flex:none; width:36px; height:36px; border-radius:50%; background:var(--green-800); color:#fff; font-weight:800; font-size:1rem; display:grid; place-items:center; }
+  .gap-title { font-size:1.02rem; font-weight:700; color:var(--green-800); margin-bottom:.25rem; }
+  .gap-desc  { font-size:.9rem; color:var(--muted); line-height:1.45; }
+
+  /* ── PHASE BLOCKS ──────────────────────────────────────────────────────── */
+  .phase-blk { border-radius:14px; overflow:hidden; margin-bottom:1rem; }
+  .phase-hd  { display:flex; align-items:center; gap:1rem; background:var(--green-800); padding:.9rem 1.2rem; }
+  .phase-hd .num  { font-size:1.7rem; font-weight:900; color:rgba(255,255,255,.25); min-width:44px; }
+  .phase-hd .ttl  { font-size:1.1rem; font-weight:700; color:#fff; }
+  .phase-hd .sub  { font-size:.82rem; color:var(--green-200); margin-top:.15rem; }
+  .phase-body { padding:.8rem 1.2rem; background:var(--sand); }
+
+  /* ── REQUIREMENTS TABLE ─────────────────────────────────────────────────── */
+  .req-table { display:flex; flex-direction:column; gap:.35rem; margin-top:.4rem; }
+  .req-row   { display:grid; grid-template-columns:1.6rem 1.4fr auto 2.6fr; gap:.5rem 1rem; align-items:center; padding:.52rem .9rem; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  .req-check   { color:var(--good); font-size:1.1rem; font-weight:800; }
+  .req-name    { font-size:.98rem; font-weight:700; color:var(--green-800); }
+  .req-phases  { display:flex; gap:.3rem; flex-wrap:wrap; }
+  .req-phases .ph { font-size:.7rem; font-weight:700; background:var(--terra-50); color:var(--terra); border:1px solid var(--terra-100); border-radius:999px; padding:.18rem .55rem; white-space:nowrap; }
+  .req-deliver { font-size:.87rem; color:var(--muted); line-height:1.45; }
+
+  /* ── GANTT TIMELINE ─────────────────────────────────────────────────────── */
+  .gantt        { display:flex; flex-direction:column; gap:.45rem; margin-top:.5rem; }
+  .gantt-header { display:grid; grid-template-columns:13rem 1fr; gap:1rem; padding-bottom:.2rem; }
+  .gantt-weeks  { display:flex; }
+  .gantt-wk     { flex:1; text-align:center; font-size:.65rem; color:var(--muted); font-family:"DM Mono",monospace; }
+  .gantt-row    { display:grid; grid-template-columns:13rem 1fr; align-items:center; gap:1rem; }
+  .gantt-lbl .ph-name { font-size:.92rem; font-weight:700; color:var(--green-800); }
+  .gantt-lbl .ph-dur  { font-size:.75rem; color:var(--muted); margin-top:.1rem; }
+  .gantt-track  { position:relative; height:1.9rem; background:var(--sand-2); border-radius:6px; overflow:hidden; }
+  .gantt-bar    { position:absolute; top:0; bottom:0; border-radius:6px; display:flex; align-items:center; padding:0 .6rem; font-size:.72rem; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; }
+  .gb-green { background:var(--green-700); }
+  .gb-amber { background:var(--warn); }
+
+  /* ── CHROME ─────────────────────────────────────────────────────────────── */
+  .footnote { position:absolute; bottom:3.2vh; left:7vw; right:7vw; font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; }
+  .progress  { position:fixed; top:0; left:0; height:3px; background:var(--green-700); z-index:60; transition:width .25s ease; }
+  .counter   { position:fixed; bottom:20px; left:24px; color:var(--muted); font-size:.82rem; z-index:50; font-family:"DM Mono",monospace; }
+  .nav       { position:fixed; bottom:16px; right:22px; display:flex; gap:8px; z-index:50; }
+  .nav button { background:#fff; border:1px solid var(--line); color:var(--green-800); border-radius:9px; width:40px;height:40px; font-size:1.2rem; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .nav button:hover { background:var(--green-50); }
+
+  /* ── LOGO LOCKUP ─────────────────────────────────────────────────────────── */
+  .logo { display:inline-flex; align-items:center; gap:.55rem; font-weight:800; font-size:1.25rem; color:var(--green-800); }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+  .inline-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+
+  @media (max-width:1100px) {
+    .cols-4 { grid-template-columns:repeat(2,1fr); }
+    .cols-3 { grid-template-columns:repeat(2,1fr); }
+    .cols   { gap:2rem; }
+    .card   { padding:1.1rem 1rem; }
+    .stat .big { font-size:2.8rem; }
+  }
+
+  @media (max-width:820px) {
+    .slide  { overflow-y:auto; justify-content:flex-start; padding-top:7vh; }
+    .cols, .cols-2, .cols-3, .cols-4 { grid-template-columns:1fr; }
+    .inline-grid-2 { grid-template-columns:1fr; }
+    .card   { padding:.9rem .85rem; }
+    .cols   { gap:1.2rem; }
+    .step .num { width:36px; height:36px; font-size:1rem; }
+    .stat .big { font-size:2.2rem; }
+    .footnote  { font-size:.68rem; position:static; margin-top:1.5rem; padding-top:.5rem; border-top:1px solid var(--line); }
+    .counter   { display:none; }
+    .hero .tag { margin-top:.8rem; }
+    .badge-row { margin-top:.8rem; }
+    h2 { margin-bottom:.9rem; }
+  }
+
+  @media (max-width:480px) {
+    .slide  { padding:4vh 5vw; }
+    .nav button { width:34px; height:34px; font-size:1rem; }
+    .eyebrow { font-size:.68rem; margin-bottom:.7rem; }
+  }
+
+  @media print {
+    @page { size:1600px 900px; margin:0; }
+    html,body { height:auto; background:#fff; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; animation:none !important; transition:none !important; }
+    .deck { height:auto; overflow:visible; }
+    .slide { display:flex !important; width:1600px; height:900px; overflow:hidden; break-after:page; page-break-after:always; break-inside:avoid; page-break-inside:avoid; }
+    .slide:last-of-type { break-after:auto; page-break-after:auto; }
+    .nav,.counter,.progress { display:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress" class="progress"></div>
+<div class="deck">
+
+  <!-- 1. COVER -->
+  <section class="slide hero active">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">Prakrit for Hospitals</div>
+      <h1>Wards tracked.<br/><span style="color:var(--terra);">Patients visible.</span></h1>
+      <p class="tag">Ward staff enter vitals. Doctors get deterioration alerts. Families see their relative's status without calling the nursing station. Three portals, one platform, updated with every round.</p>
+      <div class="badge-row"><span class="pill">Built for hospital inpatient care</span></div>
+    </div>
+    <div class="footnote"><span>Prakrit.ai</span><span>For Hospitals</span></div>
+  </section>
+
+  <!-- 2. THE PROBLEM -->
+  <section class="slide sand">
+    <div class="eyebrow">What breaks today</div>
+    <h2>Patient data is scattered across charts, calls and memory.</h2>
+    <div style="display:flex; flex-direction:column; gap:1rem; margin-top:.5rem;">
+      <div class="gap-card">
+        <div class="gap-n">1</div>
+        <div>
+          <div class="gap-title">Bedside charts don't surface trends</div>
+          <div class="gap-desc">Vitals are written on paper at the bedside. A nurse can see today's reading, but not whether BP has been climbing for 36 hours. Deterioration hides in the pattern, not the number.</div>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-n">2</div>
+        <div>
+          <div class="gap-title">The attending doctor hears about it late</div>
+          <div class="gap-desc">A nurse notices a worrying reading during rounds. They note it, finish the ward, then call the doctor — if the shift allows. By then, the context is fragmented.</div>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-n">3</div>
+        <div>
+          <div class="gap-title">Families wait outside with no information</div>
+          <div class="gap-desc">Family members call the nursing station repeatedly, or wait in the corridor hoping someone will come out. There is no structured update between visits.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>The problem is not care. The problem is information flow.</span><span>02</span></div>
+  </section>
+
+  <!-- 3. THREE PORTALS -->
+  <section class="slide">
+    <div class="eyebrow">Three portals. One platform.</div>
+    <h2>Each portal scoped to a single role.</h2>
+    <div class="cols cols-top">
+      <div>
+        <p>Staff enter vitals once. The doctor sees it the moment the round is complete. The family sees it without calling the nursing station.</p>
+        <div class="callout" style="margin-top:1.2rem;"><p>Every entry is timestamped and audited. The record is complete before the next shift arrives.</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="card">
+          <div class="ico">N</div>
+          <h3>Ward Staff</h3>
+          <p>Works on any phone, no app needed. Patients sorted by risk so nurses know who to visit first. Vitals in under 60 seconds; handover is ready at shift end.</p>
+        </div>
+        <div class="card">
+          <div class="ico">D</div>
+          <h3>Doctor / Admin</h3>
+          <p>Live ward status board showing Stable, Watch or Critical for every patient. Briefing cards ready before rounds, medication adherence heatmap, department reports on demand.</p>
+        </div>
+        <div class="card">
+          <div class="ico">F</div>
+          <h3>Patient &amp; Family</h3>
+          <p>Families see today's vitals, medication status and any open alerts. Read-only, updated after each round. 48-hour history and a discharge summary when the patient leaves.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Staff enter once. Doctor and family see instantly.</span><span>03</span></div>
+  </section>
+
+  <!-- 4. WARD STAFF WORKFLOW -->
+  <section class="slide sand">
+    <div class="eyebrow">Ward Staff Portal</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.5rem;">The round runs in sequence from first login to handover.</h2>
+    <p class="lead" style="font-size:1.05rem; margin-bottom:1.2rem;">Works on any phone, in any ward. No app download needed.</p>
+    <div>
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Open the ward list</h3>
+          <p>Patients are sorted by deterioration risk. Those with worsening readings appear at the top, so staff know where to go before taking a step.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Enter vitals for each patient</h3>
+          <p>Large touch targets for BP (systolic/diastolic), SpO2, pulse rate, temperature and blood sugar. Save with one tap. Not every field is required on every round.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Confirm medications</h3>
+          <p>The Meds tab shows every medication scheduled for the current shift. Mark each as Given or Missed. Partial confirmation is saved and resumed.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Generate handover</h3>
+          <p>At shift end, a handover note covering vitals, medications and open alerts is ready before the next team arrives.</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:.5rem;"><p>The entire round — vitals, meds and handover — is completed on the same phone the nurse already carries.</p></div>
+    <div class="footnote"><span>Ward Staff Portal | Complete rounds on any phone</span><span>04</span></div>
+  </section>
+
+  <!-- 5. DOCTOR / ADMIN PORTAL -->
+  <section class="slide">
+    <div class="eyebrow">Doctor / Admin Portal</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.5rem;">Everything that matters, without digging for it.</h2>
+    <p class="lead" style="font-size:1.05rem; margin-bottom:.4rem;">Status updates as nurses complete rounds. Briefing cards and the medication heatmap are waiting when the doctor opens the portal.</p>
+    <div class="cols-3" style="margin-top:.5rem;">
+      <div class="card">
+        <div class="ico">📋</div>
+        <h3>Patient status board</h3>
+        <p>One screen shows every patient's status by ward — Stable, Watch or Critical — updated in real time as nurses complete their rounds.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚠</div>
+        <h3>Deterioration alerts</h3>
+        <p>Critical and watch-level alerts are separated. Each includes the reading that triggered it and the patient's recent trend, not just the number.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📄</div>
+        <h3>Pre-round briefing</h3>
+        <p>One click generates a patient summary — recent vitals, alerts raised, medications missed and nursing notes from the previous shift.</p>
+      </div>
+      <div class="card">
+        <div class="ico">💊</div>
+        <h3>Medication adherence</h3>
+        <p>A 7-day grid for every patient in the ward. Green means all doses confirmed. Amber means partial. Red means repeated misses.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📊</div>
+        <h3>Department reports</h3>
+        <p>Generate on demand per ward or department. Covers vitals coverage rate, adherence percentage, open alerts and active staff.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔒</div>
+        <h3>Audit log</h3>
+        <p>Every action is recorded with a timestamp — who entered what, when. Append-only. Useful for compliance and medicolegal documentation.</p>
+      </div>
+    </div>
+    <div class="footnote"><span>Data is already there when the doctor needs it.</span><span>05</span></div>
+  </section>
+
+  <!-- 6. PATIENT & FAMILY PORTAL -->
+  <section class="slide sand">
+    <div class="eyebrow">Patient &amp; Family Portal</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.5rem;">Your family member's status, without having to ask.</h2>
+    <div class="cols cols-top" style="margin-top:.4rem;">
+      <div>
+        <p class="lead" style="font-size:1.2rem;">Family members see their relative's status update as nurses complete each round. They stop calling the nursing station and waiting in the corridor for someone to come out.</p>
+        <p class="muted" style="font-size:1rem; margin-top:1rem;">Access is granted by the hospital. The family member signs in using the mobile number registered at admission. They see only their relative's data.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:.85rem;">
+        <div class="card" style="padding:1rem 1.1rem;">
+          <h3 style="font-size:1rem; margin-bottom:.2rem;">Today's summary</h3>
+          <p style="font-size:.92rem;">Today's vitals (if entered), medication status — all given, some missed or pending — and any open alerts.</p>
+        </div>
+        <div class="card" style="padding:1rem 1.1rem;">
+          <h3 style="font-size:1rem; margin-bottom:.2rem;">48-hour vitals history</h3>
+          <p style="font-size:.92rem;">BP, SpO2, pulse, temperature and blood sugar across the last two days. Readings above threshold are highlighted.</p>
+        </div>
+        <div class="card" style="padding:1rem 1.1rem;">
+          <h3 style="font-size:1rem; margin-bottom:.2rem;">Medication log</h3>
+          <p style="font-size:.92rem;">Every medication prescribed, with today's given or missed status and the name of the nurse who confirmed it.</p>
+        </div>
+        <div class="card" style="padding:1rem 1.1rem;">
+          <h3 style="font-size:1rem; margin-bottom:.2rem;">Discharge summary</h3>
+          <p style="font-size:.92rem;">When the patient is discharged, the family can access a summary of the stay through the same portal they used throughout admission.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Family sees what the care team already knows.</span><span>06</span></div>
+  </section>
+
+  <!-- 7. GETTING STARTED -->
+  <section class="slide">
+    <div class="eyebrow">Getting started</div>
+    <h2>Live in one ward within two weeks.</h2>
+    <div class="cols cols-top" style="margin-top:.4rem;">
+      <div>
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Ward Configuration</h3>
+            <p>We map your ward structure, including beds, departments and staff roles, then set up patient accounts for the pilot ward. Usually done in two to three days.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Staff Onboarding</h3>
+            <p>Ward nurses and the attending doctor complete a one-hour walkthrough. Most staff are comfortable within their first shift. Three to five days.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>Go-Live</h3>
+            <p>The portal goes live. Family access is activated. We monitor and support through the first full week.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cols-2" style="margin-top:0; margin-bottom:1.2rem;">
+          <div class="stat">
+            <div class="big">2<span class="unit">wk</span></div>
+            <div class="lbl">from sign-off to a live ward pilot</div>
+          </div>
+          <div class="stat">
+            <div class="big">1<span class="unit">hr</span></div>
+            <div class="lbl">typical staff onboarding per team</div>
+          </div>
+        </div>
+        <div class="callout"><p>A dedicated onboarding contact supports every step. Expand to additional wards once the pilot ward is running smoothly.</p></div>
+      </div>
+    </div>
+    <div class="footnote"><span>Typical pilot go-live: 2 weeks</span><span>Ward config · Staff onboarding · Go-live</span></div>
+  </section>
+
+  <!-- 8. CLOSING -->
+  <section class="slide hero">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">The next step</div>
+      <h1>Pilot in one ward<br/><span style="color:var(--terra);">in two weeks.</span></h1>
+      <p class="tag">Run it in one ward with real patients first. We handle configuration, training and support throughout the pilot, so by the time you expand, the team already knows the product.</p>
+      <div style="background:var(--green-800); border-radius:16px; padding:1.2rem 1.6rem; margin-top:1.5rem; display:inline-flex; align-items:center; gap:1.5rem;">
+        <span style="color:var(--terra-100); font-size:1.05rem; font-weight:600;">Contact Prakrit.ai to schedule a demo</span>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit.ai</span><span>For Hospitals</span></div>
+  </section>
+
+</div>
+
+<div class="counter" id="counter">1 / N</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">&#8249;</button>
+  <button id="next" aria-label="Next slide">&#8250;</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  const counter  = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    counter.textContent  = (i + 1) + ' / ' + slides.length;
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+  }
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp')                    { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End')  show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

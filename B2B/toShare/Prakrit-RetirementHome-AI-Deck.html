@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit for Retirement Homes — AI Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── DESIGN TOKENS ─────────────────────────────────────────────────────── */
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-200:#a8dccb; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-500:#d97445; --terra-700:#b83f1c; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --sand-2:#efece5; --ink:#1a1714; --charcoal:#2e2a25; --muted:#6b655c; --line:#e3ded4; --white:#fff;
+    --good:#2a7a4b; --good-50:#e8f5ee; --warn:#b87c0a; --warn-50:#fef6e0; --bad:#b82a2a;
+    --ai:#4f46e5; --ai-50:#eef2ff; --ai-100:#e0e7ff;
+  }
+
+  /* ── RESET + BASE ──────────────────────────────────────────────────────── */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--charcoal); background:#e7e3da;
+    -webkit-font-smoothing:antialiased; letter-spacing:-.005em;
+  }
+
+  /* ── DECK + SLIDE ──────────────────────────────────────────────────────── */
+  .deck { height:900.00px; overflow:hidden; }
+  .slide {
+    display:none; height:900.00px; width:1600.00px; padding:54.00px 112.00px;
+    flex-direction:column; justify-content:center; position:relative;
+    background:var(--white); overflow:hidden;
+  }
+  .slide.active { display:flex; }
+  .slide.sand   { background:var(--sand); }
+  .hero {
+    background:
+      radial-gradient(120% 80% at 78% 18%, var(--green-50) 0%, rgba(237,248,243,0) 55%),
+      radial-gradient(90% 70% at 12% 92%, var(--terra-50) 0%, rgba(253,244,239,0) 50%),
+      var(--white);
+  }
+
+  /* ── TYPOGRAPHY ────────────────────────────────────────────────────────── */
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:700;
+    color:var(--terra); margin-bottom:1.1rem;
+  }
+  h1 { font-size:60.80px; line-height:1.04; font-weight:800; color:var(--green-800); letter-spacing:-.03em; }
+  h2 { font-size:40.00px; line-height:1.08; font-weight:800; color:var(--green-800); letter-spacing:-.02em; margin-bottom:1.4rem; }
+  h3 { font-size:17.60px; font-weight:700; color:var(--green-700); letter-spacing:-.01em; }
+  p  { font-size:16.00px; line-height:1.6; color:var(--charcoal); max-width:62ch; }
+  p.lead { font-size:21.60px; line-height:1.5; color:var(--muted); max-width:54ch; }
+  .hero h1 { font-size:67.20px; }
+  .hero .tag { font-size:20.80px; color:var(--muted); margin-top:1.4rem; max-width:50ch; line-height:1.45; }
+  .muted  { color:var(--muted); }
+  .accent { color:var(--terra); }
+  .grn    { color:var(--green-700); }
+
+  /* ── LAYOUT HELPERS ────────────────────────────────────────────────────── */
+  .cols   { display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center; }
+  .cols-top { align-items:start; }
+  .cols-2 { display:grid; grid-template-columns:1fr 1fr;          gap:1.3rem; margin-top:.4rem; }
+  .cols-3 { display:grid; grid-template-columns:repeat(3,1fr);    gap:1.3rem; margin-top:.4rem; }
+  .cols-4 { display:grid; grid-template-columns:repeat(4,1fr);    gap:1.2rem; margin-top:.4rem; }
+
+  /* ── CARDS ─────────────────────────────────────────────────────────────── */
+  .card {
+    background:var(--white); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.45rem;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .slide.sand .card { background:#fff; }
+  .card .ico { width:44px;height:44px;border-radius:11px;background:var(--green-50);color:var(--green-700);display:grid;place-items:center;font-size:1.35rem;margin-bottom:.85rem; }
+  .card h3 { margin-bottom:.4rem; }
+  .card p  { font-size:1.02rem; color:var(--muted); line-height:1.5; }
+
+  /* ── AI CARD ────────────────────────────────────────────────────────────── */
+  .card.ai-card { border-color:var(--ai-100); }
+  .card.ai-card .ico { background:var(--ai-50); color:var(--ai); }
+
+  /* ── PILLS / BADGES ────────────────────────────────────────────────────── */
+  .pill    { display:inline-flex; align-items:center; gap:.5rem; background:var(--green-50); color:var(--green-700); border:1px solid var(--green-100); border-radius:999px; padding:.4rem 1rem; font-size:.95rem; font-weight:600; }
+  .pill-sm { font-size:.74rem; padding:.22rem .65rem; }
+  .badge-row { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.6rem; }
+
+  /* ── AI PILL ────────────────────────────────────────────────────────────── */
+  .ai-pill { display:inline-flex; align-items:center; gap:.35rem; background:var(--ai-50); color:var(--ai); border:1px solid var(--ai-100); border-radius:999px; padding:.2rem .7rem; font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; vertical-align:middle; margin-left:.5rem; }
+  .ai-pill::before { content:"✦ "; font-size:.6rem; }
+
+  /* ── STEPS ─────────────────────────────────────────────────────────────── */
+  .step { display:flex; gap:1.1rem; align-items:flex-start; margin-bottom:1.25rem; }
+  .step .num { flex:none; width:46px;height:46px;border-radius:12px; background:var(--green-800); color:#fff; display:grid; place-items:center; font-weight:800; font-size:1.2rem; }
+  .step h3 { margin-bottom:.15rem; }
+  .step p  { font-size:1.08rem; color:var(--muted); }
+
+  /* ── LISTS ─────────────────────────────────────────────────────────────── */
+  ul.feat { list-style:none; margin-top:.4rem; }
+  ul.feat li { font-size:1.02rem; padding:.45rem 0 .45rem 2rem; position:relative; color:var(--charcoal); }
+  ul.feat li::before { content:"✓"; position:absolute; left:0; color:var(--green-400); font-weight:800; }
+  ul.cross { list-style:none; }
+  ul.cross li { font-size:1.02rem; padding:.45rem 0 .45rem 1.8rem; position:relative; color:var(--muted); }
+  ul.cross li::before { content:"✕"; position:absolute; left:0; color:var(--bad); font-weight:800; }
+
+  /* ── STATS ─────────────────────────────────────────────────────────────── */
+  .stat { background:#fff; border:1px solid var(--line); border-radius:18px; padding:1.6rem 1.5rem; }
+  .stat .big  { font-size:3.4rem; font-weight:900; color:var(--green-800); line-height:1; letter-spacing:-.04em; }
+  .stat .big .unit { font-size:1.6rem; font-weight:800; color:var(--terra); }
+  .stat .lbl  { margin-top:.6rem; font-size:1rem; color:var(--muted); line-height:1.4; }
+  .stat.feature { background:var(--green-800); border-color:var(--green-800); }
+  .stat.feature .big, .stat.feature .lbl { color:#fff; }
+  .stat.feature .big .unit { color:var(--terra-100); }
+
+  /* ── CALLOUT ────────────────────────────────────────────────────────────── */
+  .callout { border-left:4px solid var(--terra); background:var(--terra-50); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem; }
+  .callout p { font-size:1.05rem; color:var(--green-800); font-weight:600; line-height:1.55; margin:0; max-width:none; }
+
+  /* ── GAP ANALYSIS CARDS ────────────────────────────────────────────────── */
+  .gap-card  { display:flex; gap:1rem; align-items:flex-start; padding:1rem 1.1rem; background:#fff; border:1px solid var(--line); border-radius:14px; }
+  .gap-n     { flex:none; width:36px; height:36px; border-radius:50%; background:var(--green-800); color:#fff; font-weight:800; font-size:1rem; display:grid; place-items:center; }
+  .gap-title { font-size:1.02rem; font-weight:700; color:var(--green-800); margin-bottom:.25rem; }
+  .gap-desc  { font-size:.9rem; color:var(--muted); line-height:1.45; }
+
+  /* ── PHASE BLOCKS ──────────────────────────────────────────────────────── */
+  .phase-blk { border-radius:14px; overflow:hidden; margin-bottom:1rem; }
+  .phase-hd  { display:flex; align-items:center; gap:1rem; background:var(--green-800); padding:.9rem 1.2rem; }
+  .phase-hd .num  { font-size:1.7rem; font-weight:900; color:rgba(255,255,255,.25); min-width:44px; }
+  .phase-hd .ttl  { font-size:1.1rem; font-weight:700; color:#fff; }
+  .phase-hd .sub  { font-size:.82rem; color:var(--green-200); margin-top:.15rem; }
+  .phase-body { padding:.8rem 1.2rem; background:var(--sand); }
+
+  /* ── GANTT TIMELINE ─────────────────────────────────────────────────────── */
+  .gantt        { display:flex; flex-direction:column; gap:.45rem; margin-top:.5rem; }
+  .gantt-header { display:grid; grid-template-columns:13rem 1fr; gap:1rem; padding-bottom:.2rem; }
+  .gantt-weeks  { display:flex; }
+  .gantt-wk     { flex:1; text-align:center; font-size:.65rem; color:var(--muted); font-family:"DM Mono",monospace; }
+  .gantt-row    { display:grid; grid-template-columns:13rem 1fr; align-items:center; gap:1rem; }
+  .gantt-lbl .ph-name { font-size:.92rem; font-weight:700; color:var(--green-800); }
+  .gantt-lbl .ph-dur  { font-size:.75rem; color:var(--muted); margin-top:.1rem; }
+  .gantt-track  { position:relative; height:1.9rem; background:var(--sand-2); border-radius:6px; overflow:hidden; }
+  .gantt-bar    { position:absolute; top:0; bottom:0; border-radius:6px; display:flex; align-items:center; padding:0 .6rem; font-size:.72rem; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; }
+  .gb-green { background:var(--green-700); }
+  .gb-amber { background:var(--warn); }
+  .gb-ai    { background:var(--ai); }
+
+  /* ── CHROME ─────────────────────────────────────────────────────────────── */
+  .footnote { position:absolute; bottom:28.80px; left:112.00px; right:112.00px; font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; }
+  .progress  { position:fixed; top:0; left:0; height:3px; background:var(--ai); z-index:60; transition:width .25s ease; }
+  .counter   { position:fixed; bottom:20px; left:24px; color:var(--muted); font-size:.82rem; z-index:50; font-family:"DM Mono",monospace; }
+  .nav       { position:fixed; bottom:16px; right:22px; display:flex; gap:8px; z-index:50; }
+  .nav button { background:#fff; border:1px solid var(--line); color:var(--green-800); border-radius:9px; width:40px;height:40px; font-size:1.2rem; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .nav button:hover { background:var(--green-50); }
+
+  /* ── INLINE GRID HELPER ─────────────────────────────────────────────────── */
+  .inline-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+  
+
+  
+
+  
+
+  
+
+  /* ── FIXED-SIZE LAYOUT (print-safe): every slide is a 1600x900px box, independent of viewport or paper ── */
+  html,body { height:auto; }
+  body { background:#e7e3da; }
+  @media screen { body { zoom:var(--fit,1); } }
+  .deck { height:auto; overflow:visible; display:flex; flex-direction:column; align-items:center; gap:24px; padding:24px 0; }
+  .slide { display:flex !important; width:1600px; height:900px; flex:none; overflow:hidden; }
+  @page { size:1600px 900px; margin:0; }
+  @media print {
+    html,body { background:#fff; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; animation:none !important; transition:none !important; }
+    .deck { display:block; padding:0; gap:0; }
+    .slide { break-after:page; page-break-after:always; break-inside:avoid; page-break-inside:avoid; }
+    .slide:last-child { break-after:auto; page-break-after:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- 1. COVER -->
+  <section class="slide hero active">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">Prakrit for Retirement Homes · AI Edition</div>
+      <h1>Proactive care.<br/><span style="color:var(--terra);">Powered by AI.</span></h1>
+      <p class="tag">The portal records what happened. The AI tells you what's coming: rising BP trends, declining wellness patterns, missed medications adding up across shifts.</p>
+      <div class="badge-row">
+        <span class="pill">Built for retirement home management</span>
+        <span class="pill" style="background:var(--ai-50);color:var(--ai);border-color:var(--ai-100);">✦ AI-powered</span>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit.ai</span><span>For Retirement Homes · AI Edition</span></div>
+  </section>
+
+  <!-- 2. THE PROBLEM -->
+  <section class="slide sand">
+    <div class="eyebrow">What breaks today</div>
+    <h2>Care information is scattered. Patterns go unnoticed until they become incidents.</h2>
+    <div style="display:flex; flex-direction:column; gap:.85rem; margin-top:.2rem;">
+      <div class="gap-card">
+        <div class="gap-n">1</div>
+        <div>
+          <div class="gap-title">Paper charts don't surface trends</div>
+          <div class="gap-desc">A nurse records a reading. Two shifts later, no one can see that BP has been climbing for 36 hours. Deterioration hides in the pattern, not the number.</div>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-n">2</div>
+        <div>
+          <div class="gap-title">Doctors hear about it late</div>
+          <div class="gap-desc">A nurse notices a concern during rounds, finishes the floor, then calls the doctor. By then, two more hours have passed and context is lost.</div>
+        </div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-n">3</div>
+        <div>
+          <div class="gap-title">Families have no visibility</div>
+          <div class="gap-desc">Family members call the nursing desk repeatedly or wait for a visit. There is no structured update between visits.</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:1rem;">
+      <p>AI changes when the alert fires. Not after the nurse finishes the floor. On save.</p>
+    </div>
+    <div class="footnote"><span>The problem is not care. The problem is timing.</span><span>02</span></div>
+  </section>
+
+  <!-- 3. FOUR PORTALS + AI LAYER -->
+  <section class="slide">
+    <div class="eyebrow">Made for the way care works</div>
+    <h2>Each team sees what it needs. AI covers the gaps between shifts.</h2>
+    <div class="cols cols-top">
+      <div>
+        <p>The portal brings everyday care tasks into one place. AI runs quietly after each vitals save — scoring risk, spotting trends across readings, writing the handover note. The care team sees the result, not the process.</p>
+        <div class="callout" style="margin-top:1.2rem;">
+          <p>AI doesn't replace the care team. It means the right person already has context when something goes wrong.</p>
+        </div>
+      </div>
+      <div class="cols-2" style="margin-top:0;">
+        <div class="card">
+          <div class="ico">R</div>
+          <h3>Residents</h3>
+          <p>See medicines, book appointments, submit daily wellness check-ins.</p>
+        </div>
+        <div class="card ai-card">
+          <div class="ico">N</div>
+          <h3>Nurses <span class="ai-pill">AI Alert</span></h3>
+          <p>Complete rounds on any phone. AI fires a deterioration alert automatically after vitals are saved.</p>
+        </div>
+        <div class="card ai-card">
+          <div class="ico">D</div>
+          <h3>Doctors <span class="ai-pill">AI Briefing</span></h3>
+          <p>AI-generated pre-round briefing card per resident. Medication heatmap. Clinical narrative with every alert.</p>
+        </div>
+        <div class="card">
+          <div class="ico">A</div>
+          <h3>Admin</h3>
+          <p>Manage resident and staff records, billing and daily operations. AI weekly summary report.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>One platform, four roles, one AI layer</span><span>Resident · Nurse · Doctor · Admin</span></div>
+  </section>
+
+  <!-- 4. NURSE WORKFLOW -->
+  <section class="slide sand">
+    <div class="eyebrow">Staff | Nurse</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.5rem;">A nurse's shift — with AI watching for deterioration.</h2>
+    <p class="lead" style="font-size:1.05rem; margin-bottom:.4rem;">Works on any phone. AI alert fires automatically after each vitals save.</p>
+    <div class="inline-grid-2" style="margin-top:.25rem;">
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Home</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Shift summary with resident count, vitals logged and open alerts. Residents with worsening AI risk scores appear first.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Round</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Browse assigned Blocks and Flats. Open a resident to record vitals. AI scores the reading immediately after save.</p>
+      </div>
+      <div class="card ai-card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Meds <span class="ai-pill">AI Flag</span></h3>
+        <p style="font-size:.84rem; line-height:1.35;">Record each dose as Given or Missed. AI flags residents with repeated missed doses for follow-up.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Admit</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Create a resident admission request with location and care details. Admin reviews all requests.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Billables</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Log a billable service for a resident, add a reason and review recent entries.</p>
+      </div>
+      <div class="card ai-card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Handover <span class="ai-pill">AI Written</span></h3>
+        <p style="font-size:.84rem; line-height:1.35;">AI writes the shift handover note — vitals, medicines, open alerts, critical residents. Review, edit and share on WhatsApp.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem; grid-column:1 / -1;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Emergency</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Log an incident with resident, time, emergency type and response. Admin and care team are alerted immediately.</p>
+      </div>
+    </div>
+    <div class="footnote"><span>Staff menu | 7 items</span><span>Home · Round · Meds · Admit · Billables · Handover · Emergency</span></div>
+  </section>
+
+  <!-- 5. AI DETERIORATION ALERTS -->
+  <section class="slide">
+    <div class="eyebrow">AI | Early Warning</div>
+    <h2>AI catches a rising trend before the nurse has to call anyone.</h2>
+    <div class="cols cols-top" style="margin-top:.3rem;">
+      <div>
+        <p style="margin-bottom:1.4rem;">After each vitals entry, the system computes an Early Warning Score — a clinical risk number based on BP, SpO2, pulse and temperature. A single out-of-range reading scores at watch level. A rising three-reading trend fires a critical alert directly to the attending doctor.</p>
+        <div class="step">
+          <div class="num">1</div>
+          <div><h3>Reading saved</h3><p>The nurse records vitals in under 60 seconds per resident.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div><h3>Score computed</h3><p>AI calculates Early Warning Score. Score above threshold moves resident to Watch or Critical.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div><h3>Alert delivered</h3><p>A critical alert with an AI-written clinical narrative goes directly to the doctor, without anyone making a phone call.</p></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="stat feature">
+          <div class="big">&lt; 60s</div>
+          <div class="lbl">to enter vitals and trigger AI scoring per resident</div>
+        </div>
+        <div class="stat">
+          <div class="big">0</div>
+          <div class="lbl">phone calls. The alert goes directly to the doctor.</div>
+        </div>
+        <div style="background:var(--ai-50); border:1px solid var(--ai-100); border-radius:14px; padding:1rem 1.2rem;">
+          <div style="font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--ai); margin-bottom:.5rem;">✦ AI Narrative includes</div>
+          <ul class="feat" style="margin-top:0;">
+            <li>The reading that triggered the alert and how it compares to the resident's recent baseline</li>
+            <li>The trend across the prior three readings</li>
+            <li>Medications missed in the surrounding window</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>AI Early Warning | Stable · Watch · Critical</span><span>05</span></div>
+  </section>
+
+  <!-- 6. DOCTOR WORKSPACE + AI BRIEFING -->
+  <section class="slide sand">
+    <div class="eyebrow">Doctor | AI-enhanced</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.5rem;">The briefing is written before the doctor walks in.</h2>
+    <p class="lead" style="font-size:1.05rem; margin-bottom:.4rem;">One card per resident, generated automatically. The doctor reads, not assembles.</p>
+    <div class="inline-grid-2" style="margin-top:.25rem;">
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Overview</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Key counts — residents, vitals logged this week, open alerts and active staff.</p>
+      </div>
+      <div class="card ai-card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Residents <span class="ai-pill">AI Briefing</span></h3>
+        <p style="font-size:.84rem; line-height:1.35;">AI pre-round briefing card per resident — recent vitals, alerts raised, missed medicines, nursing notes from the previous shift.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Appointments</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Weekly appointment calendar showing requests, confirmed and completed consultations.</p>
+      </div>
+      <div class="card ai-card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Alerts <span class="ai-pill">AI Narrative</span></h3>
+        <p style="font-size:.84rem; line-height:1.35;">Critical and watch-level alerts, each with an AI-written clinical narrative explaining the trend and the reading that triggered it.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Guests</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Search guest visits by guest name or resident.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Staff Med</h3>
+        <p style="font-size:.84rem; line-height:1.35;">View and update staff emergency medical profiles.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Emergency</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Review Live and Closed incident reports.</p>
+      </div>
+      <div class="card ai-card" style="padding:.65rem .8rem;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Meds <span class="ai-pill">AI Sorted</span></h3>
+        <p style="font-size:.84rem; line-height:1.35;">Seven-day medication adherence heatmap. AI sorts residents by lowest adherence automatically.</p>
+      </div>
+      <div class="card" style="padding:.65rem .8rem; grid-column:1 / -1;">
+        <h3 style="font-size:1rem; margin-bottom:.18rem;">Reports</h3>
+        <p style="font-size:.84rem; line-height:1.35;">Access available reports for the home and review report details.</p>
+      </div>
+    </div>
+    <div class="footnote"><span>Doctor menu | 9 items</span><span>Overview · Residents · Appointments · Alerts · Guests · Staff Med · Emergency · Meds · Reports</span></div>
+  </section>
+
+  <!-- 7. RESIDENT + AI WELLNESS -->
+  <section class="slide">
+    <div class="eyebrow">Resident | Wellness AI</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.5rem;">Daily check-ins give the care team a signal most clinical readings miss.</h2>
+    <div class="cols cols-top" style="margin-top:.3rem;">
+      <div>
+        <p>Residents answer a short daily check-in: how they feel, anything on their mind. It takes under 30 seconds.</p>
+        <div class="callout" style="margin-top:1.2rem;">
+          <p>AI reads the pattern across 7 days of check-ins and flags residents whose reported wellness has been declining — before a clinical reading changes.</p>
+        </div>
+      </div>
+      <div class="cols-2" style="margin-top:0;">
+        <div class="card" style="padding:.9rem 1rem;">
+          <h3 style="font-size:1.05rem; margin-bottom:.25rem;">Home</h3>
+          <p style="font-size:.9rem; line-height:1.4;">Current status, latest vitals, care-team alerts and upcoming appointments.</p>
+        </div>
+        <div class="card" style="padding:.9rem 1rem;">
+          <h3 style="font-size:1.05rem; margin-bottom:.25rem;">Vitals</h3>
+          <p style="font-size:.9rem; line-height:1.4;">Recent readings and history recorded by the care team.</p>
+        </div>
+        <div class="card" style="padding:.9rem 1rem;">
+          <h3 style="font-size:1.05rem; margin-bottom:.25rem;">Meds</h3>
+          <p style="font-size:.9rem; line-height:1.4;">Today's scheduled medicines. Report Taken or Not taken.</p>
+        </div>
+        <div class="card" style="padding:.9rem 1rem;">
+          <h3 style="font-size:1.05rem; margin-bottom:.25rem;">Appointments</h3>
+          <p style="font-size:.9rem; line-height:1.4;">See available doctor slots, book a consultation and review history.</p>
+        </div>
+        <div class="card" style="padding:.9rem 1rem;">
+          <h3 style="font-size:1.05rem; margin-bottom:.25rem;">Documents</h3>
+          <p style="font-size:.9rem; line-height:1.4;">View personal documents and add new records.</p>
+        </div>
+        <div class="card ai-card" style="padding:.9rem 1rem;">
+          <h3 style="font-size:1.05rem; margin-bottom:.25rem;">Wellness <span class="ai-pill">AI Trend</span></h3>
+          <p style="font-size:.9rem; line-height:1.4;">Submit a daily check-in. AI tracks your wellness trend and shares a 7-day summary with your care team.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Resident menu | 6 items</span><span>Home · Vitals · Meds · Appointments · Documents · Wellness</span></div>
+  </section>
+
+  <!-- 8. ADMIN + AI REPORTS -->
+  <section class="slide sand">
+    <div class="eyebrow">Admin | AI Summary</div>
+    <h2 style="font-size:2.35rem; margin-bottom:.35rem;">Admin tools, with AI flagging what needs attention.</h2>
+    <p class="lead" style="font-size:1rem; margin-bottom:.25rem;">Resident oversight and incident follow-up, plus an AI-generated weekly summary. All from one menu.</p>
+    <div class="inline-grid-2" style="gap:.42rem; margin-top:.2rem;">
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Overview</h3><p style="font-size:.78rem; line-height:1.28;">See counts for residents, weekly vitals, open alerts and active staff. Browse residents by Phase, Block and Flat.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Alerts</h3><p style="font-size:.78rem; line-height:1.28;">Review the alert queue, follow severity and status, and open related resident information.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Emergency</h3><p style="font-size:.78rem; line-height:1.28;">Create or edit incident reports; record response, treatment and current situation; save drafts or close reports.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Appointments</h3><p style="font-size:.78rem; line-height:1.28;">Use the week calendar to review requested, confirmed and completed consultations.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Meds</h3><p style="font-size:.78rem; line-height:1.28;">Review the seven-day medication adherence view and filter by Phase, Block and Flat.</p></div>
+      <div class="card ai-card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">System Report <span class="ai-pill">AI Summary</span></h3><p style="font-size:.78rem; line-height:1.28;">AI-generated weekly summary: resident wellness trends, adherence patterns and anomalies flagged for follow-up.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Reports</h3><p style="font-size:.78rem; line-height:1.28;">Browse saved reports and open report details.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Billable</h3><p style="font-size:.78rem; line-height:1.28;">Log a service for a resident, record quantity and notes, and review monthly totals.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Guests</h3><p style="font-size:.78rem; line-height:1.28;">Search guest visits by guest name or resident.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Staff Med</h3><p style="font-size:.78rem; line-height:1.28;">View and maintain staff emergency medical profiles.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Doctors</h3><p style="font-size:.78rem; line-height:1.28;">Add or edit doctor accounts, assign Phases and manage appointment slots.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Setup</h3><p style="font-size:.78rem; line-height:1.28;">Add and manage residents and staff, grant family portal access and edit institution settings.</p></div>
+      <div class="card" style="padding:.48rem .68rem;"><h3 style="font-size:.96rem; margin-bottom:.12rem;">Content</h3><p style="font-size:.78rem; line-height:1.28;">Add educational videos and filter the available content list.</p></div>
+    </div>
+    <div class="footnote"><span>Admin menu | 13 items</span><span>Overview · Alerts · Emergency · Appointments · Meds · Reports · Billable · Guests · Staff Med · Doctors · Setup · Content</span></div>
+  </section>
+
+  <!-- 9. ROLLOUT PLAN -->
+  <section class="slide">
+    <div class="eyebrow">Getting started</div>
+    <h2>Live in six weeks, one phase at a time.</h2>
+    <div style="margin-top:.5rem;">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Setup &amp; Configuration</h3>
+          <p>We configure your home's Phases, Blocks and Flats. Staff and resident accounts are created. AI thresholds are calibrated to your home's baseline. Takes one week.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Staff Training</h3>
+          <p>Nurses, doctors and admin complete a guided walkthrough. AI alerts are reviewed in a live session so staff know what to expect. Two weeks.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Go-Live &amp; Refinement</h3>
+          <p>The portal goes live with AI active. We monitor alert thresholds, gather feedback and refine over three weeks.</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:.5rem;">
+      <p>AI alert thresholds are tuned to your resident population in the first two weeks, so alerts are meaningful and not noisy.</p>
+    </div>
+    <div class="footnote"><span>Typical onboarding: 6 weeks</span><span>Setup · Training · Go-Live</span></div>
+  </section>
+
+  <!-- 10. CLOSING -->
+  <section class="slide hero">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">The next step</div>
+      <h1>Ready to run<br/><span style="color:var(--terra);">a pilot?</span></h1>
+      <p class="tag">Start with one wing or one floor. See the portal and the AI working with real residents before committing to a broader rollout.</p>
+      <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:1rem; align-items:flex-start;">
+        <div style="background:var(--green-800); border-radius:16px; padding:1.2rem 1.6rem; display:inline-flex; align-items:center; gap:1.5rem;">
+          <span style="color:var(--terra-100); font-size:1.05rem; font-weight:600;">Contact Prakrit.ai to schedule a demo</span>
+        </div>
+        <span class="pill" style="background:var(--ai-50);color:var(--ai);border-color:var(--ai-100);">✦ AI-powered care</span>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit.ai</span><span>For Retirement Homes · AI Edition</span></div>
+  </section>
+
+</div>
+
+<script>
+  // Screen only: scale the slide column to fit the window (CSS applies it under @media screen only).
+  const fit = () => document.documentElement.style.setProperty('--fit', Math.min(1, (window.innerWidth - 8) / 1600));
+  window.addEventListener('resize', fit); fit();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit for Retirement Homes — Regular vs AI Implementation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-200:#a8dccb; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-500:#d97445; --terra-700:#b83f1c; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --sand-2:#efece5; --ink:#1a1714; --charcoal:#2e2a25; --muted:#6b655c; --line:#e3ded4; --white:#fff;
+    --good:#2a7a4b; --good-50:#e8f5ee; --warn:#b87c0a; --warn-50:#fef6e0; --bad:#b82a2a;
+    --ai:#4f46e5; --ai-50:#eef2ff; --ai-100:#e0e7ff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { min-height:100%; }
+  body {
+    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--charcoal); background:var(--sand);
+    -webkit-font-smoothing:antialiased; letter-spacing:-.005em;
+  }
+
+  .page { max-width:900px; margin:0 auto; padding:3rem 2rem 5rem; }
+
+  /* Typography */
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:700;
+    color:var(--terra); margin-bottom:.9rem;
+  }
+  h1 { font-size:2.4rem; line-height:1.08; font-weight:800; color:var(--green-800); letter-spacing:-.025em; margin-bottom:.9rem; }
+  h2 { font-size:1.5rem; font-weight:800; color:var(--green-800); letter-spacing:-.015em; margin-bottom:.7rem; }
+  h3 { font-size:1.05rem; font-weight:700; color:var(--green-700); letter-spacing:-.01em; margin-bottom:.5rem; }
+  p  { font-size:1.05rem; line-height:1.6; color:var(--charcoal); }
+  p.muted { color:var(--muted); }
+
+  /* Section spacing */
+  .section { margin-top:3rem; }
+  .section-divider { border:none; border-top:1px solid var(--line); margin:3rem 0 0; }
+
+  /* Pills */
+  .pill { display:inline-flex; align-items:center; gap:.5rem; background:var(--green-50); color:var(--green-700); border:1px solid var(--green-100); border-radius:999px; padding:.4rem 1rem; font-size:.9rem; font-weight:600; }
+  .pill.ai-pill-lg { background:var(--ai-50); color:var(--ai); border-color:var(--ai-100); }
+  .badge-row { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.2rem; }
+
+  /* Cards */
+  .card {
+    background:var(--white); border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.3rem;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .card .ico { width:40px; height:40px; border-radius:10px; background:var(--green-50); color:var(--green-700); display:grid; place-items:center; font-size:1.2rem; font-weight:800; margin-bottom:.75rem; }
+  .card h3 { margin-bottom:.5rem; }
+
+  /* Grid layouts */
+  .cols-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1rem; }
+
+  /* Feature list */
+  ul.feat { list-style:none; margin-top:.3rem; }
+  ul.feat li { font-size:.93rem; padding:.3rem 0 .3rem 1.8rem; position:relative; color:var(--charcoal); line-height:1.4; }
+  ul.feat li::before { content:"✓"; position:absolute; left:0; color:var(--green-400); font-weight:800; }
+
+  /* Comparison table */
+  .table-wrap { border-radius:12px; overflow:hidden; border:1px solid var(--line); margin-top:1.2rem; }
+  table { width:100%; border-collapse:collapse; }
+  thead th { background:var(--green-800); color:#fff; padding:.75rem 1rem; text-align:left; font-size:.88rem; font-weight:700; }
+  thead th:nth-child(2), thead th:nth-child(3) { text-align:center; width:160px; }
+  td { padding:.65rem 1rem; font-size:.93rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:nth-child(odd) td { background:#fff; }
+  tbody tr:nth-child(even) td { background:var(--sand); }
+  td:nth-child(2), td:nth-child(3) { text-align:center; }
+  .yes  { color:var(--good); font-weight:700; font-size:1.05rem; }
+  .no   { color:var(--muted); font-weight:400; }
+  .note { font-size:.85rem; color:var(--muted); display:block; margin-top:.15rem; }
+  .ai-val { color:var(--ai); font-weight:600; font-size:.88rem; }
+  .reg-val { color:var(--charcoal); font-size:.88rem; }
+  .row-label { font-weight:600; color:var(--green-800); }
+  .row-sub { font-size:.83rem; color:var(--muted); font-weight:400; display:block; }
+
+  /* Onboarding cards */
+  .onboard-card { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:1.3rem 1.4rem; border-left:4px solid var(--green-700); }
+  .onboard-card.ai { border-left-color:var(--ai); }
+  .onboard-card h3 { color:var(--green-800); margin-bottom:.7rem; }
+  .onboard-card.ai h3 { color:var(--ai); }
+
+  /* AI inline pill */
+  .ai-pill { display:inline-flex; align-items:center; gap:.3rem; background:var(--ai-50); color:var(--ai); border:1px solid var(--ai-100); border-radius:999px; padding:.15rem .6rem; font-size:.7rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; vertical-align:middle; margin-left:.4rem; }
+
+  /* Footer */
+  .footer { margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); font-family:"DM Mono",monospace; font-size:.75rem; color:var(--muted); letter-spacing:.04em; }
+
+  @media (max-width:640px) {
+    .cols-2 { grid-template-columns:1fr; }
+    h1 { font-size:1.9rem; }
+    td:nth-child(2), td:nth-child(3) { text-align:left; }
+    thead th:nth-child(2), thead th:nth-child(3) { text-align:left; width:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="eyebrow">Prakrit for Retirement Homes</div>
+  <h1>What's included: Regular vs AI</h1>
+  <p class="muted">Both builds include all four portals. The AI build adds Early Warning Scoring after every vitals entry and wellness trend detection from daily check-ins.</p>
+  <div class="badge-row">
+    <span class="pill">Regular</span>
+    <span class="pill ai-pill-lg">✦ AI</span>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <hr class="section-divider">
+  <div class="section">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Regular</th>
+            <th>AI <span class="ai-pill" style="vertical-align:middle;">✦</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="row-label">Resident portal</span><span class="row-sub">6 modules</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Nurse portal</span><span class="row-sub">7 modules</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Doctor portal</span><span class="row-sub">9 modules</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Admin portal</span><span class="row-sub">13 modules</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Vitals recording by nurses</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Medication adherence view</span><span class="row-sub">7-day grid by area</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Shift handover generation</span></td>
+            <td><span class="reg-val">Manual draft</span></td>
+            <td><span class="ai-val">AI writes the note</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Appointment calendar</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Emergency logging and alerts</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Guest visit tracking</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Family portal access</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Early Warning Score per resident</span><span class="row-sub">computed after every vitals save</span></td>
+            <td><span class="no">—</span></td>
+            <td><span class="ai-val">✓ After every vitals save</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Deterioration alert to doctor</span></td>
+            <td><span class="reg-val">Nurse calls manually</span></td>
+            <td><span class="ai-val">Fires automatically on threshold</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Clinical narrative with alert</span><span class="row-sub">trend, trigger reading, missed meds</span></td>
+            <td><span class="no">—</span></td>
+            <td><span class="ai-val">✓ AI-written, included with every alert</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Resident risk sorting (nurse home)</span></td>
+            <td><span class="reg-val">Alphabetical / location</span></td>
+            <td><span class="ai-val">By EWS — highest risk first</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Pre-round briefing card</span><span class="row-sub">per resident, before the round</span></td>
+            <td><span class="no">—</span></td>
+            <td><span class="ai-val">✓ Auto-generated per resident</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Medication heatmap sorting</span></td>
+            <td><span class="reg-val">By location</span></td>
+            <td><span class="ai-val">AI sorts by lowest adherence</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Wellness trend detection</span><span class="row-sub">from daily resident check-ins</span></td>
+            <td><span class="reg-val">Raw check-in history</span></td>
+            <td><span class="ai-val">AI flags 7-day declining patterns</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Weekly summary for admin</span></td>
+            <td><span class="reg-val">Manual report</span></td>
+            <td><span class="ai-val">AI-generated summary with anomalies</span></td>
+          </tr>
+          <tr>
+            <td><span class="row-label">Alert threshold calibration</span></td>
+            <td><span class="no">N/A</span></td>
+            <td><span class="ai-val">Tuned to your resident baseline in onboarding</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+</div>
+</body>
+</html>
