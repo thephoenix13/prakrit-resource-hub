@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prakrit — Concept Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:  #0d3b2e;
+  --terra:   #c85b2a;
+  --sand:    #f6f4f0;
+  --ink:     #1a1a1a;
+  --muted:   #5a6b63;
+  --rule:    #d4d9d6;
+  --serif:   'Source Serif 4', Georgia, serif;
+  --sans:    'DM Sans', -apple-system, sans-serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 15px; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--sand);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  justify-content: center;
+  padding: 3vh 4vw;
+}
+
+.page {
+  width: 100%;
+  max-width: 860px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+/* ── Header ── */
+.header {
+  background: var(--forest);
+  padding: 2.2rem 2.8rem 1.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.wordmark {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+.wordmark span { color: var(--terra); }
+.tagline {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(255,255,255,.82);
+  line-height: 1.35;
+  margin-top: .45rem;
+  max-width: 40ch;
+}
+.header-meta { text-align: right; flex-shrink: 0; }
+.meta-row { margin-top: .4rem; }
+.meta-row:first-child { margin-top: 0; }
+.meta-label {
+  font-family: var(--mono);
+  font-size: .56rem;
+  color: rgba(255,255,255,.38);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.meta-val {
+  font-family: var(--mono);
+  font-size: .73rem;
+  color: rgba(255,255,255,.58);
+  margin-top: .1rem;
+}
+
+/* ── Page 2 mini-header ── */
+.mini-header {
+  background: var(--forest);
+  padding: .8rem 2.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.mini-wordmark {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+.mini-wordmark span { color: var(--terra); }
+.mini-rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,.18);
+}
+.mini-label {
+  font-family: var(--mono);
+  font-size: .58rem;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* ── Body grid ── */
+.body {
+  padding: 1.8rem 2.8rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.4rem;
+}
+.full { grid-column: 1 / -1; }
+.divider {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+  margin: .15rem 0;
+}
+
+/* ── Sections ── */
+.section {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+}
+.section.no-border { border-top: none; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: .5rem;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  margin-bottom: .55rem;
+}
+p {
+  font-size: .87rem;
+  line-height: 1.65;
+  color: #3a3a3a;
+}
+p + p { margin-top: .45rem; }
+
+/* ── Bullet lists ── */
+ul.bullets {
+  list-style: none;
+  margin-top: .55rem;
+  display: flex;
+  flex-direction: column;
+  gap: .32rem;
+}
+ul.bullets li {
+  font-size: .85rem;
+  color: #3a3a3a;
+  padding-left: 1.1rem;
+  position: relative;
+  line-height: 1.52;
+}
+ul.bullets li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--terra);
+  font-family: var(--mono);
+  font-size: .64rem;
+  top: .08em;
+}
+ul.bullets li strong { color: var(--forest); font-weight: 600; }
+
+/* ── Stat band ── */
+.stat-band {
+  display: flex;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-top: .65rem;
+  margin-bottom: .6rem;
+}
+.stat {
+  flex: 1;
+  padding: .6rem .4rem;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+}
+.stat:last-child { border-right: none; }
+.sv {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.sv .u { font-size: .88rem; color: var(--terra); }
+.sl {
+  font-family: var(--mono);
+  font-size: .53rem;
+  color: var(--muted);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-top: .26rem;
+  line-height: 1.4;
+}
+
+/* ── Use-case grid ── */
+.use-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7rem;
+  margin-top: .65rem;
+}
+.use-card {
+  background: var(--sand);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: .85rem .95rem;
+  break-inside: avoid;
+}
+.uc-label {
+  font-family: var(--mono);
+  font-size: .54rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .3rem;
+}
+.use-card h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .86rem;
+  color: var(--forest);
+  margin-bottom: .3rem;
+}
+.use-card p {
+  font-size: .81rem;
+  color: #4a4a4a;
+  line-height: 1.55;
+}
+
+/* ── Insurance section ── */
+.insurance-band {
+  grid-column: 1 / -1;
+  background: rgba(13,59,46,.05);
+  border: 1px solid rgba(13,59,46,.12);
+  border-radius: 3px;
+  margin-top: .3rem;
+  overflow: hidden;
+}
+.ins-header {
+  background: var(--forest);
+  padding: .75rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+}
+.ins-eyebrow {
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+}
+.ins-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+.ins-body {
+  padding: 1rem 1.2rem 1.1rem;
+}
+.ins-body > p {
+  font-size: .86rem;
+  color: #3a3a3a;
+  line-height: 1.6;
+  margin-bottom: .6rem;
+}
+.ins-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem .9rem;
+}
+.ins-item {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+}
+.ins-item .ik {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .82rem;
+  color: var(--forest);
+}
+.ins-item .iv {
+  font-size: .81rem;
+  color: #4a4a4a;
+  line-height: 1.5;
+}
+
+/* ── Callout ── */
+.callout {
+  grid-column: 1 / -1;
+  border-left: 3px solid var(--terra);
+  border-radius: 0 3px 3px 0;
+  padding: .75rem 1rem;
+  margin: .4rem 0;
+  background: rgba(200,91,42,.04);
+}
+.callout p {
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--forest);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* ── Footer ── */
+.footer {
+  border-top: 1px solid var(--rule);
+  padding: .85rem 2.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.foot-l, .foot-r {
+  font-family: var(--mono);
+  font-size: .61rem;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+.foot-r { text-align: right; }
+.foot-r strong { color: var(--forest); font-weight: 500; }
+
+/* ── Page break ── */
+.pg2 {
+  break-before: page;
+  border-top: 2px solid var(--rule);
+}
+
+/* ── Print ── */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html { font-size: 13px; }
+  body { display: block; background: #fff; padding: 0; min-height: unset; }
+  .page { border: none; border-radius: 0; max-width: 100%; width: 100%; }
+  .pg2 { border-top: none; }
+  .header { padding: 1.8rem 2.4rem 1.5rem; }
+  .body { padding: 1.4rem 2.4rem 1.5rem; }
+  .mini-header { padding: .65rem 2.4rem; }
+  .section { padding: .8rem 0; }
+  .ins-header { padding: .6rem 1rem; }
+  .ins-body { padding: .8rem 1rem .85rem; }
+  .footer { padding: .7rem 2.4rem; }
+  .use-card { break-inside: avoid; padding: .7rem .8rem; }
+  .use-grid { break-inside: avoid; gap: .55rem; margin-top: .5rem; }
+  .insurance-band { break-inside: avoid; }
+  .ins-grid { break-inside: avoid; gap: .4rem .8rem; }
+  .section { break-inside: avoid; }
+  .callout { break-inside: avoid; padding: .6rem .9rem; }
+  .stat-band { break-inside: avoid; }
+  .footer { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════════════════════ PAGE 1 ═══════════════════════════════ -->
+
+  <div class="header">
+    <div>
+      <div class="wordmark">prakrit<span>.ai</span></div>
+      <div class="tagline">A person's complete health intelligence —<br/>built continuously, wherever care happens.</div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-row"><div class="meta-label">Document</div><div class="meta-val">Concept Note</div></div>
+      <div class="meta-row" style="margin-top:.5rem;"><div class="meta-label">Date</div><div class="meta-val">December 2026</div></div>
+
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- Problem -->
+    <div class="section no-border full" style="padding-top:1.3rem;">
+      <div class="eyebrow">The Problem</div>
+      <h2>Your family's health story is scattered across providers, and every new doctor starts from scratch.</h2>
+      <ul class="bullets">
+        <li>Reports on a phone. Prescriptions on paper. The last specialist's notes in an email nobody could find</li>
+        <li>At every new hospital, the same form filled from memory: name, age, blood group, current medications</li>
+        <li>Managing health across parents, in-laws, grandparents, and chronic conditions is a full-time job</li>
+        <li>Most of it happens on WhatsApp threads and sticky notes: scattered, context-free, unreliable</li>
+        <li>All the information exists somewhere. No one has assembled it into a record that travels with the person</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- What Prakrit is -->
+    <div class="section full">
+      <div class="eyebrow">What We've Built</div>
+      <h2>Prakrit is a family health intelligence platform.</h2>
+      <ul class="bullets">
+        <li>Captures, organises, and explains a person's complete health history: documents, medications, vitals, consultations, and trends</li>
+        <li>Makes that intelligence available to the family and to any care provider, in real time</li>
+        <li>Accessible as a web app — and through WhatsApp as well, where families already are</li>
+        <li>One platform that spans home, clinic, hospital, and care home, with the record following the person throughout</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Ask Prakrit — left -->
+    <div class="section">
+      <div class="eyebrow">Ask Prakrit</div>
+      <h2>The health assistant that actually knows your family.</h2>
+      <ul class="bullets">
+        <li>Answers drawn from your family's actual records: reports, medications, conditions, and history</li>
+        <li>Upload a lab report and get a plain-language explanation of what the numbers actually mean in context</li>
+        <li>Ask what an HbA1c of 7.4 means for someone who's been at 6.9 for two years</li>
+        <li>Get a summary of a family member's last six months to take into the next consultation</li>
+        <li>Set medication reminders that actually account for the full schedule across multiple people</li>
+        <li>Use voice if typing is a barrier — the assistant works in natural conversation too</li>
+      </ul>
+    </div>
+
+    <!-- Intelligence layer — right -->
+    <div class="section">
+      <div class="eyebrow">The Intelligence Layer</div>
+      <h2>A person's health, on a platter.</h2>
+      <ul class="bullets">
+        <li>Builds a richer picture of the person's health with every interaction, adding to it rather than replacing it at each visit</li>
+        <li>Complete, chronological health timeline — every document in one place</li>
+        <li>Every lab report, prescription, and scan read and explained in plain language</li>
+        <li>Trends across reports — blood pressure, HbA1c, weight, kidney function over months and years</li>
+        <li>Medication schedule with reminders, refill alerts, and adherence tracking</li>
+        <li>Emergency card: blood type, allergies, current meds — shareable in seconds</li>
+        <li>Family profiles — one account, everyone covered, each record kept separate</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <p>"The health record travels with the person, not locked to any one provider, clinic, or care setting. Every family we have spoken to has needed exactly this."</p>
+    </div>
+
+  </div><!-- /page 1 body -->
+
+
+  <!-- ═══════════════════════════════ PAGE 2 ═══════════════════════════════ -->
+
+  <div class="pg2">
+    <div class="mini-header">
+      <div class="mini-wordmark">prakrit<span>.ai</span></div>
+      <div class="mini-rule"></div>
+      <div class="mini-label">Concept Note — continued</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- Use Cases -->
+    <div class="section no-border full" style="padding-top:1.3rem;">
+      <div class="eyebrow">Where the Intelligence Lands</div>
+      <h2>The same record. Useful everywhere care happens.</h2>
+      <div class="use-grid">
+        <div class="use-card">
+          <div class="uc-label">Family &amp; Home</div>
+          <h3>Managing health before it becomes a crisis</h3>
+          <ul class="bullets">
+            <li>Medication reminders for every person in the family, at the right time</li>
+            <li>Reports uploaded, read, and explained in minutes</li>
+            <li>Health questions answered at 11pm when the doctor isn't reachable</li>
+            <li>The record builds itself continuously, with no manual upkeep needed</li>
+          </ul>
+        </div>
+        <div class="use-card">
+          <div class="uc-label">Specialist Visits</div>
+          <h3>Walk in with the full story already told</h3>
+          <ul class="bullets">
+            <li>Entire history structured, timestamped, and ready when the patient walks in</li>
+            <li>Trends already calculated, with no need to piece together what another doctor said</li>
+            <li>Nothing needs to be retold or recovered from memory</li>
+            <li>The consultation can go further in the same time</li>
+          </ul>
+        </div>
+        <div class="use-card">
+          <div class="uc-label">Retirement &amp; Senior Living Homes</div>
+          <h3>Families stay connected. Staff stay informed.</h3>
+          <ul class="bullets">
+            <li>Vitals logged and care notes structured for each resident automatically</li>
+            <li>Family updates sent without anyone calling the nursing desk</li>
+            <li>Built on the resident's existing Prakrit record — nothing lost on admission</li>
+            <li>Staff have context from day one</li>
+          </ul>
+        </div>
+        <div class="use-card">
+          <div class="uc-label">Hospital Admissions</div>
+          <h3>History ready on arrival</h3>
+          <ul class="bullets">
+            <li>Patient history already structured on arrival, so admission takes minutes rather than hours</li>
+            <li>Ward staff log vitals on any phone, without special training</li>
+            <li>Doctors get alerts the moment something changes</li>
+            <li>Families receive updates after each round without calling the ward</li>
+            <li>Discharge summary auto-generated from everything logged during the stay</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Business model — left -->
+    <div class="section">
+      <div class="eyebrow">Business Model</div>
+      <h2>Built for families, extended to care settings.</h2>
+      <ul class="bullets">
+        <li><strong>B2C:</strong> Families subscribe to keep health records organised, understood, and always accessible</li>
+        <li>The intelligence layer for the home — and the foundation on which everything else is built</li>
+        <li><strong>B2B:</strong> Retirement homes, hospitals, and specialist networks license a SaaS care layer</li>
+        <li>Brings structured patient intelligence into existing workflows without replacing them</li>
+        <li>The same portal that shows vitals in hospital shows home vitals after discharge, so the record is continuous on both sides</li>
+      </ul>
+    </div>
+
+    <!-- Where we are — right -->
+    <div class="section">
+      <div class="eyebrow">Where We Are</div>
+      <h2>Live, growing, and building the category.</h2>
+      <div class="stat-band">
+        <div class="stat">
+          <div class="sv">3<span class="u">L+</span></div>
+          <div class="sl">Users on<br/>the platform</div>
+        </div>
+        <div class="stat">
+          <div class="sv">3<span class="u">+</span></div>
+          <div class="sl">Specialist<br/>verticals live</div>
+        </div>
+        <div class="stat">
+          <div class="sv">1<span class="u"></span></div>
+          <div class="sl">Patent<br/>filed</div>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>Web app live at prakrit.ai; Ask Prakrit WhatsApp bot active</li>
+        <li>Specialist integrations live: oncology, metabolic health, general practice</li>
+        <li>Compliance built for NABH, ABDM, and DPDP requirements</li>
+        <li>Patent filed: February 2026</li>
+        <li>Founded and built in Pune; product and support managed in-house</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Insurance section -->
+    <div class="insurance-band full">
+      <div class="ins-header">
+        <div>
+          <div class="ins-eyebrow">Partnership Opportunity</div>
+          <div class="ins-title">Why insurance companies should work with Prakrit</div>
+        </div>
+      </div>
+      <div class="ins-body">
+        <ul class="bullets" style="margin-bottom:.6rem;">
+          <li>Three hard problems every insurer faces: pricing risk accurately, processing claims without fraud, and keeping policyholders healthy enough not to claim</li>
+          <li>Prakrit creates the longitudinal health record that makes all three easier</li>
+          <li>Brings 3 lakh users who are already actively managing their health, the population most likely to respond to insurance products</li>
+        </ul>
+        <div class="ins-grid">
+          <div class="ins-item">
+            <div class="ik">Better underwriting, faster</div>
+            <div class="iv">Policyholders who use Prakrit come with structured, verified health timelines. Risk assessment based on those timelines rather than self-reported questionnaires.</div>
+          </div>
+          <div class="ins-item">
+            <div class="ik">Claims that verify themselves</div>
+            <div class="iv">When a claim is filed, the health record is already there — timestamped, structured, and comprehensive. Verification that takes weeks can happen in hours.</div>
+          </div>
+          <div class="ins-item">
+            <div class="ik">Medication adherence at scale</div>
+            <div class="iv">Members who track medications through Prakrit show measurable adherence improvement. Fewer missed doses means fewer complications, fewer hospitalisations, fewer large claims.</div>
+          </div>
+          <div class="ins-item">
+            <div class="ik">Intervention before the event</div>
+            <div class="iv">The platform flags health trends — a rising HbA1c, escalating BP readings — before they become crises. Insurers can reach those members before hospitalisation or a large claim occurs.</div>
+          </div>
+          <div class="ins-item">
+            <div class="ik">Meaningful fraud reduction</div>
+            <div class="iv">A continuous, longitudinal health timeline makes it substantially harder to conceal pre-existing conditions or misrepresent medical history at the point of claim.</div>
+          </div>
+          <div class="ins-item">
+            <div class="ik">A health-active distribution channel</div>
+            <div class="iv">Prakrit's 3 lakh users are already actively managing their health, the population most likely to respond to health, term, and critical illness cover.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page 2 body -->
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="foot-l">prakrit.ai &nbsp;·&nbsp; Pune, India &nbsp;·&nbsp; hello@prakrit.ai</div>
+    <div class="foot-r">
+      This document is shared in confidence for discussion purposes only.<br/>
+      <strong>Not for further distribution without permission.</strong>
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

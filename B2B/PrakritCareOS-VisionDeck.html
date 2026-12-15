@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prakrit Care OS — Vision for Institutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── DESIGN TOKENS ─────────────────────────────────────────────────────── */
+  :root {
+    --green-900:#061f18; --green-800:#0d3b2e; --green-700:#145040; --green-600:#1c6852;
+    --green-400:#3da07f; --green-200:#a8dccb; --green-100:#d6f0e7; --green-50:#edf8f3;
+    --terra:#c85b2a; --terra-500:#d97445; --terra-700:#b83f1c; --terra-100:#fce8db; --terra-50:#fdf4ef;
+    --sand:#f6f4f0; --sand-2:#efece5; --ink:#1a1714; --charcoal:#2e2a25; --muted:#6b655c; --line:#e3ded4; --white:#fff;
+    --good:#2a7a4b; --good-50:#e8f5ee; --warn:#b87c0a; --warn-50:#fef6e0; --bad:#b82a2a;
+  }
+
+  /* ── RESET + BASE ──────────────────────────────────────────────────────── */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--charcoal); background:#e7e3da;
+    -webkit-font-smoothing:antialiased; letter-spacing:-.005em;
+  }
+
+  /* ── DECK + SLIDE ──────────────────────────────────────────────────────── */
+  .deck { height:100vh; overflow:hidden; }
+  .slide {
+    display:none; height:100vh; width:100vw; padding:6vh 7vw;
+    flex-direction:column; justify-content:center; position:relative;
+    background:var(--white); overflow:hidden;
+  }
+  .slide.active { display:flex; }
+  .slide.sand   { background:var(--sand); }
+  .hero {
+    background:
+      radial-gradient(120% 80% at 78% 18%, var(--green-50) 0%, rgba(237,248,243,0) 55%),
+      radial-gradient(90% 70% at 12% 92%, var(--terra-50) 0%, rgba(253,244,239,0) 50%),
+      var(--white);
+  }
+
+  /* ── TYPOGRAPHY ────────────────────────────────────────────────────────── */
+  .eyebrow {
+    text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:700;
+    color:var(--terra); margin-bottom:1.1rem;
+  }
+  h1 { font-size:4.2rem; line-height:1.04; font-weight:800; color:var(--green-800); letter-spacing:-.03em; }
+  h2 { font-size:2.7rem; line-height:1.08; font-weight:800; color:var(--green-800); letter-spacing:-.02em; margin-bottom:1.4rem; }
+  h3 { font-size:1.2rem; font-weight:700; color:var(--green-700); letter-spacing:-.01em; }
+  p  { font-size:1.22rem; line-height:1.6; color:var(--charcoal); max-width:62ch; }
+  p.lead { font-size:1.5rem; line-height:1.5; color:var(--muted); max-width:54ch; }
+  .hero h1 { font-size:4.7rem; }
+  .hero .tag { font-size:1.45rem; color:var(--muted); margin-top:1.4rem; max-width:50ch; line-height:1.45; }
+  .muted  { color:var(--muted); }
+  .accent { color:var(--terra); }
+  .grn    { color:var(--green-700); }
+
+  /* ── LAYOUT HELPERS ────────────────────────────────────────────────────── */
+  .cols   { display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center; }
+  .cols-top { align-items:start; }
+  .cols-2 { display:grid; grid-template-columns:1fr 1fr;          gap:1.3rem; margin-top:.4rem; }
+  .cols-3 { display:grid; grid-template-columns:repeat(3,1fr);    gap:1.3rem; margin-top:.4rem; }
+  .cols-4 { display:grid; grid-template-columns:repeat(4,1fr);    gap:1.2rem; margin-top:.4rem; }
+
+  /* ── CARDS ─────────────────────────────────────────────────────────────── */
+  .card {
+    background:var(--white); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.45rem;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .slide.sand .card { background:#fff; }
+  .card .ico { width:44px;height:44px;border-radius:11px;background:var(--green-50);color:var(--green-700);display:grid;place-items:center;font-size:1.35rem;margin-bottom:.85rem; }
+  .card h3 { margin-bottom:.4rem; }
+  .card p  { font-size:1.02rem; color:var(--muted); line-height:1.5; }
+
+  /* ── PILLS / BADGES ────────────────────────────────────────────────────── */
+  .pill    { display:inline-flex; align-items:center; gap:.5rem; background:var(--green-50); color:var(--green-700); border:1px solid var(--green-100); border-radius:999px; padding:.4rem 1rem; font-size:.95rem; font-weight:600; }
+  .pill-sm { font-size:.74rem; padding:.22rem .65rem; }
+  .badge-row { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.6rem; }
+
+  /* ── LISTS ─────────────────────────────────────────────────────────────── */
+  ul.feat { list-style:none; margin-top:.4rem; }
+  ul.feat li { font-size:1.02rem; padding:.45rem 0 .45rem 2rem; position:relative; color:var(--charcoal); }
+  ul.feat li::before { content:"✓"; position:absolute; left:0; color:var(--green-400); font-weight:800; }
+
+  /* ── CALLOUT ────────────────────────────────────────────────────────────── */
+  .callout { border-left:4px solid var(--terra); background:var(--terra-50); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem; }
+  .callout p { font-size:1.05rem; color:var(--green-800); font-weight:600; line-height:1.55; margin:0; max-width:none; }
+
+  /* ── PHASE / AGENT BLOCKS ──────────────────────────────────────────────── */
+  .phase-blk { border-radius:14px; overflow:hidden; margin-bottom:.7rem; }
+  .phase-hd  { display:flex; align-items:center; gap:1rem; background:var(--green-800); padding:.85rem 1.2rem; }
+  .phase-hd .ico-lbl { font-size:1.5rem; min-width:36px; }
+  .phase-hd .ttl  { font-size:1.05rem; font-weight:700; color:#fff; }
+  .phase-hd .sub  { font-size:.8rem; color:var(--green-200); margin-top:.12rem; }
+  .phase-body { padding:.7rem 1.2rem; background:var(--sand); }
+  .phase-body ul.feat li { font-size:.95rem; padding:.35rem 0 .35rem 1.8rem; }
+
+  /* ── CHROME ─────────────────────────────────────────────────────────────── */
+  .footnote { position:absolute; bottom:3.2vh; left:7vw; right:7vw; font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; }
+  .progress  { position:fixed; top:0; left:0; height:3px; background:var(--green-700); z-index:60; transition:width .25s ease; }
+  .counter   { position:fixed; bottom:20px; left:24px; color:var(--muted); font-size:.82rem; z-index:50; font-family:"DM Mono",monospace; }
+  .nav       { position:fixed; bottom:16px; right:22px; display:flex; gap:8px; z-index:50; }
+  .nav button { background:#fff; border:1px solid var(--line); color:var(--green-800); border-radius:9px; width:40px;height:40px; font-size:1.2rem; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .nav button:hover { background:var(--green-50); }
+
+  /* ── MOBILE ─────────────────────────────────────────────────────────────── */
+  @media (max-width: 680px) {
+    .slide {
+      padding: 20px 18px 72px;
+      justify-content: flex-start;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .slide > div[style*="margin:auto"] { margin: 1.5rem 0 0 !important; }
+
+    h1, .hero h1 { font-size: 2.2rem !important; letter-spacing: -.02em !important; }
+    h2 { font-size: 1.55rem !important; margin-bottom: .7rem !important; line-height: 1.15 !important; }
+    h3 { font-size: 1rem !important; }
+    p  { font-size: .97rem !important; }
+    p.lead, .hero .tag { font-size: 1rem !important; margin-top: .9rem !important; max-width: none !important; }
+    .eyebrow { margin-bottom: .6rem; font-size: .7rem; }
+
+    /* collapse all grids to single column */
+    .cols, .cols-2, .cols-3, .cols-4,
+    [style*="grid-template-columns"] {
+      grid-template-columns: 1fr !important;
+      gap: .8rem !important;
+    }
+
+    /* agents grid: allow 2 cols on wider phones */
+    .agents-grid { grid-template-columns: 1fr 1fr !important; }
+
+    /* span-2 on agents row: reset */
+    [style*="grid-column:span 2"] { grid-column: span 1 !important; }
+
+    .badge-row { margin-top: .9rem !important; gap: .4rem; }
+    .pill { font-size: .8rem; padding: .3rem .75rem; }
+
+    /* phase blocks */
+    .phase-blk { margin-bottom: .5rem; }
+    .phase-hd { padding: .7rem 1rem; }
+    .phase-body { padding: .6rem 1rem; }
+
+    /* cards */
+    .card { padding: 1rem 1.1rem; }
+    .card .ico { width: 36px; height: 36px; font-size: 1.1rem; margin-bottom: .6rem; }
+
+    /* callout */
+    .callout { padding: .85rem 1rem; }
+    .callout p { font-size: .92rem !important; }
+
+    /* gap cards */
+    .gap-card { padding: .8rem .9rem; }
+
+    /* footnote: unpin from bottom, become inline */
+    .footnote {
+      position: relative !important;
+      bottom: auto !important; left: auto !important; right: auto !important;
+      margin-top: 1.2rem;
+      flex-direction: column;
+      gap: .25rem;
+      font-size: .72rem;
+    }
+
+    /* nav: larger tap targets */
+    .nav button { width: 46px; height: 46px; font-size: 1.4rem; }
+    .counter { font-size: .75rem; bottom: 24px; }
+
+    /* hero closing contact bar */
+    [style*="display:inline-flex"][style*="gap:1.5rem"] {
+      flex-direction: column !important;
+      gap: .5rem !important;
+      width: 100% !important;
+    }
+
+    /* roadmap rows: stack label above track */
+    [style*="grid-template-columns:7rem 1fr"] {
+      grid-template-columns: 1fr !important;
+      gap: .5rem !important;
+    }
+
+    /* step numbers on closing */
+    [style*="grid-template-columns:1fr 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  @media print {
+    @page { size:1280px 720px; margin:0; }
+    body { background:#fff; }
+    .deck { height:auto; overflow:visible; }
+    .slide { display:flex !important; page-break-after:always; height:100vh; }
+    .nav,.counter,.progress { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar" class="progress" style="width:0"></div>
+<div class="deck">
+
+  <!-- ═══════════════════════════
+       SLIDE 1 — COVER
+       ═══════════════════════════ -->
+  <section class="slide hero">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">Vision · November 2026</div>
+      <h1>Prakrit Care OS<br/><span style="color:var(--terra);">for Institutions</span></h1>
+      <p class="tag">The care system that follows the patient home.</p>
+      <div class="badge-row">
+        <span class="pill">Partner Vision Document</span>
+        <span class="pill">Prakrit Health Technologies</span>
+        <span class="pill">November 2026</span>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>prakrit.ai</span>
+      <span>+91 77022 21700</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 2 — THE BROKEN CHAIN
+       ═══════════════════════════ -->
+  <section class="slide sand">
+    <div class="eyebrow">The problem</div>
+    <h2 style="margin-bottom:.7rem;">Care ends at the door.</h2>
+    <div class="cols cols-top" style="gap:2.5rem; margin-top:.5rem;">
+      <div>
+        <p>A patient spends 5 days in a ward. The doctor knows everything — vitals, history, medications, the conversation at 3am. The family knows almost nothing. On discharge day, a paper summary changes hands. The relationship ends there.</p>
+        <div class="callout" style="margin-top:1.5rem;">
+          <p>The handover gap is not a paperwork problem. No system today connects the ward to the home. That is the actual gap.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="card">
+          <div class="ico">🏥</div>
+          <h3>Inside the ward</h3>
+          <p>Clinicians carry the full picture — vitals, notes, care decisions — in a system the family cannot see.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📋</div>
+          <h3>At discharge</h3>
+          <p>Someone hands over a printed summary. It is usually technical, sometimes incomplete, and almost never in the patient's language.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🏠</div>
+          <h3>At home</h3>
+          <p>Family navigates follow-up, medications, and warning signs alone — with no line back to the care team.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit Care OS — Vision 2026</span></div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 3 — THE VISION
+       ═══════════════════════════ -->
+  <section class="slide hero">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">The vision</div>
+      <h1>Ward and family,<br/><span style="color:var(--terra);">connected in real time.</span></h1>
+      <p class="tag" style="max-width:58ch;">A care system where the ward and the home stay connected, in the patient's language, on a phone the family already uses.</p>
+    </div>
+    <div class="footnote">
+      <span>Prakrit Care OS — Vision 2026</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 4 — WHAT MAKES THIS POSSIBLE
+       ═══════════════════════════ -->
+  <section class="slide">
+    <div class="eyebrow">The unfair advantage</div>
+    <h2 style="margin-bottom:.8rem;">We already live in the family's phone.</h2>
+    <div class="cols cols-top" style="gap:3rem;">
+      <div>
+        <p>No hospital software has the relationship with the family that Prakrit does. We start from both ends of the care journey — the ward and the home — and close the loop between them.</p>
+        <p style="margin-top:1rem;">Families already use Prakrit on WhatsApp for everyday health questions. When a family member is admitted, that same number becomes the line back to the ward. No new app. Nothing new to learn.</p>
+        <div class="callout" style="margin-top:1.4rem;">
+          <p>No other platform connects the ward to the family. That is the gap we fill.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="card">
+          <div class="ico">💬</div>
+          <h3>WhatsApp-native</h3>
+          <p>Families receive discharge summaries, reminders, and care instructions on WhatsApp — no app, no login, no onboarding.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🌐</div>
+          <h3>Multilingual by default</h3>
+          <p>Prakrit translates clinical content into 8+ Indian languages. The family reads it in the language they think in.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔗</div>
+          <h3>Both ends at once</h3>
+          <p>We onboard the hospital at one end and the family at the other. The chain closes from both directions.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit Care OS — Vision 2026</span></div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 5 — THE PRODUCT
+       ═══════════════════════════ -->
+  <section class="slide sand">
+    <div class="eyebrow">The platform</div>
+    <h2 style="margin-bottom:.7rem;">One core. Every care setting.</h2>
+    <p style="max-width:60ch; margin-bottom:1.5rem;">Prakrit Care OS runs a single shared core — patient identity, care record, AI reasoning, language layer — with modules that institutions turn on based on their context.</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem;">
+      <div class="card" style="border-top:4px solid var(--terra);">
+        <h3>Ward Care</h3>
+        <p>Vitals, rounds, shift handover, priority alerts. The care record that runs the floor.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--terra);">
+        <h3>Doctor Workflow</h3>
+        <p>AI-drafted notes and discharge summaries. One-tap sign-off. No re-typing.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--terra);">
+        <h3>Discharge to Home</h3>
+        <p>Signed summary delivered to family on WhatsApp. Post-discharge reminders for 30 days.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--green-400);">
+        <h3>Family Layer</h3>
+        <p>Real-time updates for the family while the patient is admitted. Care in their language.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--green-400);">
+        <h3>OPD & Clinics</h3>
+        <p>Appointment flow, pre-visit intake, post-visit instructions. Same platform, lighter footprint.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--green-400);">
+        <h3>Care at Home</h3>
+        <p>Chronic condition monitoring, medication adherence, family health assistant — after discharge.</p>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit Care OS — Vision 2026</span><span style="color:var(--green-700); font-weight:600;">Orange modules live today · Green modules on the roadmap</span></div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 6 — AGENTS AT WORK
+       ═══════════════════════════ -->
+  <section class="slide">
+    <div class="eyebrow">How it runs</div>
+    <h2 style="margin-bottom:.5rem;">Seven agents. Every day.</h2>
+    <p style="max-width:68ch; margin-bottom:.9rem; font-size:1rem; color:var(--muted);">Each agent handles one job continuously — so the team doesn't have to chase it.</p>
+    <div class="agents-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:.7rem;">
+
+      <div style="background:var(--green-800); border-radius:12px; padding:.85rem 1rem;">
+        <div style="font-size:1.3rem; margin-bottom:.35rem;">📞</div>
+        <div style="font-size:.95rem; font-weight:700; color:#fff; margin-bottom:.3rem;">Front Desk</div>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="font-size:.8rem; color:var(--green-200); line-height:1.45; padding:.15rem 0;">Answers calls and WhatsApp queries</li>
+          <li style="font-size:.8rem; color:var(--green-200); line-height:1.45; padding:.15rem 0;">Books appointments, sends confirmations</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem;">
+        <div style="font-size:1.3rem; margin-bottom:.35rem;">🔁</div>
+        <div style="font-size:.95rem; font-weight:700; color:var(--green-800); margin-bottom:.3rem;">Recall</div>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Contacts patients due for follow-up</li>
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Books them back in automatically</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem;">
+        <div style="font-size:1.3rem; margin-bottom:.35rem;">🚫</div>
+        <div style="font-size:.95rem; font-weight:700; color:var(--green-800); margin-bottom:.3rem;">No-Show</div>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Follows up on missed appointments</li>
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Fills empty slots from the waitlist</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem;">
+        <div style="font-size:1.3rem; margin-bottom:.35rem;">📋</div>
+        <div style="font-size:.95rem; font-weight:700; color:var(--green-800); margin-bottom:.3rem;">Treatment Plan</div>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Sends care plan with explanation</li>
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Follows up after 3 days if no reply</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem;">
+        <div style="font-size:1.3rem; margin-bottom:.35rem;">🧾</div>
+        <div style="font-size:.95rem; font-weight:700; color:var(--green-800); margin-bottom:.3rem;">Insurance</div>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Prepares claim paperwork pre-discharge</li>
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Flags missing documents before the patient leaves</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem;">
+        <div style="font-size:1.3rem; margin-bottom:.35rem;">⭐</div>
+        <div style="font-size:.95rem; font-weight:700; color:var(--green-800); margin-bottom:.3rem;">Reviews</div>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Requests feedback the next day</li>
+          <li style="font-size:.8rem; color:var(--muted); line-height:1.45; padding:.15rem 0;">Flags unhappy responses to the owner immediately</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--white); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; grid-column:span 2;">
+        <div style="display:flex; gap:.8rem; align-items:flex-start;">
+          <div style="font-size:1.3rem; flex-shrink:0;">⚙️</div>
+          <div>
+            <div style="font-size:.95rem; font-weight:700; color:var(--green-800); margin-bottom:.3rem;">Clinic Operations</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:.2rem .8rem;">
+              <div style="font-size:.8rem; color:var(--muted); line-height:1.45;">Manages stock and proposes reorders</div>
+              <div style="font-size:.8rem; color:var(--muted); line-height:1.45;">Maintains sterilisation and compliance logs</div>
+              <div style="font-size:.8rem; color:var(--muted); line-height:1.45;">Tracks staff rosters and shift coverage</div>
+              <div style="font-size:.8rem; color:var(--muted); line-height:1.45;">Surfaces operational gaps before they become problems</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="footnote"><span>Prakrit Care OS — Vision 2026</span><span>Agents draft, route and alert. Every decision that affects the patient is reviewed by a human.</span></div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 7 — WHAT CHANGES
+       ═══════════════════════════ -->
+  <section class="slide sand">
+    <div class="eyebrow">The shift</div>
+    <h2 style="margin-bottom:.7rem;">What the institution feels.</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin-top:.3rem;">
+
+      <div>
+        <div style="font-size:.72rem; text-transform:uppercase; letter-spacing:.14em; font-weight:700; color:var(--bad); margin-bottom:.7rem;">Without Prakrit</div>
+        <div style="display:flex; flex-direction:column; gap:.55rem;">
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:#fff; border:1px solid var(--line); border-radius:10px;">
+            <span style="color:var(--bad); font-weight:800; font-size:1rem; flex-shrink:0;">✕</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--ink);">Staff chase no-shows by hand</div><div style="font-size:.82rem; color:var(--muted); margin-top:.15rem;">Reception calls each patient individually — an hour of productive time lost every morning.</div></div>
+          </div>
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:#fff; border:1px solid var(--line); border-radius:10px;">
+            <span style="color:var(--bad); font-weight:800; font-size:1rem; flex-shrink:0;">✕</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--ink);">Families call reception for updates</div><div style="font-size:.82rem; color:var(--muted); margin-top:.15rem;">The front desk fields the same anxious questions all day. No one wins.</div></div>
+          </div>
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:#fff; border:1px solid var(--line); border-radius:10px;">
+            <span style="color:var(--bad); font-weight:800; font-size:1rem; flex-shrink:0;">✕</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--ink);">Discharge paperwork holds up the bed</div><div style="font-size:.82rem; color:var(--muted); margin-top:.15rem;">The doctor types the summary at the last minute. The bed sits occupied while the next patient waits.</div></div>
+          </div>
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:#fff; border:1px solid var(--line); border-radius:10px;">
+            <span style="color:var(--bad); font-weight:800; font-size:1rem; flex-shrink:0;">✕</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--ink);">Insurance claims scrambled at checkout</div><div style="font-size:.82rem; color:var(--muted); margin-top:.15rem;">Missing documents surface only when the patient is at the counter, ready to leave.</div></div>
+          </div>
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:#fff; border:1px solid var(--line); border-radius:10px;">
+            <span style="color:var(--bad); font-weight:800; font-size:1rem; flex-shrink:0;">✕</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--ink);">Unhappy patients go straight to Google</div><div style="font-size:.82rem; color:var(--muted); margin-top:.15rem;">No one asked. No one knew. The 1-star review lands before anyone had a chance to fix it.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:.72rem; text-transform:uppercase; letter-spacing:.14em; font-weight:700; color:var(--good); margin-bottom:.7rem;">With Prakrit</div>
+        <div style="display:flex; flex-direction:column; gap:.55rem;">
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:var(--good-50); border:1px solid #b8dfc8; border-radius:10px;">
+            <span style="color:var(--good); font-weight:800; font-size:1rem; flex-shrink:0;">✓</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--green-800);">No-Show Agent fills the slot</div><div style="font-size:.82rem; color:var(--green-700); margin-top:.15rem;">It follows up, offers the waitlist, and books the replacement — before the staff have had their morning chai.</div></div>
+          </div>
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:var(--good-50); border:1px solid #b8dfc8; border-radius:10px;">
+            <span style="color:var(--good); font-weight:800; font-size:1rem; flex-shrink:0;">✓</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--green-800);">Family Agent answers on WhatsApp</div><div style="font-size:.82rem; color:var(--green-700); margin-top:.15rem;">Daily updates in their language. The anxious call never happens because the family already knows.</div></div>
+          </div>
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:var(--good-50); border:1px solid #b8dfc8; border-radius:10px;">
+            <span style="color:var(--good); font-weight:800; font-size:1rem; flex-shrink:0;">✓</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--green-800);">Discharge Agent drafts before the decision</div><div style="font-size:.82rem; color:var(--green-700); margin-top:.15rem;">The summary is ready when the doctor is — one review, one sign, bed cleared.</div></div>
+          </div>
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:var(--good-50); border:1px solid #b8dfc8; border-radius:10px;">
+            <span style="color:var(--good); font-weight:800; font-size:1rem; flex-shrink:0;">✓</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--green-800);">Insurance Agent prepares in advance</div><div style="font-size:.82rem; color:var(--green-700); margin-top:.15rem;">Documents assembled during the stay. Nothing is missing at checkout.</div></div>
+          </div>
+          <div style="display:flex; gap:.8rem; align-items:flex-start; padding:.7rem .9rem; background:var(--good-50); border:1px solid #b8dfc8; border-radius:10px;">
+            <span style="color:var(--good); font-weight:800; font-size:1rem; flex-shrink:0;">✓</span>
+            <div><div style="font-size:.92rem; font-weight:700; color:var(--green-800);">Review Agent catches it first</div><div style="font-size:.82rem; color:var(--green-700); margin-top:.15rem;">Feedback requested the next day. Unhappy? The owner knows before the review goes public.</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="footnote"><span>Prakrit Care OS — Vision 2026</span></div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 8 — HOW AI WORKS HERE
+       ═══════════════════════════ -->
+  <section class="slide sand">
+    <div class="eyebrow">The AI principle</div>
+    <h2 style="margin-bottom:.8rem;">Clinicians sign everything.</h2>
+    <div class="cols cols-top" style="gap:3rem;">
+      <div>
+        <p style="max-width:none;">Prakrit AI is not autonomous. It drafts, organises, and alerts — then waits. A human reviews and acts. Clinical authority stays where it belongs.</p>
+        <div class="callout" style="margin-top:1.4rem;">
+          <p>Diagnosis and prescription: the system does not touch them. Not even as a suggestion. The clinician decides treatment, every time.</p>
+        </div>
+        <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:.6rem;">
+          <div style="display:flex; align-items:center; gap:.8rem; padding:.6rem 1rem; background:var(--good-50); border-radius:10px; border:1px solid #b8dfc8;">
+            <span style="color:var(--good); font-size:1.1rem; font-weight:800;">✓</span>
+            <span style="font-size:.98rem; font-weight:600; color:var(--good);">Agents draft — you review and sign</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:.8rem; padding:.6rem 1rem; background:var(--good-50); border-radius:10px; border:1px solid #b8dfc8;">
+            <span style="color:var(--good); font-size:1.1rem; font-weight:800;">✓</span>
+            <span style="font-size:.98rem; font-weight:600; color:var(--good);">Deterministic rules alert — no black-box scoring</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:.8rem; padding:.6rem 1rem; background:var(--good-50); border-radius:10px; border:1px solid #b8dfc8;">
+            <span style="color:var(--good); font-size:1.1rem; font-weight:800;">✓</span>
+            <span style="font-size:.98rem; font-weight:600; color:var(--good);">Data stays in your infrastructure — no cloud by default</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:.8rem; padding:.6rem 1rem; background:#fce8e8; border-radius:10px; border:1px solid #f0baba;">
+            <span style="color:var(--bad); font-size:1.1rem; font-weight:800;">✕</span>
+            <span style="font-size:.98rem; font-weight:600; color:var(--bad);">Diagnosis — never generated, not even as a suggestion</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:.8rem; padding:.6rem 1rem; background:#fce8e8; border-radius:10px; border:1px solid #f0baba;">
+            <span style="color:var(--bad); font-size:1.1rem; font-weight:800;">✕</span>
+            <span style="font-size:.98rem; font-weight:600; color:var(--bad);">Prescription — no AI-generated treatment plan, ever</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1.1rem;">
+        <div class="card">
+          <div class="ico">✍️</div>
+          <h3>Drafts and explains</h3>
+          <p>Discharge summaries, shift notes, family updates — written from the data, ready for the clinician's eye.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🔔</div>
+          <h3>Organises and alerts</h3>
+          <p>Priority patient lists, compliance gaps, missed rounds — surfaced before they escalate.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🌍</div>
+          <h3>Translates and delivers</h3>
+          <p>Clinical content rendered in 8+ Indian languages for families who deserve to understand what is happening.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote"><span>Prakrit Care OS — Vision 2026</span></div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 8 — THE ROADMAP
+       ═══════════════════════════ -->
+  <section class="slide">
+    <div class="eyebrow">The roadmap</div>
+    <h2 style="margin-bottom:.6rem;">Three horizons. One direction.</h2>
+    <div style="display:flex; flex-direction:column; gap:1.1rem; margin-top:.4rem;">
+
+      <div style="display:grid; grid-template-columns:7rem 1fr; gap:1.5rem; align-items:start; padding:1.2rem 1.4rem; background:var(--green-800); border-radius:16px;">
+        <div>
+          <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--green-200); font-weight:700; margin-bottom:.3rem;">Horizon 1</div>
+          <div style="font-size:1.1rem; font-weight:800; color:#fff; line-height:1.2;">Ward to discharge</div>
+        </div>
+        <div>
+          <p style="color:var(--green-100); font-size:1rem; line-height:1.5; max-width:none;">Ward Agent, Discharge Agent, Doctor workflow, signed discharge summary delivered to family. <strong style="color:#fff;">The core chain — this is what we prove first.</strong></p>
+          <div style="margin-top:.7rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+            <span class="pill pill-sm" style="background:var(--green-700); border-color:var(--green-600); color:var(--green-100);">Ward care module</span>
+            <span class="pill pill-sm" style="background:var(--green-700); border-color:var(--green-600); color:var(--green-100);">Doctor workflow</span>
+            <span class="pill pill-sm" style="background:var(--green-700); border-color:var(--green-600); color:var(--green-100);">Discharge Agent</span>
+            <span class="pill pill-sm" style="background:var(--green-700); border-color:var(--green-600); color:var(--green-100);">Family delivery</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:7rem 1fr; gap:1.5rem; align-items:start; padding:1.2rem 1.4rem; background:var(--sand-2); border:1px solid var(--line); border-radius:16px;">
+        <div>
+          <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--terra); font-weight:700; margin-bottom:.3rem;">Horizon 2</div>
+          <div style="font-size:1.1rem; font-weight:800; color:var(--green-800); line-height:1.2;">Discharge to home</div>
+        </div>
+        <div>
+          <p style="color:var(--charcoal); font-size:1rem; line-height:1.5; max-width:none;">Family Agent takes over at discharge — 30-day follow-up, medication reminders, symptom check-ins, re-admission risk flagging. The chain closes.</p>
+          <div style="margin-top:.7rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+            <span class="pill pill-sm">Family Agent (full)</span>
+            <span class="pill pill-sm">Post-discharge follow-up</span>
+            <span class="pill pill-sm">Chronic condition layer</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:7rem 1fr; gap:1.5rem; align-items:start; padding:1.2rem 1.4rem; background:var(--sand-2); border:1px solid var(--line); border-radius:16px;">
+        <div>
+          <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); font-weight:700; margin-bottom:.3rem;">Horizon 3</div>
+          <div style="font-size:1.1rem; font-weight:800; color:var(--green-800); line-height:1.2;">Any care setting</div>
+        </div>
+        <div>
+          <p style="color:var(--charcoal); font-size:1rem; line-height:1.5; max-width:none;">OPD, retirement homes, public health programmes. Same platform, different modules. Prakrit runs wherever care happens.</p>
+          <div style="margin-top:.7rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+            <span class="pill pill-sm">OPD module</span>
+            <span class="pill pill-sm">Elder care</span>
+            <span class="pill pill-sm">Public health</span>
+            <span class="pill pill-sm">Multi-site</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="footnote"><span>Prakrit Care OS — Vision 2026</span><span>Horizon 1 is ready to pilot. Horizons 2 and 3 are in active development.</span></div>
+  </section>
+
+  <!-- ═══════════════════════════
+       SLIDE 9 — THE DIRECTION
+       ═══════════════════════════ -->
+  <section class="slide hero">
+    <div style="margin:auto 0; position:relative; z-index:1;">
+      <div class="eyebrow">What we're asking</div>
+      <h1>Align on the vision.<br/><span style="color:var(--terra);">Back the focused bet.</span></h1>
+      <p class="tag" style="max-width:52ch;">We are not asking for a large commitment. We are asking you to pick one hospital — the right one — and prove this together.</p>
+      <div style="margin-top:1.8rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; max-width:72ch;">
+        <div style="background:var(--white); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem;">
+          <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--terra); font-weight:700; margin-bottom:.5rem;">Step 1</div>
+          <div style="font-size:1rem; font-weight:700; color:var(--green-800); line-height:1.3;">Align on the vision</div>
+          <div style="font-size:.88rem; color:var(--muted); margin-top:.4rem; line-height:1.4;">Do we agree this is the right direction for care continuity in India?</div>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem;">
+          <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--terra); font-weight:700; margin-bottom:.5rem;">Step 2</div>
+          <div style="font-size:1rem; font-weight:700; color:var(--green-800); line-height:1.3;">Back the focused bet</div>
+          <div style="font-size:.88rem; color:var(--muted); margin-top:.4rem; line-height:1.4;">Commit resources to prove Horizon 1 at one institution.</div>
+        </div>
+        <div style="background:var(--white); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem;">
+          <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--terra); font-weight:700; margin-bottom:.5rem;">Step 3</div>
+          <div style="font-size:1rem; font-weight:700; color:var(--green-800); line-height:1.3;">Pick the first hospital</div>
+          <div style="font-size:.88rem; color:var(--muted); margin-top:.4rem; line-height:1.4;">The right pilot partner — ready, motivated, and willing to move.</div>
+        </div>
+      </div>
+      <div style="background:var(--green-800); border-radius:16px; padding:1.1rem 1.6rem; margin-top:1.5rem; display:inline-flex; align-items:center; gap:1.5rem;">
+        <span style="color:var(--terra-100); font-size:1rem; font-weight:600;">+91 77022 21700</span>
+        <span style="color:rgba(255,255,255,.3);">·</span>
+        <span style="color:var(--green-200); font-size:1rem;">prakrit.ai</span>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Confidential — prepared for partners of Prakrit Health Technologies</span>
+      <span>Vision Document · November 2026</span>
+    </div>
+  </section>
+
+</div>
+
+<div class="counter" id="counter">1 / 9</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">&#8249;</button>
+  <button id="next" aria-label="Next slide">&#8250;</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  const counter  = document.getElementById('counter');
+  const bar      = document.getElementById('progress-bar');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    counter.textContent  = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+  }
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp')                    { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End')  show(slides.length - 1);
+  });
+
+  // swipe navigation
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+  }, { passive: true });
+
+  show(0);
+</script>
+</body>
+</html>

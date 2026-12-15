@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prakrit AI — Capabilities and Scoring</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --forest: #0d3b2e;
+    --forest-mid: #1a5c47;
+    --terra: #c85b2a;
+    --sand: #f6f4f0;
+    --sand-dark: #ede9e2;
+    --ink: #1a1a18;
+    --muted: #5a5a54;
+    --yes: #0d3b2e;
+    --no: #9a9a92;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 11px;
+    color: var(--ink);
+    background: white;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1122px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page + .page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--forest);
+    color: white;
+    padding: 28px 36px 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .header-left .label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.55);
+    margin-bottom: 6px;
+  }
+
+  .header-left h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: white;
+  }
+
+  .header-left h1 span {
+    color: #f0a070;
+  }
+
+  .header-right {
+    text-align: right;
+    font-size: 9.5px;
+    color: rgba(255,255,255,.5);
+    line-height: 1.6;
+  }
+
+  .tagline-band {
+    background: var(--terra);
+    color: white;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    padding: 7px 36px;
+  }
+
+  /* ── BODY ── */
+  .body { padding: 22px 36px; }
+
+  .section-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 7px;
+    margin-top: 18px;
+  }
+
+  .section-label:first-child { margin-top: 0; }
+
+  /* ── DIFFERENTIATORS ── */
+  .diff-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 2px;
+  }
+
+  .diff-card {
+    background: var(--sand);
+    border-left: 3px solid var(--forest);
+    padding: 9px 11px 10px;
+  }
+
+  .diff-card h3 {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+
+  .diff-card p {
+    font-size: 9.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ── CAPABILITY CHECKLIST ── */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+    background: var(--sand);
+    padding: 12px 14px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 10px;
+    padding: 2px 0;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .check-item .tick {
+    color: var(--forest);
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+
+  .check-note {
+    font-size: 8.5px;
+    color: var(--terra);
+    font-weight: 600;
+    text-align: right;
+    margin-top: 6px;
+  }
+
+  /* ── TABLES ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+
+  thead tr {
+    background: var(--forest);
+    color: white;
+  }
+
+  thead th {
+    padding: 6px 9px;
+    font-weight: 600;
+    text-align: left;
+    font-size: 9.5px;
+    letter-spacing: .02em;
+  }
+
+  thead th.col-prakrit {
+    background: var(--terra);
+  }
+
+  tbody tr:nth-child(even) { background: var(--sand); }
+  tbody tr:nth-child(odd) { background: white; }
+
+  tbody td {
+    padding: 5px 9px;
+    vertical-align: top;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--sand-dark);
+  }
+
+  td.col-dim { font-weight: 500; color: var(--ink); }
+  td.col-other { color: var(--no); }
+  td.col-prakrit {
+    font-weight: 600;
+    color: var(--yes);
+  }
+
+  .yes-cell { color: var(--yes); font-weight: 600; }
+  .partial-cell { color: #b06020; }
+  .no-cell { color: var(--no); }
+
+  /* ── MODULES TABLE ── */
+  .module-row td:first-child {
+    font-weight: 600;
+    color: var(--forest);
+    white-space: nowrap;
+    width: 160px;
+  }
+
+  /* ── PAGE 2 HEADER ── */
+  .page2-header {
+    background: var(--forest);
+    padding: 11px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .page2-header .p2-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 13px;
+    color: white;
+    font-weight: 600;
+  }
+
+  .page2-header .p2-sub {
+    font-size: 9px;
+    color: rgba(255,255,255,.5);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    margin-top: 16px;
+    border-top: 2px solid var(--forest);
+    padding-top: 10px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--forest);
+    line-height: 1.6;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { width: 210mm; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 1
+══════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="header">
+    <div class="header-left">
+      <div class="label">Prakrit Health · Confidential</div>
+      <h1>Prakrit AI: <span>Capabilities &amp; Scoring</span></h1>
+    </div>
+    <div class="header-right">
+      December 2026<br>
+      prakrit.ai
+    </div>
+  </div>
+
+  <div class="tagline-band">
+    A purpose-built AI model for continuous health monitoring — not a chatbot, not a rule engine.
+  </div>
+
+  <div class="body">
+
+    <!-- DIFFERENTIATORS -->
+    <div class="section-label">Three things that make Prakrit's model different</div>
+    <div class="diff-row">
+      <div class="diff-card">
+        <h3>Stateful across admissions</h3>
+        <p>Prakrit holds a longitudinal record for each patient. Every new admission opens with their full history already loaded. AI chatbots reset with every session.</p>
+      </div>
+      <div class="diff-card">
+        <h3>Continuous, not on demand</h3>
+        <p>Prakrit monitors 24/7 without a clinician query. Rule engines fire on fixed thresholds; Prakrit reasons over directional trends across readings.</p>
+      </div>
+      <div class="diff-card">
+        <h3>Personalised to each patient</h3>
+        <p>Every flag is scored against the patient's own baseline, not a population average. The same BP reading means different things for different patients.</p>
+      </div>
+    </div>
+
+    <!-- MODEL COMPARISON -->
+    <div class="section-label" style="margin-top:16px;">Model comparison</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:230px;">Dimension</th>
+          <th>ChatGPT / Gemini</th>
+          <th>Rule engine</th>
+          <th class="col-prakrit">Prakrit AI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-dim">Memory across admissions</td>
+          <td class="no-cell">No</td>
+          <td class="no-cell">No</td>
+          <td class="yes-cell">Yes</td>
+        </tr>
+        <tr>
+          <td class="col-dim">Personalised to patient's own baseline</td>
+          <td class="no-cell">No</td>
+          <td class="no-cell">No</td>
+          <td class="yes-cell">Yes</td>
+        </tr>
+        <tr>
+          <td class="col-dim">Runs continuously (not on demand)</td>
+          <td class="no-cell">No</td>
+          <td class="partial-cell">Partial</td>
+          <td class="yes-cell">Yes</td>
+        </tr>
+        <tr>
+          <td class="col-dim">Trained on Indian clinical data</td>
+          <td class="no-cell">No</td>
+          <td class="no-cell">No</td>
+          <td class="yes-cell">Yes</td>
+        </tr>
+        <tr>
+          <td class="col-dim">Multi-signal reasoning (vitals + labs + meds)</td>
+          <td class="no-cell">No</td>
+          <td class="partial-cell">Partial</td>
+          <td class="yes-cell">Yes</td>
+        </tr>
+        <tr>
+          <td class="col-dim">Generates natural-language output</td>
+          <td class="partial-cell">Yes (generic)</td>
+          <td class="no-cell">No</td>
+          <td class="yes-cell">Yes (contextualised)</td>
+        </tr>
+        <tr>
+          <td class="col-dim">Works without a clinician query</td>
+          <td class="no-cell">No</td>
+          <td class="yes-cell">Yes</td>
+          <td class="yes-cell">Yes</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- CAPABILITIES CHECKLIST -->
+    <div class="section-label" style="margin-top:16px;">Capabilities: Prakrit AI only</div>
+    <div class="checklist">
+      <div class="check-item"><span class="tick">✓</span> Vitals anomaly detection</div>
+      <div class="check-item"><span class="tick">✓</span> Automated WhatsApp family updates</div>
+      <div class="check-item"><span class="tick">✓</span> Trend analysis across admissions</div>
+      <div class="check-item"><span class="tick">✓</span> Vitals capture from photo</div>
+      <div class="check-item"><span class="tick">✓</span> Personalised baseline scoring</div>
+      <div class="check-item"><span class="tick">✓</span> Works on patient's own longitudinal record</div>
+      <div class="check-item"><span class="tick">✓</span> Medication adherence tracking</div>
+      <div class="check-item"><span class="tick">✓</span> ICU / ward intelligence (real-time)</div>
+      <div class="check-item"><span class="tick">✓</span> Plain-language family summaries</div>
+      <div class="check-item"><span class="tick">✓</span> Post-discharge monitoring</div>
+      <div class="check-item"><span class="tick">✓</span> Multi-language output (Hindi, Tamil, Kannada)</div>
+      <div class="check-item"><span class="tick">✓</span> Cross-admission health continuity</div>
+      <div class="check-item"><span class="tick">✓</span> Hospital HIS integration (MediSteer, others)</div>
+      <div class="check-item"><span class="tick">✓</span> Risk scoring across chronic conditions</div>
+    </div>
+    <div class="check-note">No other AI health product in India covers all 14.</div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 2
+══════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page2-header">
+    <div>
+      <div class="p2-sub">Prakrit AI · Capabilities &amp; Scoring</div>
+      <div class="p2-title">How the intelligence works</div>
+    </div>
+    <div class="header-right">prakrit.ai</div>
+  </div>
+
+  <div class="body">
+
+    <!-- INTELLIGENCE MODULES -->
+    <div class="section-label">Four intelligence modules</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:160px;">Module</th>
+          <th>What Prakrit does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="module-row">
+          <td class="col-dim">Anomaly detection</td>
+          <td>Scores each vitals reading against two baselines: published clinical ranges and the patient's own prior values. Flags at <strong>warning</strong> or <strong>critical</strong> depending on deviation from both.</td>
+        </tr>
+        <tr class="module-row">
+          <td class="col-dim">Trend analysis</td>
+          <td>Tracks direction and rate of change for BP, SpO₂, HbA1c, creatinine, haemoglobin, troponin, GCS. A consistent trend across 3+ readings generates a summary for the care team, even if no single reading crosses a threshold.</td>
+        </tr>
+        <tr class="module-row">
+          <td class="col-dim">Medication adherence</td>
+          <td>Tracks the medication schedule against nurse-logged administration records. Flags missed doses and drug card changes (additions, modifications, stops) to both the care team and the family.</td>
+        </tr>
+        <tr class="module-row">
+          <td class="col-dim">Communication generation</td>
+          <td>Generates a plain-language WhatsApp summary after each clinical event — in Hindi, Tamil, Kannada, or English — contextualised against the patient's own record, not generic reference ranges.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SCORING: WHY DIFFERENT -->
+    <div class="section-label" style="margin-top:18px;">Why the scoring is different: three examples</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:170px;">Clinical signal</th>
+          <th style="width:230px;">Episode-only AI</th>
+          <th class="col-prakrit">Prakrit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-dim">BP reading of 142/88</td>
+          <td class="col-other">Flags: "borderline high" against population range</td>
+          <td class="col-prakrit">Checks patient's 6-month baseline — significant if baseline was 118/76; within range if baseline was 140/85</td>
+        </tr>
+        <tr>
+          <td class="col-dim">HbA1c of 6.9%</td>
+          <td class="col-other">No flag (within non-diabetic range)</td>
+          <td class="col-prakrit">Flags if patient's last reading was 6.1% and trend is upward across 3 readings</td>
+        </tr>
+        <tr>
+          <td class="col-dim">Missed dose of metoprolol</td>
+          <td class="col-other">Records the event</td>
+          <td class="col-prakrit">Flags, notes if missed on prior admission too, surfaces to care team and family</td>
+        </tr>
+        <tr>
+          <td class="col-dim">Discharge summary</td>
+          <td class="col-other">Processed as a document, discarded after the episode</td>
+          <td class="col-prakrit">Added to the patient's longitudinal record; next admission opens with this history loaded</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="closing">
+      Prakrit's scores answer a different question: not what is abnormal for a population, but what is meaningful for <em>this patient</em>, given everything Prakrit knows about them.
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

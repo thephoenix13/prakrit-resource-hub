@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prakrit for Hospitals — The Ward Intelligence Layer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ── */
+:root {
+  --forest:  #0d3b2e;
+  --forest2: #0a2f24;
+  --green:   #2a7a4b;
+  --green2:  #1e5e3a;
+  --terra:   #c85b2a;
+  --terra2:  #a84820;
+  --sand:    #f6f4f0;
+  --sand2:   #efece6;
+  --ink:     #1a1a1a;
+  --muted:   #5a6b63;
+  --rule:    #d4d9d6;
+  --serif:   'Source Serif 4', Georgia, serif;
+  --sans:    'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 20px; }
+html, body { height: 100%; }
+
+/* ── Portrait deck wrapper ── */
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--forest2);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.deck {
+  width: 100%;
+  max-width: 720px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ── Slides ── */
+.slide {
+  display: none;
+  min-height: 100vh;
+  background: var(--sand);
+  padding: 6vh 8vw 9vh;
+  flex-direction: column;
+  position: relative;
+}
+.slide.active { display: flex; }
+.slide.white  { background: #fff; }
+.slide.forest { background: var(--forest); }
+
+@media (min-width: 800px) {
+  .slide { padding: 6vh 60px 9vh; }
+}
+
+/* ── Masthead ── */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .7rem;
+  margin-bottom: auto;
+}
+.wordmark {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: .9rem;
+  letter-spacing: -.01em;
+  color: var(--forest);
+}
+.wordmark span { color: var(--terra); }
+.folio {
+  font-family: var(--mono);
+  font-size: .62rem;
+  color: var(--muted);
+  letter-spacing: .05em;
+}
+
+/* ── Body area ── */
+.body-area {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-size: .62rem;
+  color: var(--terra);
+  margin-bottom: 1rem;
+}
+
+/* ── Headings ── */
+h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  color: var(--forest);
+}
+h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  color: var(--forest);
+  margin-bottom: 1.2rem;
+}
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .97rem;
+  line-height: 1.35;
+  color: var(--forest);
+}
+
+/* ── Body text ── */
+p {
+  font-size: .95rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+p.lead {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+p + p { margin-top: .9rem; }
+.muted { color: var(--muted); }
+.accent { color: var(--terra); }
+
+/* ── Rule mark ── */
+.rule-mark {
+  width: 48px;
+  height: 3px;
+  background: var(--terra);
+  margin: 1.4rem 0;
+  border-radius: 2px;
+}
+
+/* ── Footnote ── */
+.footnote {
+  font-family: var(--mono);
+  font-size: .62rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+  border-top: 1px solid var(--rule);
+  padding-top: .6rem;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ── Numbered row list ── */
+.rows { display: grid; gap: 0; }
+.row {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+.row:first-child { border-top: 1px solid var(--rule); }
+.row .n {
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--terra);
+  padding-top: .08rem;
+}
+.row h3 { margin-bottom: .2rem; }
+.row p  { font-size: .9rem; color: var(--muted); }
+
+/* ── Feature 2-col grid ── */
+.feat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.feat {
+  padding: 1rem 1rem 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.feat:nth-child(even) {
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--rule);
+}
+.feat h3 { font-size: .92rem; margin-bottom: .2rem; }
+.feat p  { font-size: .85rem; color: var(--muted); }
+
+/* ── Status badge row ── */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.status-row:first-child { border-top: 1px solid var(--rule); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  border-radius: 999px;
+  padding: .28rem .8rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  min-width: 82px;
+  justify-content: center;
+}
+.badge.stable   { background: #dcfce7; color: #166534; }
+.badge.watch    { background: #fef3c7; color: #92400e; }
+.badge.critical { background: #fee2e2; color: #991b1b; }
+.status-row p   { font-size: .9rem; color: var(--muted); }
+
+/* ── Portal bullets ── */
+.portal-bullets {
+  list-style: none;
+  margin-top: .45rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.portal-bullets li {
+  font-size: .88rem;
+  color: var(--muted);
+  padding-left: 1.1rem;
+  position: relative;
+  line-height: 1.55;
+}
+.portal-bullets li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--terra);
+  font-family: var(--mono);
+  font-size: .72rem;
+}
+.portal-who {
+  font-family: var(--mono);
+  font-size: .58rem;
+  color: var(--forest);
+  background: #e6f4ec;
+  padding: .18rem .5rem;
+  border-radius: 2px;
+  margin-top: .55rem;
+  display: inline-block;
+  letter-spacing: .03em;
+}
+
+/* ── Callout ── */
+.callout {
+  border-left: 3px solid var(--terra);
+  background: rgba(200, 91, 42, .06);
+  padding: .9rem 1.1rem;
+  border-radius: 0 6px 6px 0;
+  margin-top: 1.1rem;
+}
+.callout p {
+  font-size: .93rem;
+  color: var(--forest);
+  font-weight: 500;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Stat pair ── */
+.stat-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.stat-box {
+  background: var(--forest);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+}
+.stat-box .big {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.stat-box .big .unit {
+  font-size: 1.2rem;
+  color: var(--terra);
+}
+.stat-box .lbl {
+  font-size: .8rem;
+  color: rgba(255,255,255,.55);
+  margin-top: .4rem;
+  line-height: 1.4;
+}
+
+/* ── Setup steps ── */
+.step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: .95rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.step:first-child { border-top: 1px solid var(--rule); }
+.step .num {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 500;
+  margin-top: .05rem;
+}
+.step h3   { margin-bottom: .15rem; }
+.step p    { font-size: .9rem; color: var(--muted); }
+
+/* ── Cover specifics ── */
+.cover .sub {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-top: 1.4rem;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+
+/* ── Forest (closing) slide ── */
+.forest .masthead  { border-color: rgba(255,255,255,.12); }
+.forest .wordmark  { color: #fff; }
+.forest .wordmark span { color: var(--terra); }
+.forest .folio     { color: rgba(255,255,255,.35); }
+.forest h2         { color: #fff; }
+.forest p          { color: rgba(255,255,255,.75); }
+.forest p.lead     { color: rgba(255,255,255,.88); }
+.forest .eyebrow   { color: var(--terra); }
+.forest .rule-mark { background: var(--terra); }
+.forest .footnote  { color: rgba(255,255,255,.3); border-color: rgba(255,255,255,.12); }
+.forest .rows .row          { border-color: rgba(255,255,255,.1); }
+.forest .rows .row:first-child { border-top-color: rgba(255,255,255,.1); }
+.forest .rows .row h3       { color: #fff; }
+.forest .rows .row p        { color: rgba(255,255,255,.5); }
+.forest .rows .row .n       { color: var(--terra); }
+
+/* ── Metric band ── */
+.metric-band {
+  display: flex;
+  gap: 0;
+  margin: 1.2rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.metric {
+  flex: 1;
+  padding: 1rem .5rem;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+}
+.metric:last-child { border-right: none; }
+.metric .mv {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--forest);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.metric .mv .u { font-size: .95rem; color: var(--terra); }
+.metric .ml {
+  font-family: var(--mono);
+  font-size: .6rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+  margin-top: .35rem;
+  line-height: 1.4;
+}
+
+/* ── Deadline pill ── */
+.deadline {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .04em;
+  background: rgba(200,91,42,.1);
+  color: var(--terra2);
+  border-radius: 2px;
+  padding: .15rem .45rem;
+  margin-bottom: .3rem;
+}
+
+/* ── Progress bar ── */
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--terra);
+  z-index: 60;
+  transition: width .2s ease;
+  max-width: 720px;
+}
+
+/* ── Nav ── */
+.nav {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 6px;
+  z-index: 50;
+}
+.nav button {
+  background: var(--sand);
+  border: 1px solid var(--rule);
+  color: var(--forest);
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: var(--serif);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.nav button:hover { background: #fff; }
+
+/* ── Slide counter ── */
+.counter {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: .64rem;
+  color: rgba(255,255,255,.45);
+  letter-spacing: .06em;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ── Print ── */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body { background: #fff; display: block; }
+  .deck { max-width: 100%; }
+  .nav, #progress, .counter { display: none !important; }
+  .slide { display: flex !important; min-height: 100vh; break-after: page; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="deck">
+
+  <!-- 1. Cover -->
+  <section class="slide cover active">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">For Hospitals</span>
+    </div>
+    <div class="body-area" style="gap: 0;">
+      <div class="eyebrow">Prakrit for Hospitals</div>
+      <h1>The Ward<br/>Intelligence<br/>Layer.</h1>
+      <div class="rule-mark"></div>
+      <p class="sub">Every ward generates patient data. Most never reaches the doctor in time, disappears at shift end. Prakrit makes it visible, routable, and actionable — in real time.</p>
+    </div>
+    <div class="footnote">
+      <span>prakrit.ai</span>
+      <span>November 2026</span>
+    </div>
+  </section>
+
+  <!-- 2. The Gap – Clinical -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">02 — The Gap</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">What's missing today · 1 of 2</div>
+      <h2>Numbers without direction.<br/>Alerts without routes.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Paper charts can't surface trends</h3>
+            <p>BP of 148/92. Is it a one-off or the third day of a rising pattern? The chart shows the number. It cannot show the direction.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>The doctor hears about it late</h3>
+            <p>A worrying reading passes through verbal handover. The doctor gets a call after the window closes — if the shift allows it at all.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>The data exists. The intelligence layer is what's missing.</span>
+      <span>02</span>
+    </div>
+  </section>
+
+  <!-- 3. The Gap – Communication -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">03 — The Gap</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">What's missing today · 2 of 2</div>
+      <h2>Families wait.<br/>Shift knowledge disappears.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Families wait with no information</h3>
+            <p>Family members call the nursing station repeatedly, or wait in the corridor. No structured channel between ward and family.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Shift knowledge disappears at handover</h3>
+            <p>What the outgoing nurse noticed, what was given late, what the doctor needs to review — written in the last ten minutes of a twelve-hour shift.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <p>These four gaps share one root cause: the ward generates data, but nothing moves it where it needs to go.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Wards generate data. The data doesn't move.</span>
+      <span>03</span>
+    </div>
+  </section>
+
+  <!-- 4. Compliance Mandates -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">04 — Compliance</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Why now</div>
+      <h2>Five mandates. One artefact.</h2>
+      <p style="margin-bottom:1.3rem;">Five regulatory deadlines. One record — signed, complete, ABHA-linked — satisfies all five.</p>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <div class="deadline">Jan 2025</div>
+            <h3>NABH</h3>
+            <p>Discharge time and plain-language patient summaries now measured as NABH accreditation criteria.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <div class="deadline">1 Mar 2026</div>
+            <h3>ABDM-enabled HMIS — PM-JAY empanelment</h3>
+            <p>New empanelment requires ABDM-linked HMIS. Existing empanelments face audit exposure without it.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <div class="deadline">17 Jul 2026</div>
+            <h3>NMC order — medical-college hospitals</h3>
+            <p>All medical-college hospitals mandated onto ABDM-HMIS by NMC circular. No exemptions stated.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <div class="deadline">13 May 2027</div>
+            <h3>DPDP — ₹250 crore ceiling, 72-hour breach clock</h3>
+            <p>Breach notification within 72 hours. Penalty ceiling: ₹250 crore per incident.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <p>DHIS pays ₹10 per ABHA-linked discharge summary — credited directly to the hospital from day one.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Five mandates. The same discharge record satisfies all five.</span>
+      <span>04</span>
+    </div>
+  </section>
+
+  <!-- 5. The Platform -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">05 — The Platform</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">What Prakrit adds</div>
+      <h2>Three portals. One intelligence layer underneath.</h2>
+      <p style="margin-bottom: 1.2rem;">Enter vitals once. The system scores every reading, routes critical alerts to the doctor, and updates the family portal — automatically.</p>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Ward Staff Portal</h3>
+            <ul class="portal-bullets">
+              <li>Works on any phone — no app download, no hardware</li>
+              <li>Patient list sorted by Early Warning Score — highest risk first</li>
+              <li>Vitals entry in under 60 seconds per patient</li>
+            </ul>
+            <span class="portal-who">Nurses · Ward Staff · Junior Doctors</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Doctor &amp; Admin Portal</h3>
+            <ul class="portal-bullets">
+              <li>Live patient board — Stable, Watch, or Critical — across every ward</li>
+              <li>Deterioration alerts with AI-generated clinical narrative</li>
+              <li>Pre-round briefing card per patient, ready before the doctor walks in</li>
+            </ul>
+            <span class="portal-who">Attending Doctors · Head Nurse · Hospital Admin</span>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Patient &amp; Family Portal</h3>
+            <ul class="portal-bullets">
+              <li>Read-only — families see today's status without calling the ward</li>
+              <li>Today's vitals, medication status, and any open alerts</li>
+              <li>Discharge summary available at discharge</li>
+            </ul>
+            <span class="portal-who">Patient's Family Members</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Staff enter once. Doctor and family see instantly.</span>
+      <span>05</span>
+    </div>
+  </section>
+
+  <!-- 6. Ward Staff Portal -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">06 — Ward Staff Portal</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">How a round works</div>
+      <h2>From first login to handover, in sequence.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Open the ward list</h3>
+            <p>Patients sorted by deterioration risk — worsening trends first. Staff see who to visit before they take a step.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Enter vitals for each patient</h3>
+            <p>BP, SpO2, pulse, temperature, and blood sugar. One tap to save. Scored immediately.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Deterioration alert fires automatically</h3>
+            <p>If a reading crosses a threshold or trend is detected, a critical alert goes to the attending doctor. No call required.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Confirm medications</h3>
+            <p>Every medication scheduled for the current shift. Mark each Given or Missed. Partial entries resume without data loss.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">05</span>
+          <div>
+            <h3>Generate shift handover</h3>
+            <p>A structured handover note — vitals, medications, open alerts — written automatically at shift end.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Vitals, meds, alerts and handover — all on the nurse's phone.</span>
+      <span>06</span>
+    </div>
+  </section>
+
+  <!-- 7. Early Warning Score -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">07 — Early Warning Score</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">The scoring engine</div>
+      <h2>Every reading scored. Every trend tracked.</h2>
+      <p style="margin-bottom: 1.3rem;">After each vitals save, the system computes an Early Warning Score across BP, SpO2, pulse, and temperature. Three states, updated in under a second.</p>
+      <div class="status-row" style="border-top: 1px solid var(--rule);">
+        <span class="badge stable">● Stable</span>
+        <p>All readings within normal range. No alert required.</p>
+      </div>
+      <div class="status-row">
+        <span class="badge watch">● Watch</span>
+        <p>One reading out of range, or a mild rising trend across two consecutive readings. Alert queued for pre-round briefing.</p>
+      </div>
+      <div class="status-row">
+        <span class="badge critical">● Critical</span>
+        <p>Threshold crossed, or rising pattern across three readings. Alert fires to the doctor immediately, with the clinical narrative.</p>
+      </div>
+      <div class="metric-band" style="margin-top: 1.5rem;">
+        <div class="metric">
+          <div class="mv">&lt;1<span class="u">s</span></div>
+          <div class="ml">TO SCORE<br/>EACH READING</div>
+        </div>
+        <div class="metric">
+          <div class="mv">3</div>
+          <div class="ml">RISING READINGS<br/>TRIGGERS CRITICAL</div>
+        </div>
+        <div class="metric">
+          <div class="mv">0</div>
+          <div class="ml">PHONE CALLS<br/>TO ALERT DOCTOR</div>
+        </div>
+      </div>
+      <div class="callout">
+        <p>A patient Stable at 8 AM can be Watch by 10 AM — and the doctor knows before rounds begin.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>EWS: Stable · Watch · Critical — updated after every entry.</span>
+      <span>07</span>
+    </div>
+  </section>
+
+  <!-- 8. Doctor Portal – Monitoring -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">08 — Doctor &amp; Admin Portal</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">What the doctor sees · 1 of 2</div>
+      <h2>Deterioration caught.<br/>Before the threshold.</h2>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>Patient status board</h3>
+          <p>Every patient — Stable, Watch, or Critical — across every ward, updated in real time.</p>
+        </div>
+        <div class="feat">
+          <h3>Deterioration alerts</h3>
+          <p>Critical and watch-level alerts, each with the reading that triggered it and the patient's recent trend.</p>
+        </div>
+        <div class="feat">
+          <h3>Pre-round briefing</h3>
+          <p>Vitals, alerts raised, medications missed, nursing notes from the last shift — before the doctor walks in.</p>
+        </div>
+        <div class="feat">
+          <h3>Medication adherence</h3>
+          <p>A 7-day grid per patient. Green: all doses confirmed. Amber: partial. Red: repeated misses.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Everything that matters, without digging for it.</span>
+      <span>08</span>
+    </div>
+  </section>
+
+  <!-- 9. Doctor Portal – Reports & Audit -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">09 — Doctor &amp; Admin Portal</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">What the admin sees · 2 of 2</div>
+      <h2>Reports and records.<br/>On demand.</h2>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>Department reports</h3>
+          <p>Per ward or department on demand — vitals coverage, adherence, open alerts. Downloadable as Excel.</p>
+        </div>
+        <div class="feat">
+          <h3>Audit log</h3>
+          <p>Every action timestamped and append-only. Ready for compliance and medicolegal review.</p>
+        </div>
+        <div class="feat">
+          <h3>Vitals coverage</h3>
+          <p>Which shift is consistently missing entries? Which ward has the lowest recording rate? In the dashboard — not in memory.</p>
+        </div>
+        <div class="feat">
+          <h3>Open alerts dashboard</h3>
+          <p>All unacknowledged alerts across every ward in one view. Filter by severity, ward, or attending doctor.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <p>Data is already there when the doctor needs it — and already logged when the regulator asks.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Admin visibility that doesn't require a separate system.</span>
+      <span>09</span>
+    </div>
+  </section>
+
+  <!-- 10. Patient & Family Portal -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">10 — Patient &amp; Family Portal</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">What families see</div>
+      <h2>Your relative's status — visible, without asking.</h2>
+      <p class="lead" style="margin-bottom: 1.3rem;">As nurses complete rounds, the portal updates. No more calls to the nursing station.</p>
+      <div class="rows">
+        <div class="row">
+          <span class="n">—</span>
+          <div>
+            <h3>Today's summary</h3>
+            <p>Today's vitals, medication status, and any open alerts for their relative.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">—</span>
+          <div>
+            <h3>48-hour vitals history</h3>
+            <p>BP, SpO2, pulse, and temperature across the last two days. Readings above threshold are highlighted.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">—</span>
+          <div>
+            <h3>Medication log</h3>
+            <p>Every medication prescribed, with today's given or missed status and the confirming nurse's name.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">—</span>
+          <div>
+            <h3>Discharge summary</h3>
+            <p>At discharge, a summary of the stay — vitals, medications, any incidents — available through the same portal.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <p>The family signs in with the mobile number registered at admission. Their relative's data only — nothing else on the ward.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Read-only. Families see everything. They write nothing.</span>
+      <span>10</span>
+    </div>
+  </section>
+
+  <!-- 11. Discharge Command Center -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">11 — Discharge</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Area 1</div>
+      <h2>Discharge in four steps — in under two hours.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Compile</h3>
+            <p>The summary drafts itself from vitals, alerts, medication changes, and labs. No manual assembly from ward notes.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Check</h3>
+            <p>Pending labs, nursing clearance, and billing blocks chased before the consultant sees the draft. Nothing released with gaps.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Sign</h3>
+            <p>The consultant edits and signs with named credentials and a full audit trail. AI drafts; clinicians decide.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Notify</h3>
+            <p>Release pushes to ABDM and issues a plain-language sheet in the family's language. ₹10 per record from DHIS.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <p>Pilot targets: turnaround ↓40% · summary completeness 95% · 100% plain-language sheets · ₹10 per record from DHIS.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>72.6% of discharge records today omit advice given on rounds.</span>
+      <span>11</span>
+    </div>
+  </section>
+
+  <!-- 12. Handover -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">12 — Handover</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Area 2</div>
+      <h2>The shift ends. No task is lost.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Risk-ordered SBAR</h3>
+            <p>The handover writes itself from live ward data: sickest first, never alphabetical. The incoming team sees who needs attention before they take a step.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Owner, deadline, trigger</h3>
+            <p>Every open item becomes a task with a named owner and a clock. Nothing dies at shift change.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Measured, not asserted</h3>
+            <p>Handover compliance runs 44–82% in Indian hospital studies. Prakrit counts the minutes recovered and reports them in the weekly admin dashboard.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <p>Manipal reduced handover time 70% — from 90 to 20 minutes — across 37 hospitals. Prakrit makes the same available to any ward.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>What the outgoing team knew, the incoming team sees — instantly.</span>
+      <span>12</span>
+    </div>
+  </section>
+
+  <!-- 13. Consent Vault & Family Channel -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">13 — Consent &amp; Disclosure</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Area 3</div>
+      <h2>Every family update. Every disclosure. On record.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Nurse composes, doctor releases</h3>
+            <p>Nothing reaches a family unsupervised. Every update signed off by a named clinician before it leaves the ward.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Per-patient disclosure policy</h3>
+            <p>Who is told what, by whom, and in which language — defined per patient at admission and enforced throughout the stay.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>DPDP evidence — every view logged</h3>
+            <p>Every family access event is timestamped and logged. The audit trail WhatsApp groups can never produce.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Guardian verification for dementia consent</h3>
+            <p>DPDP Rule 11 requires verified guardian consent for patients with diminished capacity. Enforced at the portal level.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <p>Nine in ten information-seeking patients say they would pay more for certified transparency. Hospitals monetise this through premium, geriatric and international-patient tariffs.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Every disclosure signed, logged, and attributed — by design.</span>
+      <span>13</span>
+    </div>
+  </section>
+
+  <!-- 14. Compliance Autopilot – Part 1 -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">14 — Compliance Autopilot</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Area 4 · 1 of 2</div>
+      <h2>Registers written as the ward runs.</h2>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>Schedule H1 &amp; NDPS</h3>
+          <p>Form 3-I due 31 March. Generated automatically from confirmed medication entries.</p>
+        </div>
+        <div class="feat">
+          <h3>BMW &amp; PCPNDT</h3>
+          <p>BMW Form IV due 30 June. PCPNDT by the 5th of each month. Both auto-populated from ward logs.</p>
+        </div>
+        <div class="feat">
+          <h3>NABH binder</h3>
+          <p>Every NABH objective element mapped as the ward produces it. Documentation accounts for 27.6% of non-compliances.</p>
+        </div>
+        <div class="feat">
+          <h3>Audit trail</h3>
+          <p>Every action timestamped and append-only. Incident reconstruction in minutes, not days.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Documentation is the single largest accreditation failure domain: 27.6% of non-compliances.</span>
+      <span>14</span>
+    </div>
+  </section>
+
+  <!-- 15. Compliance Autopilot – Part 2 -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">15 — Compliance Autopilot</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Area 4 · 2 of 2</div>
+      <h2>Privacy controls and retention — enforced automatically.</h2>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>Privacy controls</h3>
+          <p>Rule 6(1) access controls, consent ledger, and a 72-hour breach notification pack — ready when the regulator asks.</p>
+        </div>
+        <div class="feat">
+          <h3>Retention schedule</h3>
+          <p>3, 5, and 10-year retention enforced automatically. Medico-legal records flagged for indefinite retention at creation.</p>
+        </div>
+        <div class="feat">
+          <h3>DPDP evidence pack</h3>
+          <p>Access logs, consent records, and breach-ready documentation — compiled without any manual effort from the ward team.</p>
+        </div>
+        <div class="feat">
+          <h3>Regulator-ready exports</h3>
+          <p>Any register, binder, or audit log available as a downloadable file on demand — in the format each regulator expects.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <p>The ward runs. The compliance output writes itself. No one stays late to fill forms.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Compliance as a by-product of clinical work, not extra work.</span>
+      <span>15</span>
+    </div>
+  </section>
+
+  <!-- 16. The 60+ Continuum -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">16 — Ward to Home</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Area 5</div>
+      <h2>The patient leaves the ward. The record doesn't.</h2>
+      <p style="margin-bottom:1.3rem;">No Indian incumbent spans the hospital ward and the home. HIS vendors have no family channel; scribes have no ward data. Prakrit closes the gap.</p>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>Discharge</h3>
+            <p>The signed summary leaves with a consent artefact attached — ABHA-linked, plain-language, ready for the family's phone.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Handoff</h3>
+            <p>The family portal opens with the full ward record — not a blank app. The family sees what happened before the first post-discharge visit.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Watch</h3>
+            <p>14-day vitals trends, medication adherence heatmaps — all visible in the same portal the ward used during the stay.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Escalate</h3>
+            <p>Deterioration flags route back to the hospital's own care team — not a third-party call centre. The relationship stays with the hospital.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>No Indian incumbent spans ward to home. Prakrit does.</span>
+      <span>16</span>
+    </div>
+  </section>
+
+  <!-- 17. Institution Impact – Part 1 -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">17 — What It Builds</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Institution-level impact · 1 of 2</div>
+      <h2>One record. Zero gaps. Earlier interventions.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div>
+            <h3>One clinical record per patient — across every ward</h3>
+            <p>All vitals, medications, alerts, and handover history in one database — not spread across paper charts and WhatsApp threads.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div>
+            <h3>Deterioration detected before it becomes a crisis</h3>
+            <p>A patient whose BP has been climbing across three shifts is flagged before the threshold is crossed.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div>
+            <h3>Audit-ready from day one</h3>
+            <p>Every action timestamped automatically. Incident reconstruction takes minutes, not days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Data compounds over time. The longer it runs, the more useful it gets.</span>
+      <span>17</span>
+    </div>
+  </section>
+
+  <!-- 18. Institution Impact – Part 2 -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">18 — What It Builds</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Institution-level impact · 2 of 2</div>
+      <h2>Operational visibility. At any scale.</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="n">04</span>
+          <div>
+            <h3>Operational visibility across departments</h3>
+            <p>Which ward had the lowest adherence? Which shift is missing vitals entries? In the dashboard — not in someone's memory.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">05</span>
+          <div>
+            <h3>Scales without adding overhead</h3>
+            <p>Adding a ward or a shift requires no new processes. The same platform handles 20 beds or 400.</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top: 1.4rem;">
+        <p>The portals are the interface. What they build — over months — is the hospital's first true clinical operating record.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>20 beds or 400. Same platform, same output.</span>
+      <span>18</span>
+    </div>
+  </section>
+
+  <!-- 19. The Numbers -->
+  <section class="slide">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">19 — The Numbers</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">What this is worth</div>
+      <h2>In your own P&amp;L.</h2>
+      <div class="metric-band">
+        <div class="metric">
+          <div class="mv" style="font-size:1.5rem;">1.28<span class="u">cr</span></div>
+          <div class="ml">VALUE OF ONE<br/>OCCUPANCY POINT<br/>AT 100 BEDS</div>
+        </div>
+        <div class="metric">
+          <div class="mv" style="font-size:1.5rem;">1–1.5<span class="u">cr</span></div>
+          <div class="ml">CLAIMS AT RISK<br/>ANNUALLY FROM<br/>DOCUMENTATION GAPS</div>
+        </div>
+        <div class="metric">
+          <div class="mv">₹10</div>
+          <div class="ml">PER ABHA-LINKED<br/>DISCHARGE SUMMARY<br/>FROM DHIS</div>
+        </div>
+      </div>
+      <div class="rows" style="margin-top:.5rem;">
+        <div class="row">
+          <span class="n">→</span>
+          <div>
+            <h3>₹6–12 lakh annual bundle for a 100–200 bed hospital</h3>
+            <p>Priced against a ₹8–15 lakh NABH accreditation cycle. Prakrit's compliance output helps offset its own cost from day one.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">→</span>
+          <div>
+            <h3>DHIS proceeds go directly to the hospital</h3>
+            <p>₹10 credited per ABHA-linked discharge summary from NHA — no waiting period, credited from the first record submitted.</p>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.72rem;margin-top:1rem;">Sources: FICCI-EY Parthenon 2025 · CAG Report 4 of 2025 · NHA DHIS 2026</p>
+    </div>
+    <div class="footnote">
+      <span>The compliance output helps fund the platform cost.</span>
+      <span>19</span>
+    </div>
+  </section>
+
+  <!-- 20. Getting Started -->
+  <section class="slide white">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">20 — Getting Started</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Setup &amp; onboarding</div>
+      <h2>Live in one ward. In two weeks.</h2>
+      <div class="stat-pair">
+        <div class="stat-box">
+          <div class="big">2<span class="unit">wk</span></div>
+          <div class="lbl">from sign-off to a live ward pilot</div>
+        </div>
+        <div class="stat-box">
+          <div class="big">1<span class="unit">hr</span></div>
+          <div class="lbl">typical staff onboarding per team</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Register the hospital and wards</h3>
+          <p>Ward names, bed counts, and department structure — configured by us. Everything runs in the browser.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Add patients and staff</h3>
+          <p>Patient roster and staff credentials added and assigned to their ward. Bulk import available for larger wards.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Go live — family access on day one</h3>
+          <p>Staff complete a one-hour walkthrough. Families linked at admission with one mobile number. We support through the first week.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <p>Start with one ward. Expand to others once the first is running. No lock-in.</p>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Setup is handled by us, end to end.</span>
+      <span>20</span>
+    </div>
+  </section>
+
+  <!-- 21. Closing -->
+  <section class="slide forest">
+    <div class="masthead">
+      <span class="wordmark">prakrit<span>.ai</span></span>
+      <span class="folio">21 — Pilot</span>
+    </div>
+    <div class="body-area">
+      <div class="eyebrow">Now onboarding pilot hospitals</div>
+      <h2>The ward is ready.<br/>So are we.</h2>
+      <div class="rule-mark"></div>
+      <p class="lead">We are onboarding a small cohort of hospitals for the pilot. All three portals are deployed and active — start with one ward, one shift, and expand from there.</p>
+      <div class="rows" style="margin-top: 1.8rem;">
+        <div class="row">
+          <span class="n">→</span>
+          <div>
+            <h3>For hospitals joining the pilot</h3>
+            <p>Full platform access across all three portals, setup handled by us, support through the first week. No lock-in. Start with one ward.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="n">→</span>
+          <div>
+            <h3>What the pilot includes</h3>
+            <p>All three portals configured for your ward. Staff and family onboarded within the first day. Your feedback directly shapes the next release.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>prakrit.ai · hello@prakrit.ai</span>
+      <span>November 2026</span>
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+<div class="counter" id="counter">1 / 21</div>
+
+<div class="nav">
+  <button id="prev" title="Previous (←)">&#8592;</button>
+  <button id="next" title="Next (→)">&#8594;</button>
+</div>
+
+<script>
+  const slides   = Array.from(document.querySelectorAll('.slide'));
+  const counter  = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let cur = 0;
+
+  function goTo(n) {
+    slides[cur].classList.remove('active');
+    cur = Math.max(0, Math.min(n, slides.length - 1));
+    slides[cur].classList.add('active');
+    counter.textContent  = (cur + 1) + ' / ' + slides.length;
+    progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('prev').addEventListener('click', () => goTo(cur - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(cur + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(cur + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                    { e.preventDefault(); goTo(cur - 1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End')  goTo(slides.length - 1);
+  });
+
+  goTo(0);
+</script>
+</body>
+</html>

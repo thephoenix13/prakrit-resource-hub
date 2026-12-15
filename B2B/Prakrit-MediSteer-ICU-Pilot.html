@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prakrit × MediSteer — ICU Pilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:  #0d3b2e;
+  --terra:   #c85b2a;
+  --sand:    #f6f4f0;
+  --ink:     #1a1a1a;
+  --muted:   #5a6b63;
+  --rule:    #d4d9d6;
+  --serif:   'Source Serif 4', Georgia, serif;
+  --sans:    'DM Sans', -apple-system, sans-serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--sand);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  justify-content: center;
+  padding: 3vh 4vw;
+}
+
+.page {
+  width: 100%;
+  max-width: 860px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+/* ── Header ── */
+.header {
+  background: var(--forest);
+  padding: 1.9rem 2.8rem 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.wordmark {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+.wordmark span { color: var(--terra); }
+.x-mark {
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,.45);
+  margin: 0 .55rem;
+}
+.partner {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: rgba(255,255,255,.85);
+  letter-spacing: -.01em;
+}
+.tagline {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(255,255,255,.75);
+  margin-top: .4rem;
+  line-height: 1.35;
+}
+.header-meta { text-align: right; flex-shrink: 0; }
+.meta-row { margin-top: .4rem; }
+.meta-row:first-child { margin-top: 0; }
+.meta-label {
+  font-family: var(--mono);
+  font-size: .56rem;
+  color: rgba(255,255,255,.38);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.meta-val {
+  font-family: var(--mono);
+  font-size: .73rem;
+  color: rgba(255,255,255,.58);
+  margin-top: .1rem;
+}
+.icu-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(200,91,42,.18);
+  border: 1px solid rgba(200,91,42,.35);
+  border-radius: 2rem;
+  padding: .18rem .7rem;
+  margin-top: .65rem;
+}
+.icu-badge span {
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+
+/* ── Body ── */
+.body {
+  padding: 1.6rem 2.8rem 1.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.4rem;
+}
+.full { grid-column: 1 / -1; }
+.divider {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+  margin: .1rem 0;
+}
+
+/* ── Sections ── */
+.section {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+.section.no-border { border-top: none; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: .45rem;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  margin-bottom: .6rem;
+}
+
+/* ── Top arch boxes ── */
+.arch-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+.arch-box {
+  border-radius: 3px;
+  padding: .7rem 1rem;
+}
+.arch-box.medisteer {
+  background: rgba(13,59,46,.06);
+  border: 1.5px solid rgba(13,59,46,.22);
+}
+.arch-box.prakrit {
+  background: rgba(200,91,42,.07);
+  border: 1.5px solid rgba(200,91,42,.28);
+}
+.arch-label {
+  font-family: var(--mono);
+  font-size: .54rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .18rem;
+}
+.arch-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .86rem;
+  color: var(--forest);
+  margin-bottom: .2rem;
+}
+.arch-sub {
+  font-size: .78rem;
+  color: #4a4a4a;
+  line-height: 1.45;
+}
+.arch-arrow {
+  font-size: 1.3rem;
+  color: var(--terra);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ── Data flow table ── */
+.flow-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: .2rem;
+}
+.flow-table thead tr {
+  background: var(--forest);
+}
+.flow-table thead th {
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.65);
+  padding: .4rem .75rem;
+  text-align: left;
+  font-weight: 500;
+}
+.flow-table thead th:first-child { width: 28%; }
+.flow-table tbody tr {
+  border-bottom: 1px solid var(--rule);
+}
+.flow-table tbody tr:last-child { border-bottom: none; }
+.flow-table tbody tr:nth-child(even) {
+  background: rgba(13,59,46,.025);
+}
+.flow-table td {
+  padding: .42rem .75rem;
+  vertical-align: top;
+  font-size: .82rem;
+  line-height: 1.48;
+  color: #3a3a3a;
+}
+.flow-table td:first-child {
+  font-weight: 600;
+  color: var(--forest);
+  white-space: nowrap;
+}
+.flow-table td .tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .5rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--terra);
+  background: rgba(200,91,42,.1);
+  border-radius: 2px;
+  padding: .05rem .3rem;
+  margin-left: .3rem;
+  vertical-align: middle;
+}
+
+/* ── Intelligence cards ── */
+.intel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+  margin-top: .6rem;
+}
+.intel-card {
+  background: var(--sand);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: .65rem .85rem;
+  border-left: 3px solid var(--forest);
+}
+.intel-card.secondary { border-left-color: var(--terra); }
+.intel-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .83rem;
+  color: var(--forest);
+  margin-bottom: .18rem;
+}
+.intel-desc {
+  font-size: .8rem;
+  color: #4a4a4a;
+  line-height: 1.5;
+}
+
+/* ── Code blocks ── */
+.code-block {
+  background: #0f1a16;
+  border-radius: 3px;
+  padding: .65rem .9rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: #c8d8d0;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-x: auto;
+}
+.code-block .ck  { color: #7db8a0; }   /* key */
+.code-block .cv  { color: #e8b87a; }   /* string value */
+.code-block .cn  { color: #90caf9; }   /* number */
+.code-block .cc  { color: #6a8c78; }   /* comment */
+.code-block .cm  { color: var(--terra); font-style: italic; }  /* method */
+
+/* ── Tech table ── */
+.tech-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: .55rem;
+}
+.tech-table thead tr { background: var(--forest); }
+.tech-table thead th {
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.65);
+  padding: .38rem .7rem;
+  text-align: left;
+  font-weight: 500;
+}
+.tech-table tbody tr { border-bottom: 1px solid var(--rule); }
+.tech-table tbody tr:last-child { border-bottom: none; }
+.tech-table tbody tr:nth-child(even) { background: rgba(13,59,46,.025); }
+.tech-table td {
+  padding: .36rem .7rem;
+  font-size: .81rem;
+  color: #3a3a3a;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+.tech-table td:first-child {
+  font-family: var(--mono);
+  font-size: .73rem;
+  color: var(--forest);
+  white-space: nowrap;
+}
+.method {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  padding: .08rem .35rem;
+  border-radius: 2px;
+  margin-right: .3rem;
+}
+.method.post { background: rgba(200,91,42,.15); color: var(--terra); }
+.method.get  { background: rgba(13,59,46,.12);  color: var(--forest); }
+
+.code-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7rem;
+  margin-top: .6rem;
+}
+.code-label {
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .28rem;
+}
+
+.auth-band {
+  background: rgba(13,59,46,.05);
+  border: 1px solid rgba(13,59,46,.14);
+  border-radius: 3px;
+  padding: .6rem .9rem;
+  margin-top: .6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: .5rem 1rem;
+}
+.auth-item .ak {
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .1rem;
+}
+.auth-item .av {
+  font-size: .81rem;
+  color: var(--forest);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* ── Footer ── */
+.footer {
+  border-top: 1px solid var(--rule);
+  padding: .8rem 2.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.foot-l, .foot-r {
+  font-family: var(--mono);
+  font-size: .61rem;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+.foot-r { text-align: right; }
+.foot-r strong { color: var(--forest); font-weight: 500; }
+
+/* ── Page break ── */
+.pg2 { break-before: page; border-top: 2px solid var(--rule); }
+
+/* ── Page 2 mini-header ── */
+.mini-header {
+  background: var(--forest);
+  padding: .75rem 2.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.mini-wordmark {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  letter-spacing: -.01em;
+}
+.mini-wordmark span { color: var(--terra); }
+.mini-rule { flex: 1; height: 1px; background: rgba(255,255,255,.18); }
+.mini-label {
+  font-family: var(--mono);
+  font-size: .58rem;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* ── Print ── */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html { font-size: 12px; }
+  body { display: block; background: #fff; padding: 0; min-height: unset; }
+  .page { border: none; border-radius: 0; max-width: 100%; width: 100%; }
+  .pg2 { border-top: none; }
+  .header { padding: 1.6rem 2.4rem 1.3rem; }
+  .body { padding: 1.3rem 2.4rem 1.5rem; }
+  .mini-header { padding: .65rem 2.4rem; }
+  .section { padding: .85rem 0; break-inside: avoid; }
+  .footer { padding: .7rem 2.4rem; break-inside: avoid; }
+  .arch-top { break-inside: avoid; margin-bottom: .85rem; }
+  .flow-table tr { break-inside: avoid; }
+  .intel-grid { break-inside: avoid; }
+  .arch-box { padding: .6rem .9rem; }
+  .flow-table td { padding: .38rem .75rem; }
+  .intel-card { padding: .55rem .8rem; }
+  .code-block { font-size: .67rem; padding: .55rem .8rem; }
+  .tech-table td { padding: .3rem .7rem; }
+  .tech-table thead th { padding: .32rem .7rem; }
+  .code-cols { gap: .55rem; margin-top: .5rem; }
+  .auth-band { padding: .5rem .8rem; margin-top: .5rem; }
+  .tech-table { break-inside: avoid; }
+  .code-cols { break-inside: avoid; }
+  .auth-band { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div>
+        <span class="wordmark">prakrit<span>.ai</span></span>
+        <span class="x-mark">×</span>
+        <span class="partner">MediSteer</span>
+      </div>
+      <div class="tagline">An intelligence layer on the ICU: a pilot proposal.</div>
+      <div class="icu-badge"><span>ICU Operations · Pilot Scope</span></div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-row"><div class="meta-label">Document</div><div class="meta-val">Pilot Proposal</div></div>
+      <div class="meta-row" style="margin-top:.5rem;"><div class="meta-label">Date</div><div class="meta-val">December 2026</div></div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- How It Works -->
+    <div class="section no-border full" style="padding-top:1.1rem;">
+      <div class="eyebrow">How It Works</div>
+      <h2>MediSteer runs the ICU. Prakrit sits on top as the intelligence layer, reading every data event and acting on it.</h2>
+
+      <!-- Architecture -->
+      <div class="arch-top">
+        <div class="arch-box medisteer">
+          <div class="arch-label">MediSteer — Source of Record</div>
+          <div class="arch-title">All clinical operations, unchanged</div>
+          <div class="arch-sub">Admission · Vitals · Medications · Nurse notes · Lab results · Discharge summary</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box prakrit">
+          <div class="arch-label">Prakrit — Intelligence Layer</div>
+          <div class="arch-title">Reads every data event, adds meaning</div>
+          <div class="arch-sub">Interprets · Communicates · Flags · Builds the longitudinal record</div>
+        </div>
+      </div>
+
+      <!-- Data flow table -->
+      <table class="flow-table">
+        <thead>
+          <tr>
+            <th>Data from MediSteer</th>
+            <th>What Prakrit does with it</th>
+            <th>Who benefits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Admission record<span class="tag">on admit</span></td>
+            <td>Surfaces the patient's existing Prakrit record (allergies, current medications, chronic conditions, prior episodes) to the ICU team on admission. Prakrit enrolls the family for real-time updates.</td>
+            <td>ICU doctors &amp; nurses; family</td>
+          </tr>
+          <tr>
+            <td>Vitals log<span class="tag">each entry</span></td>
+            <td>Tracked against baseline and prior readings. Anomalies (a BP spike, falling SpO₂) alert the care team immediately. Prakrit sends a plain-language round summary to the family via WhatsApp after each nursing entry.</td>
+            <td>Care team; family outside ward</td>
+          </tr>
+          <tr>
+            <td>Medications &amp; dosing</td>
+            <td>Prakrit tracks the medication schedule continuously. Missed doses and drug card changes are flagged to the attending doctor. The family receives a summary of active medications and any changes made during the stay.</td>
+            <td>Attending doctor; family</td>
+          </tr>
+          <tr>
+            <td>Nurse notes &amp; care updates</td>
+            <td>Prakrit distils clinical notes into a plain-language round summary for the family, with no medical jargon. Critical notes (pain escalation, change in consciousness) are surfaced to the consultant on call.</td>
+            <td>Family; consultant on call</td>
+          </tr>
+          <tr>
+            <td>Lab results</td>
+            <td>Prakrit explains each result in plain language and places it in context against the patient's prior values. Trends across the admission (rising creatinine, falling haemoglobin) are summarised for the care team daily.</td>
+            <td>Care team; family</td>
+          </tr>
+          <tr>
+            <td>Discharge summary<span class="tag">on discharge</span></td>
+            <td>Prakrit ingests the discharge summary into the patient's longitudinal record. The ICU stay (vitals, medications, labs, diagnosis) becomes a permanent, structured part of their health timeline.</td>
+            <td>Patient; next treating doctor</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /page 1 body -->
+
+  <!-- Page 2 -->
+  <div class="pg2">
+    <div class="mini-header">
+      <div class="mini-wordmark">prakrit<span>.ai</span> × MediSteer</div>
+      <div class="mini-rule"></div>
+      <div class="mini-label">ICU Pilot — continued</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- What the intelligence layer adds -->
+    <div class="section no-border full" style="padding-top:1.1rem;">
+      <div class="eyebrow">What the Intelligence Layer Adds</div>
+      <h2>Four outcomes the hospital gets without changing how the ICU works.</h2>
+      <div class="intel-grid">
+        <div class="intel-card">
+          <div class="intel-title">Families stay informed</div>
+          <div class="intel-desc">Every vitals log and care update becomes a WhatsApp message the family can understand. No calls to the nursing desk, no sitting outside the ward.</div>
+        </div>
+        <div class="intel-card">
+          <div class="intel-title">The care team gets early signals</div>
+          <div class="intel-desc">Prakrit tracks trends across the admission and flags anomalies (rising HbA1c, escalating BP, a missed critical medication) before they become clinical events.</div>
+        </div>
+        <div class="intel-card secondary">
+          <div class="intel-title">Admission starts with full context</div>
+          <div class="intel-desc">For patients already on Prakrit, the ICU team sees their complete prior health record at admission: no gaps, no waiting for family to recall medication names or prior diagnoses.</div>
+        </div>
+        <div class="intel-card secondary">
+          <div class="intel-title">Discharge continuity is built in</div>
+          <div class="intel-desc">The ICU stay doesn't end as a document filed in a folder. It becomes part of the patient's ongoing health record: structured, searchable, available to whoever treats them next.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page 2 body -->
+
+  <!-- Page 3 -->
+  <div class="pg2">
+    <div class="mini-header">
+      <div class="mini-wordmark">prakrit<span>.ai</span> × MediSteer</div>
+      <div class="mini-rule"></div>
+      <div class="mini-label">Technical Integration</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- Auth & pattern -->
+    <div class="section no-border full" style="padding-top:1.1rem;">
+      <div class="eyebrow">Integration Pattern &amp; Authentication</div>
+      <h2>Bidirectional: MediSteer pushes clinical events to Prakrit. Prakrit pushes intelligence back to MediSteer. ABHA ID as the shared patient key.</h2>
+      <div class="auth-band">
+        <div class="auth-item">
+          <div class="ak">Pattern</div>
+          <div class="av">MediSteer → Prakrit: webhook push (clinical events). Prakrit → MediSteer: webhook push (intelligence outputs) + REST pull (patient history).</div>
+        </div>
+        <div class="auth-item">
+          <div class="ak">Auth</div>
+          <div class="av">API key in <code style="font-family:var(--mono);font-size:.78em;">X-Prakrit-Key</code> header. HMAC-SHA256 signature on webhook payloads.</div>
+        </div>
+        <div class="auth-item">
+          <div class="ak">Patient identifier</div>
+          <div class="av">ABHA ID as primary cross-system key. MediSteer internal ID carried as <code style="font-family:var(--mono);font-size:.78em;">source_id</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- MediSteer → Prakrit -->
+    <div class="section full">
+      <div class="eyebrow">MediSteer → Prakrit &nbsp;·&nbsp; Webhook Events</div>
+      <h2>Six events MediSteer pushes to Prakrit across the ICU stay.</h2>
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Key fields</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>icu_admission</td>
+            <td>patient.abha_id, patient.dob, admission.ward, admission.bed, admission.diagnosis, family_contact</td>
+          </tr>
+          <tr>
+            <td>vitals_logged</td>
+            <td>patient_id, logged_by, vitals{bp_sys, bp_dia, heart_rate, spo2, temperature, rr, gcs}</td>
+          </tr>
+          <tr>
+            <td>medication_update</td>
+            <td>patient_id, change_type (added/modified/stopped), medications[]{name, dose, frequency, route}</td>
+          </tr>
+          <tr>
+            <td>nurse_note</td>
+            <td>patient_id, note_type (round/critical/handover), note, priority (routine/urgent)</td>
+          </tr>
+          <tr>
+            <td>lab_result</td>
+            <td>patient_id, lab{test, value, unit, reference_range, flag (normal/high/critical_high)}</td>
+          </tr>
+          <tr>
+            <td>icu_discharge</td>
+            <td>patient_id, diagnoses[], procedures[], discharge_medications[], follow_up, summary_text</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- JSON samples side by side -->
+    <div class="section full">
+      <div class="eyebrow">Sample Payloads — MediSteer → Prakrit</div>
+      <div class="code-cols">
+        <div>
+          <div class="code-label">icu_admission event</div>
+          <div class="code-block"><span class="cc">// POST /v1/icu/events/admission</span>
+{ <span class="ck">"event"</span>: <span class="cv">"icu_admission"</span>, <span class="ck">"timestamp"</span>: <span class="cv">"2026-12-04T09:30:00+05:30"</span>,
+  <span class="ck">"patient"</span>: { <span class="ck">"abha_id"</span>: <span class="cv">"91-1234-5678-9012"</span>, <span class="ck">"source_id"</span>: <span class="cv">"MS-2026-04821"</span>,
+    <span class="ck">"name"</span>: <span class="cv">"Ramesh Kumar"</span>, <span class="ck">"dob"</span>: <span class="cv">"1952-07-14"</span>, <span class="ck">"gender"</span>: <span class="cv">"M"</span> },
+  <span class="ck">"admission"</span>: { <span class="ck">"ward"</span>: <span class="cv">"ICU-A"</span>, <span class="ck">"bed"</span>: <span class="cv">"03"</span>,
+    <span class="ck">"admitted_by"</span>: <span class="cv">"Dr. Priya Nair"</span>, <span class="ck">"diagnosis"</span>: <span class="cv">"Acute MI"</span>,
+    <span class="ck">"family_contact"</span>: <span class="cv">"+91 98765 43210"</span> }
+}</div>
+        </div>
+        <div>
+          <div class="code-label">vitals_logged event</div>
+          <div class="code-block"><span class="cc">// POST /v1/icu/events/vitals</span>
+{ <span class="ck">"event"</span>: <span class="cv">"vitals_logged"</span>, <span class="ck">"timestamp"</span>: <span class="cv">"2026-12-04T11:15:00+05:30"</span>,
+  <span class="ck">"patient_id"</span>: <span class="cv">"91-1234-5678-9012"</span>,
+  <span class="ck">"logged_by"</span>: <span class="cv">"Nurse Meena Sharma"</span>,
+  <span class="ck">"vitals"</span>: { <span class="ck">"bp_systolic"</span>: <span class="cn">148</span>, <span class="ck">"bp_diastolic"</span>: <span class="cn">92</span>,
+    <span class="ck">"heart_rate"</span>: <span class="cn">88</span>, <span class="ck">"spo2"</span>: <span class="cn">96</span>, <span class="ck">"temperature"</span>: <span class="cn">37.8</span>,
+    <span class="ck">"respiratory_rate"</span>: <span class="cn">18</span>, <span class="ck">"gcs"</span>: <span class="cn">14</span> }
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Prakrit → MediSteer: REST pull -->
+    <div class="section full">
+      <div class="eyebrow">Prakrit → MediSteer &nbsp;·&nbsp; REST Pull (MediSteer queries Prakrit)</div>
+      <h2>MediSteer calls two Prakrit endpoints: one on admission for patient history, one on demand for notification status.</h2>
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Purpose</th>
+            <th>Key response fields</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Patient history on admit</td>
+            <td>chronic_conditions[], current_medications[], allergies[], critical_flags[], last_visit</td>
+          </tr>
+          <tr>
+            <td>Family notification status</td>
+            <td>family_enrolled (bool), whatsapp_active (bool), last_sent_at, delivery_status</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:.6rem;">
+        <div class="code-label">Patient history response — sample</div>
+        <div class="code-block">{
+  <span class="ck">"patient"</span>: { <span class="ck">"abha_id"</span>: <span class="cv">"91-1234-5678-9012"</span>, <span class="ck">"prakrit_id"</span>: <span class="cv">"PR-10921"</span> },
+  <span class="ck">"chronic_conditions"</span>: [<span class="cv">"Type 2 Diabetes"</span>, <span class="cv">"Hypertension"</span>],
+  <span class="ck">"allergies"</span>: [{ <span class="ck">"substance"</span>: <span class="cv">"Penicillin"</span>, <span class="ck">"reaction"</span>: <span class="cv">"anaphylaxis"</span> }],
+  <span class="ck">"current_medications"</span>: [{ <span class="ck">"name"</span>: <span class="cv">"Metformin 500mg"</span>, <span class="ck">"frequency"</span>: <span class="cv">"BD"</span> }],
+  <span class="ck">"critical_flags"</span>: [<span class="cv">"Aspirin intolerance"</span>], <span class="ck">"last_visit"</span>: <span class="cv">"2026-11-20"</span>
+}</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Prakrit → MediSteer: Intelligence push -->
+    <div class="section full">
+      <div class="eyebrow">Prakrit → MediSteer &nbsp;·&nbsp; Intelligence Webhook Push</div>
+      <h2>Five events Prakrit pushes back to MediSteer, covering the outputs the intelligence layer generates from each clinical event.</h2>
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Key fields</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>patient_history_surfaced</td>
+            <td>patient_id, prior_record{chronic_conditions, allergies, medications, critical_flags}, prakrit_id</td>
+          </tr>
+          <tr>
+            <td>anomaly_alert</td>
+            <td>patient_id, source (vitals/lab), trigger_field, observed_value, threshold, severity (warning/critical), message_text</td>
+          </tr>
+          <tr>
+            <td>medication_flag</td>
+            <td>patient_id, flag_type (missed_dose/interaction_risk/change_detected), medication_name, flagged_at, message_text</td>
+          </tr>
+          <tr>
+            <td>family_notified</td>
+            <td>patient_id, notification_type (round_summary/critical_update/lab_result), channel (whatsapp), delivered_at, delivery_status</td>
+          </tr>
+          <tr>
+            <td>longitudinal_record_updated</td>
+            <td>patient_id, event_type (discharge_ingested/trend_added), updated_fields[], prakrit_record_url</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /page 3 body -->
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="foot-l">prakrit.ai &nbsp;·&nbsp; Pune, India &nbsp;·&nbsp; hello@prakrit.ai</div>
+    <div class="foot-r">
+      Shared for discussion. Subject to a formal pilot agreement.<br/>
+      <strong>Not for further distribution without permission.</strong>
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

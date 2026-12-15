@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>prakrit.ai October 2026 usage summary (SAMPLE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --forest:#0d3b2e; --green:#145040; --mint:#3da07f; --mint-50:#edf8f3; --mint-100:#d6f0e7; --terra:#c85b2a; --terra-50:#fdf4ef; --sand:#f6f4f0; --ink:#1a1714; --muted:#5f594f; --line:#e3ded4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  @page { size:A4; margin:0; }
+  html, body { width:794px; background:#fff; font-family:"DM Sans",sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .page { width:794px; height:1123px; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  .hero { background:linear-gradient(160deg,var(--forest),#061f18); color:#fff; padding:36px 48px 64px; position:relative; }
+  .brand { display:flex; justify-content:space-between; align-items:center; }
+  .wordmark { font-weight:800; font-size:22px; letter-spacing:-.02em; }
+  .wordmark b { color:var(--terra); font-weight:800; }
+  .chip { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; border:1.5px solid var(--terra); color:#ffd9c6; background:rgba(200,91,42,.18); padding:6px 14px; border-radius:999px; }
+  h1 { font-size:36px; font-weight:800; letter-spacing:-.03em; line-height:1.1; margin-top:34px; }
+  h1 em { font-style:normal; color:#f0a47f; }
+  .sub { margin-top:12px; font-size:14px; color:#b7dccd; max-width:560px; line-height:1.55; }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:-36px 48px 0; position:relative; z-index:2; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; box-shadow:0 6px 18px rgba(13,59,46,.08); }
+  .kpi.key { background:var(--forest); border-color:var(--forest); color:#fff; }
+  .kpi .n { font-size:34px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+  .kpi .n span { color:var(--terra); }
+  .kpi.key .n span { color:#f0a47f; }
+  .kpi .l { margin-top:6px; font-size:12px; color:var(--muted); font-weight:500; line-height:1.4; }
+  .kpi.key .l { color:#b7dccd; }
+  .body { padding:30px 48px 0; flex:1; }
+  h2 { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); }
+  .lead { font-size:13px; color:var(--muted); margin:6px 0 18px; line-height:1.5; }
+  .rows { display:flex; flex-direction:column; gap:11px; }
+  .row { display:grid; grid-template-columns:190px 1fr 52px; align-items:center; gap:14px; }
+  .row .name { font-size:14px; font-weight:600; color:var(--forest); }
+  .track { height:16px; background:var(--sand); border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .fill { height:100%; background:var(--mint); border-radius:999px; }
+  .row.top .fill { background:var(--terra); }
+  .row .pct { font-family:"DM Mono",monospace; font-size:14px; font-weight:500; text-align:right; color:var(--forest); }
+  .note { margin-top:22px; background:var(--terra-50); border:1px solid #f4d9c8; border-radius:12px; padding:12px 16px; font-size:12px; color:#7a3a18; line-height:1.55; }
+  .note b { color:var(--terra); }
+  .foot { background:var(--forest); color:#d6f0e7; padding:16px 48px; display:flex; justify-content:space-between; align-items:center; font-size:12px; }
+  .foot b { color:#fff; }
+  .wm { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; z-index:3; }
+  .wm span { font-size:150px; font-weight:800; letter-spacing:.08em; color:rgba(200,91,42,.10); transform:rotate(-24deg); }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <div class="brand">
+      <div class="wordmark">prakrit<b>.</b>ai</div>
+      <div class="chip">Sample data</div>
+    </div>
+    <h1>October 2026: how families used <em>Prakrit</em></h1>
+    <p class="sub">A monthly look at who is using the app and what they use it for.</p>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi key"><div class="n">247K<span>+</span></div><div class="l">registered users</div></div>
+    <div class="kpi"><div class="n">70<span>%</span></div><div class="l">active and returning</div></div>
+    <div class="kpi"><div class="n">78<span>%</span></div><div class="l">used Prakrit GPT, the most used feature</div></div>
+  </section>
+
+  <main class="body">
+    <h2>What people used</h2>
+    <p class="lead">Share of active users who used each feature at least once in October.</p>
+    <div class="rows">
+      <div class="row top"><div class="name">Prakrit GPT</div><div class="track"><div class="fill" style="width:78%"></div></div><div class="pct">78%</div></div>
+      <div class="row"><div class="name">Lab report explanations</div><div class="track"><div class="fill" style="width:64%"></div></div><div class="pct">64%</div></div>
+      <div class="row"><div class="name">Family profiles</div><div class="track"><div class="fill" style="width:52%"></div></div><div class="pct">52%</div></div>
+      <div class="row"><div class="name">Health timeline</div><div class="track"><div class="fill" style="width:41%"></div></div><div class="pct">41%</div></div>
+      <div class="row"><div class="name">WhatsApp assistant</div><div class="track"><div class="fill" style="width:35%"></div></div><div class="pct">35%</div></div>
+      <div class="row"><div class="name">Medication reminders</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="pct">30%</div></div>
+      <div class="row"><div class="name">Health insights</div><div class="track"><div class="fill" style="width:27%"></div></div><div class="pct">27%</div></div>
+      <div class="row"><div class="name">Emergency health card</div><div class="track"><div class="fill" style="width:22%"></div></div><div class="pct">22%</div></div>
+      <div class="row"><div class="name">Voice mode</div><div class="track"><div class="fill" style="width:18%"></div></div><div class="pct">18%</div></div>
+    </div>
+    <div class="note"><b>Sample figures.</b> Only 247K registered users, 70% active and returning, 78% Prakrit GPT and 30% medication reminders were supplied. Every other number is a placeholder for layout. Replace all of them with real October counts before this is shared.</div>
+  </main>
+
+  <footer class="foot">
+    <div><b>prakrit.ai</b> &nbsp;|&nbsp; hello@prakrit.ai</div>
+    <div>Prakrit supports professional medical advice. It does not replace it.</div>
+  </footer>
+  <div class="wm"><span>SAMPLE</span></div>
+</div>
+</body>
+</html>
