@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prakrit Docs</title>
+<style>
+:root {
+  --bg: #f7f6f3;
+  --surface: #fff;
+  --surface2: #f0efeb;
+  --fg: #1a1a2e;
+  --fg-soft: #5a5a7a;
+  --fg-muted: #9898b8;
+  --border: #e2e1db;
+  --accent: #4f46e5;
+  --accent-bg: #eef2ff;
+  --green: #10b981;
+  --green-bg: #ecfdf5;
+  --blue: #0ea5e9;
+  --blue-bg: #f0f9ff;
+  --amber: #f59e0b;
+  --amber-bg: #fffbeb;
+  --red: #ef4444;
+  --red-bg: #fef2f2;
+  --shadow: 0 1px 3px rgba(0,0,0,.07), 0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root {
+    --bg:#0f0f1a; --surface:#1a1a2e; --surface2:#151525; --fg:#e8e8f0; --fg-soft:#9090b0;
+    --fg-muted:#5555778; --border:#2a2a42; --accent:#818cf8; --accent-bg:#1e1b4b;
+    --green:#34d399; --green-bg:#052e1a; --blue:#38bdf8; --blue-bg:#0c1a2e;
+    --amber:#fbbf24; --amber-bg:#1a1200; --red:#f87171; --red-bg:#1a0505;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* Layout */
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;background:var(--surface);border-right:1px solid var(--border);position:fixed;top:0;bottom:0;overflow-y:auto;padding:0 0 24px;flex-shrink:0;z-index:10}
+.main{margin-left:240px;padding:32px 40px;flex:1;max-width:960px}
+@media(max-width:700px){.sidebar{display:none}.main{margin-left:0;padding:16px}}
+
+/* Sidebar */
+.sidebar-header{padding:20px 16px 12px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sidebar-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.3px}
+.logo-mark{width:28px;height:28px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sidebar-search{padding:8px 12px}
+.sidebar-search input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--fg);font-size:12.5px}
+.sidebar-search input::placeholder{color:var(--fg-muted)}
+.sidebar-search input:focus{outline:none;border-color:var(--accent)}
+.nav-section{padding:4px 8px 2px}
+.nav-label{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-muted);padding:0 8px;margin:8px 0 2px}
+.nav-item{display:block;padding:5px 8px 5px 16px;border-radius:6px;font-size:12.5px;color:var(--fg-soft);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item:hover,.nav-item.active{background:var(--accent-bg);color:var(--accent)}
+
+/* Header */
+.page-header{margin-bottom:32px}
+.page-title{font-size:24px;font-weight:700;letter-spacing:-.5px;margin-bottom:4px}
+.page-sub{color:var(--fg-soft);font-size:13.5px}
+
+/* Search bar */
+.search-bar{margin-bottom:28px}
+.search-bar input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 16px;color:var(--fg);font-size:14px;box-shadow:var(--shadow)}
+.search-bar input:focus{outline:none;border-color:var(--accent)}
+
+/* Sections */
+.section{margin-bottom:36px;scroll-margin-top:24px}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;user-select:none}
+.section-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.section-title{font-size:14px;font-weight:600;flex:1}
+.section-count{font-size:11px;color:var(--fg-muted);background:var(--surface2);padding:1px 7px;border-radius:20px}
+.toggle-btn{font-size:11px;color:var(--fg-muted);transition:transform .15s}
+.section-body{display:block}
+.section-body.collapsed{display:none}
+
+/* Subsections */
+.subsection{margin-bottom:16px}
+.sub-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:6px;padding-left:2px}
+
+/* File grid */
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.file-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 13px;display:flex;align-items:flex-start;gap:9px;transition:box-shadow .15s,border-color .15s;box-shadow:var(--shadow)}
+.file-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.12);border-color:var(--accent)}
+.file-card-icon{font-size:18px;line-height:1;flex-shrink:0;margin-top:1px}
+.file-info{min-width:0;flex:1}
+.file-name{font-size:12.5px;font-weight:500;line-height:1.3;word-break:break-word;color:var(--fg)}
+.file-meta{font-size:11px;color:var(--fg-muted);margin-top:2px}
+.file-tags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.tag{font-size:10px;padding:1px 6px;border-radius:20px;font-weight:500}
+.tag-html{background:var(--blue-bg);color:var(--blue)}
+.tag-pdf{background:var(--red-bg);color:var(--red)}
+.tag-md{background:var(--green-bg);color:var(--green)}
+.tag-claude{background:var(--accent-bg);color:var(--accent)}
+.tag-xlsx{background:var(--amber-bg);color:var(--amber)}
+.tag-csv{background:var(--green-bg);color:var(--green)}
+
+/* External link card */
+.file-card.external .file-name{color:var(--accent)}
+.file-card.external::after{content:"↗";font-size:11px;color:var(--fg-muted);margin-left:auto;flex-shrink:0}
+
+/* File list (narrow) */
+.file-list{display:flex;flex-direction:column;gap:4px}
+.file-row{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:8px 12px;display:flex;align-items:center;gap:8px;transition:border-color .15s}
+.file-row:hover{border-color:var(--accent)}
+.file-row-name{flex:1;font-size:12.5px;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-row-meta{font-size:11px;color:var(--fg-muted);flex-shrink:0}
+
+/* Stats bar */
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 16px;min-width:100px}
+.stat-num{font-size:22px;font-weight:700;letter-spacing:-.5px}
+.stat-label{font-size:11px;color:var(--fg-muted);margin-top:1px}
+
+/* Hidden by search */
+.hidden{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+
+<div class="app">
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-mark">🩺</div>
+      Prakrit Docs
+    </div>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" id="sidebar-search" placeholder="Filter…" oninput="filterNav(this.value)">
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Partner Docs</div>
+    <a class="nav-item" href="#partner" onclick="goTo('partner');return false;">🔗 Partner Tech Docs</a>
+    <div class="nav-label">Sales</div>
+    <a class="nav-item" href="#b2b-hospitals" onclick="goTo('b2b-hospitals');return false;">🏥 Hospitals</a>
+    <a class="nav-item" href="#b2b-retirement" onclick="goTo('b2b-retirement');return false;">🏡 Retirement Homes</a>
+    <a class="nav-item" href="#b2b-govt" onclick="goTo('b2b-govt');return false;">🏛️ Government & Civic</a>
+    <a class="nav-item" href="#b2b-other" onclick="goTo('b2b-other');return false;">📋 Other B2B</a>
+    <div class="nav-label">Go-to-Market</div>
+    <a class="nav-item" href="#city-launch" onclick="goTo('city-launch');return false;">🚀 City Launch Kit</a>
+    <a class="nav-item" href="#flyers" onclick="goTo('flyers');return false;">📄 Flyers & Outreach</a>
+    <a class="nav-item" href="#social" onclick="goTo('social');return false;">📱 Social Media</a>
+    <div class="nav-label">Product</div>
+    <a class="nav-item" href="#product" onclick="goTo('product');return false;">💡 Product Docs</a>
+    <a class="nav-item" href="#partnerships" onclick="goTo('partnerships');return false;">🤝 Partnerships</a>
+    <div class="nav-label">Internal</div>
+    <a class="nav-item" href="#patents" onclick="goTo('patents');return false;">📜 Patents</a>
+    <a class="nav-item" href="#techstars" onclick="goTo('techstars');return false;">⭐ Techstars</a>
+  </div>
+</nav>
+
+<!-- Main -->
+<main class="main">
+  <div class="page-header">
+    <h1 class="page-title">Prakrit Resource Hub</h1>
+    <p class="page-sub">All project documents — click any card to open. Last updated December 2026.</p>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="main-search" placeholder="Search all documents…" oninput="searchDocs(this.value)">
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Partner tech docs</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">B2B sales materials</div></div>
+    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Social media posts</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Doc categories</div></div>
+  </div>
+
+  <!-- PARTNER TECH DOCS -->
+  <div class="section" id="partner" data-keywords="partner tech architecture ai safety portal monitoring guardrails">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#eef2ff">🔗</div>
+      <span class="section-title">Partner Technical Docs</span>
+      <span class="section-count">6 docs + hub</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="file-grid">
+        <a class="file-card external" href="https://claude.ai/artifact/Y5i2wsnsVuFMwGVAwZXRga" target="_blank">
+          <div class="file-card-icon">📂</div>
+          <div class="file-info">
+            <div class="file-name">Partner Resources Hub</div>
+            <div class="file-meta">Master index → all 6 docs</div>
+            <div class="file-tags"><span class="tag tag-claude">Claude Doc</span></div>
+          </div>
+        </a>
+        <a class="file-card external" href="https://claude.ai/artifact/LzBa445Bb1aGv6j5Zcj2i1" target="_blank">
+          <div class="file-card-icon">⚙️</div>
+          <div class="file-info">
+            <div class="file-name">Technology &amp; Model Selection Strategy</div>
+            <div class="file-meta">AI models, routing, cost</div>
+            <div class="file-tags"><span class="tag tag-claude">Claude Doc</span></div>
+          </div>
+        </a>
+        <a class="file-card external" href="https://claude.ai/artifact/Gq87oE7VMSXiX4ED7crNQg" target="_blank">
+          <div class="file-card-icon">🏗️</div>
+          <div class="file-info">
+            <div class="file-name">Agentic Architecture</div>
+            <div class="file-meta">37 edge functions, AI flows</div>
+            <div class="file-tags"><span class="tag tag-claude">Claude Doc</span></div>
+          </div>
+        </a>
+        <a class="file-card external" href="https://claude.ai/artifact/WmNoRUTHAFqSRQQQAw6UZo" target="_blank">
+          <div class="file-card-icon">📁</div>
+          <div class="file-info">
+            <div class="file-name">Document Storage Architecture</div>
+            <div class="file-meta">Storage, access control, AI pipeline</div>
+            <div class="file-tags"><span class="tag tag-claude">Claude Doc</span></div>
+          </div>
+        </a>
+        <a class="file-card external" href="https://claude.ai/artifact/Rtrq3FgjpE7HNChayWw3GF" target="_blank">
+          <div class="file-card-icon">🛡️</div>
+          <div class="file-info">
+            <div class="file-name">AI Guardrails</div>
+            <div class="file-meta">Safety, privacy, medical limits</div>
+            <div class="file-tags"><span class="tag tag-claude">Claude Doc</span></div>
+          </div>
+        </a>
+        <a class="file-card external" href="https://claude.ai/artifact/M7Yuk56RE9HmgqxqD5MZFm" target="_blank">
+          <div class="file-card-icon">📊</div>
+          <div class="file-info">
+            <div class="file-name">Product Health Monitoring</div>
+            <div class="file-meta">Infra, AI observability, roadmap</div>
+            <div class="file-tags"><span class="tag tag-claude">Claude Doc</span></div>
+          </div>
+        </a>
+        <a class="file-card external" href="https://claude.ai/artifact/NzszEe2GWR2FXFA2UjbyuJ" target="_blank">
+          <div class="file-card-icon">🌐</div>
+          <div class="file-info">
+            <div class="file-name">Portal Directory</div>
+            <div class="file-meta">All Prakrit portals &amp; entry points</div>
+            <div class="file-tags"><span class="tag tag-claude">Claude Doc</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B HOSPITALS -->
+  <div class="section" id="b2b-hospitals" data-keywords="hospital ward intelligence ICU medisteer deck presentation">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef2f2">🏥</div>
+      <span class="section-title">B2B — Hospitals</span>
+      <span class="section-count">9 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="sub-label">Sales Decks</div>
+        <div class="file-grid">
+          <a class="file-card" href="B2B/Prakrit-Hospitals-AI-Deck.html">
+            <div class="file-card-icon">📊</div>
+            <div class="file-info"><div class="file-name">Hospitals AI Deck</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-Hospitals-NoAI-Deck.html">
+            <div class="file-card-icon">📊</div>
+            <div class="file-info"><div class="file-name">Hospitals No-AI Deck</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-Hospitals-Implementation.html">
+            <div class="file-card-icon">🔧</div>
+            <div class="file-info"><div class="file-name">Hospitals Implementation</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">One-Pagers</div>
+        <div class="file-grid">
+          <a class="file-card" href="B2B/Prakrit-Hospitals-OnePager.html">
+            <div class="file-card-icon">📄</div>
+            <div class="file-info"><div class="file-name">Hospitals One-Pager</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-Hospitals-OnePager-Narayanan.html">
+            <div class="file-card-icon">📄</div>
+            <div class="file-info"><div class="file-name">Hospitals One-Pager (Narayanan)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Ward Intelligence</div>
+        <div class="file-grid">
+          <a class="file-card" href="B2B/Prakrit-Hospitals-WardIntelligence.html">
+            <div class="file-card-icon">🏥</div>
+            <div class="file-info"><div class="file-name">Ward Intelligence Layer</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-Hospitals-WardIntelligence-Guatemala.html">
+            <div class="file-card-icon">🏥</div>
+            <div class="file-info"><div class="file-name">Ward Intelligence (Guatemala)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-MediSteer-ICU-Pilot.html">
+            <div class="file-card-icon">🫀</div>
+            <div class="file-info"><div class="file-name">MediSteer ICU Pilot</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Ready to Share</div>
+        <div class="file-grid">
+          <a class="file-card" href="B2B/toShare/Prakrit-Hospitals-AI-Deck.html">
+            <div class="file-card-icon">📤</div>
+            <div class="file-info"><div class="file-name">Hospitals AI Deck (Share)</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/toShare/Prakrit-Hospitals-NoAI-Deck.html">
+            <div class="file-card-icon">📤</div>
+            <div class="file-info"><div class="file-name">Hospitals No-AI Deck (Share)</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/toShare/portrait/Prakrit-Hospitals-AI-Deck-Portrait.html">
+            <div class="file-card-icon">📤</div>
+            <div class="file-info"><div class="file-name">Hospitals AI Deck (Portrait)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B RETIREMENT HOMES -->
+  <div class="section" id="b2b-retirement" data-keywords="retirement home care nana nani elder senior">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#ecfdf5">🏡</div>
+      <span class="section-title">B2B — Retirement Homes</span>
+      <span class="section-count">9 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="sub-label">Decks &amp; Implementation</div>
+        <div class="file-grid">
+          <a class="file-card" href="B2B/Prakrit-RetirementHome-AI-Deck.html">
+            <div class="file-card-icon">📊</div>
+            <div class="file-info"><div class="file-name">Retirement Home AI Deck</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-RetirementHome-Deck.html">
+            <div class="file-card-icon">📊</div>
+            <div class="file-info"><div class="file-name">Retirement Home Deck</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-RetirementHome-Implementation.html">
+            <div class="file-card-icon">🔧</div>
+            <div class="file-info"><div class="file-name">Retirement Home Implementation</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-RetirementHome-OnePager.html">
+            <div class="file-card-icon">📄</div>
+            <div class="file-info"><div class="file-name">Retirement Home One-Pager</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Prakrit-NanaNaniHomes-Walkthrough.html">
+            <div class="file-card-icon">🚶</div>
+            <div class="file-info"><div class="file-name">Nana Nani Homes Walkthrough</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Marketing Materials</div>
+        <div class="file-grid">
+          <a class="file-card" href="B2B/Retirement-Home-Marketing-Plan.html">
+            <div class="file-card-icon">📈</div>
+            <div class="file-info"><div class="file-name">Marketing Plan</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Retirement-Home-Messaging-Toolkit.html">
+            <div class="file-card-icon">💬</div>
+            <div class="file-info"><div class="file-name">Messaging Toolkit</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/Retirement-Home-One-Pager.html">
+            <div class="file-card-icon">📄</div>
+            <div class="file-info"><div class="file-name">One-Pager (Alternate)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Ready to Share</div>
+        <div class="file-grid">
+          <a class="file-card" href="B2B/toShare/Prakrit-RetirementHome-AI-Deck.html">
+            <div class="file-card-icon">📤</div>
+            <div class="file-info"><div class="file-name">Retirement Home AI Deck (Share)</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+          <a class="file-card" href="B2B/toShare/Prakrit-RetirementHome-Deck.html">
+            <div class="file-card-icon">📤</div>
+            <div class="file-info"><div class="file-name">Retirement Home Deck (Share)</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B GOVT -->
+  <div class="section" id="b2b-govt" data-keywords="government civic PCMC police municipal">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fffbeb">🏛️</div>
+      <span class="section-title">B2B — Government &amp; Civic</span>
+      <span class="section-count">6 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="file-grid">
+        <a class="file-card" href="B2B/Prakrit-Government-OnePager.html">
+          <div class="file-card-icon">📄</div>
+          <div class="file-info"><div class="file-name">Government One-Pager</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+        <a class="file-card" href="B2B/Prakrit-Government-OnePager-Narayanan.html">
+          <div class="file-card-icon">📄</div>
+          <div class="file-info"><div class="file-name">Government One-Pager (Narayanan)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+        </a>
+        <a class="file-card" href="B2B/Prakrit-PCMC-OnePager.html">
+          <div class="file-card-icon">🏙️</div>
+          <div class="file-info"><div class="file-name">PCMC One-Pager</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+        <a class="file-card" href="B2B/Prakrit-Police-OnePager.html">
+          <div class="file-card-icon">👮</div>
+          <div class="file-info"><div class="file-name">Police One-Pager</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B OTHER -->
+  <div class="section" id="b2b-other" data-keywords="concept note comparison CareOS vision deck ask whatsapp">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f0f9ff">📋</div>
+      <span class="section-title">B2B — Other Materials</span>
+      <span class="section-count">6 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="file-grid">
+        <a class="file-card" href="B2B/Prakrit-ConceptNote.html">
+          <div class="file-card-icon">💡</div>
+          <div class="file-info"><div class="file-name">Concept Note</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+        <a class="file-card" href="B2B/Prakrit-AI-Comparison.html">
+          <div class="file-card-icon">⚖️</div>
+          <div class="file-info"><div class="file-name">AI Comparison</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+        <a class="file-card" href="B2B/PrakritCareOS-VisionDeck.html">
+          <div class="file-card-icon">🔭</div>
+          <div class="file-info"><div class="file-name">CareOS Vision Deck</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+        </a>
+        <a class="file-card" href="B2B/Pilot-Onboarding-Guide.md">
+          <div class="file-card-icon">📋</div>
+          <div class="file-info"><div class="file-name">Pilot Onboarding Guide</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+        </a>
+        <a class="file-card" href="B2B/Ask-Prakrit-WhatsApp.pdf">
+          <div class="file-card-icon">📱</div>
+          <div class="file-info"><div class="file-name">Ask Prakrit WhatsApp</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+        <a class="file-card" href="B2B/Nana-Nani-Platform-Usage.pdf">
+          <div class="file-card-icon">👴</div>
+          <div class="file-info"><div class="file-name">Nana Nani Platform Usage</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CITY LAUNCH -->
+  <div class="section" id="city-launch" data-keywords="city launch aashish kit mumbai society onboarding flyer">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fdf4ff">🚀</div>
+      <span class="section-title">City Launch</span>
+      <span class="section-count">12 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="sub-label">Mumbai Launch</div>
+        <div class="file-grid">
+          <a class="file-card" href="city-launch/Mumbai-Launch-Plan.html">
+            <div class="file-card-icon">🏙️</div>
+            <div class="file-info"><div class="file-name">Mumbai Launch Plan</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Aashish Kit — Society Onboarding</div>
+        <div class="file-grid">
+          <a class="file-card" href="city-launch/Aashish-Kit/README.md">
+            <div class="file-card-icon">📋</div>
+            <div class="file-info"><div class="file-name">Kit README</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="city-launch/Aashish-Kit/1-Society-Onboarding/Society-Onboarding-Playbook.html">
+            <div class="file-card-icon">📗</div>
+            <div class="file-info"><div class="file-name">Society Onboarding Playbook</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Handouts</div>
+        <div class="file-grid">
+          <a class="file-card" href="city-launch/Aashish-Kit/2-Handouts/Flyer-A4-General.html">
+            <div class="file-card-icon">📄</div>
+            <div class="file-info"><div class="file-name">Flyer A4 (General)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="city-launch/Aashish-Kit/2-Handouts/Prakrit_HousingSociety_OnePager.html">
+            <div class="file-card-icon">📄</div>
+            <div class="file-info"><div class="file-name">Housing Society One-Pager</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Product &amp; Trust</div>
+        <div class="file-grid">
+          <a class="file-card" href="city-launch/Aashish-Kit/4-Product-and-Trust/Prakrit-AI-Information-Manual.md">
+            <div class="file-card-icon">📚</div>
+            <div class="file-info"><div class="file-name">AI Information Manual</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="city-launch/Aashish-Kit/4-Product-and-Trust/Prakrit-AI-WriteUp.md">
+            <div class="file-card-icon">✍️</div>
+            <div class="file-info"><div class="file-name">AI Write-Up</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="city-launch/Aashish-Kit/4-Product-and-Trust/Privacy-Policy.md">
+            <div class="file-card-icon">🔒</div>
+            <div class="file-info"><div class="file-name">Privacy Policy</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="city-launch/Aashish-Kit/4-Product-and-Trust/Terms-and-Conditions.md">
+            <div class="file-card-icon">📜</div>
+            <div class="file-info"><div class="file-name">Terms and Conditions</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Institution Materials (Kit/5)</div>
+        <div class="file-grid">
+          <a class="file-card" href="city-launch/Aashish-Kit/5-Institutions/Retirement-Home-Marketing-Plan.md">
+            <div class="file-card-icon">📈</div>
+            <div class="file-info"><div class="file-name">Retirement Home Marketing Plan</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="city-launch/Aashish-Kit/5-Institutions/Retirement-Home-Messaging-Toolkit.md">
+            <div class="file-card-icon">💬</div>
+            <div class="file-info"><div class="file-name">Retirement Home Messaging Toolkit</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLYERS -->
+  <div class="section" id="flyers" data-keywords="flyer doctor society outreach onboarding playbook">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f0fdf4">📄</div>
+      <span class="section-title">Flyers &amp; Outreach</span>
+      <span class="section-count">4 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="file-grid">
+        <a class="file-card" href="flyers/Flyer-A4-General.html">
+          <div class="file-card-icon">📄</div>
+          <div class="file-info"><div class="file-name">Flyer A4 (General)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+        </a>
+        <a class="file-card" href="flyers/Flyer-A4-Doctor.html">
+          <div class="file-card-icon">👨‍⚕️</div>
+          <div class="file-info"><div class="file-name">Flyer A4 (Doctor)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+        </a>
+        <a class="file-card" href="flyers/Society-Onboarding-Playbook.html">
+          <div class="file-card-icon">📗</div>
+          <div class="file-info"><div class="file-name">Society Onboarding Playbook</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+        </a>
+        <a class="file-card" href="flyers/Doctor-Onboarding-Playbook.html">
+          <div class="file-card-icon">📗</div>
+          <div class="file-info"><div class="file-name">Doctor Onboarding Playbook</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA -->
+  <div class="section" id="social" data-keywords="social media posts instagram linkedin feature milestone monthly">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fdf2f8">📱</div>
+      <span class="section-title">Social Media</span>
+      <span class="section-count">6 months + features</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="sub-label">Plans &amp; Overview</div>
+        <div class="file-grid">
+          <a class="file-card" href="social-media/index.html">
+            <div class="file-card-icon">🗂️</div>
+            <div class="file-info"><div class="file-name">Social Media Index</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/Prakrit-AI-Social-Media-Plan.md">
+            <div class="file-card-icon">📅</div>
+            <div class="file-info"><div class="file-name">6-Month Social Media Plan</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/October-Usage-Summary-SAMPLE.html">
+            <div class="file-card-icon">📊</div>
+            <div class="file-info"><div class="file-name">October Usage Summary (Sample)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Monthly Posts</div>
+        <div class="file-grid">
+          <a class="file-card" href="social-media/month-1-june/graphics/index.html">
+            <div class="file-card-icon">📷</div>
+            <div class="file-info"><div class="file-name">June (Month 1) — Graphics</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/month-2-july/graphics/index.html">
+            <div class="file-card-icon">📷</div>
+            <div class="file-info"><div class="file-name">July (Month 2) — Graphics</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/month-3-august/graphics/index.html">
+            <div class="file-card-icon">📷</div>
+            <div class="file-info"><div class="file-name">August (Month 3) — Graphics</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/month-4-september/graphics/index.html">
+            <div class="file-card-icon">📷</div>
+            <div class="file-info"><div class="file-name">September (Month 4) — Graphics</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/month-5-october/graphics/index.html">
+            <div class="file-card-icon">📷</div>
+            <div class="file-info"><div class="file-name">October (Month 5) — Graphics</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/month-6-november/graphics/index.html">
+            <div class="file-card-icon">📷</div>
+            <div class="file-info"><div class="file-name">November (Month 6) — Graphics</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Feature Posts &amp; Milestones</div>
+        <div class="file-grid">
+          <a class="file-card" href="social-media/feature-posts/feature-posts-content.html">
+            <div class="file-card-icon">✨</div>
+            <div class="file-info"><div class="file-name">Feature Posts (All)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/milestones/index.html">
+            <div class="file-card-icon">🏆</div>
+            <div class="file-info"><div class="file-name">Milestones Index</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/milestones/Milestone-50k.html">
+            <div class="file-card-icon">🎉</div>
+            <div class="file-info"><div class="file-name">50k Milestone Post</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/milestones/Milestone-55k.html">
+            <div class="file-card-icon">🎉</div>
+            <div class="file-info"><div class="file-name">55k Milestone Post</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="social-media/Prakrit_HousingSociety_OnePager.html">
+            <div class="file-card-icon">📄</div>
+            <div class="file-info"><div class="file-name">Housing Society One-Pager</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DOCS -->
+  <div class="section" id="product" data-keywords="product overview writeup mockup doctor specialist landing privacy terms">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f0f9ff">💡</div>
+      <span class="section-title">Product Docs</span>
+      <span class="section-count">11 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="sub-label">Core Product</div>
+        <div class="file-grid">
+          <a class="file-card" href="product/Prakrit-AI-Product-Overview.md">
+            <div class="file-card-icon">📱</div>
+            <div class="file-info"><div class="file-name">Product Overview</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="product/Prakrit-AI-Information-Manual.md">
+            <div class="file-card-icon">📚</div>
+            <div class="file-info"><div class="file-name">AI Information Manual</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="product/Prakrit-AI-WriteUp.md">
+            <div class="file-card-icon">✍️</div>
+            <div class="file-info"><div class="file-name">AI Write-Up</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="ai-cost-per-user.md">
+            <div class="file-card-icon">💰</div>
+            <div class="file-info"><div class="file-name">AI Cost Per User</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="STYLE_GUIDE.md">
+            <div class="file-card-icon">🎨</div>
+            <div class="file-info"><div class="file-name">Style Guide</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Specialist Presentations</div>
+        <div class="file-grid">
+          <a class="file-card" href="product/Prakrit-AI-for-Doctors-Presentation.html">
+            <div class="file-card-icon">👨‍⚕️</div>
+            <div class="file-info"><div class="file-name">For Doctors</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="product/Prakrit-AI-for-Oncologists-Presentation.html">
+            <div class="file-card-icon">🧬</div>
+            <div class="file-info"><div class="file-name">For Oncologists</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="product/Prakrit-AI-for-Obesity-Specialists-Presentation.html">
+            <div class="file-card-icon">⚕️</div>
+            <div class="file-info"><div class="file-name">For Obesity Specialists</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="product/Prakrit-AI-for-Specialists-General-Presentation.html">
+            <div class="file-card-icon">🏥</div>
+            <div class="file-info"><div class="file-name">For Specialists (General)</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="product/doctor-landing-page.html">
+            <div class="file-card-icon">🌐</div>
+            <div class="file-info"><div class="file-name">Doctor Landing Page</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Mockups &amp; Specs</div>
+        <div class="file-grid">
+          <a class="file-card" href="product/Prakrit_AI_Mockups_Mobile.html">
+            <div class="file-card-icon">📱</div>
+            <div class="file-info"><div class="file-name">Mobile Mockups</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="product/Prakrit_AI_Clinical_Mobile.html">
+            <div class="file-card-icon">🏥</div>
+            <div class="file-info"><div class="file-name">Clinical Mobile</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+          </a>
+          <a class="file-card" href="product/Hospital-Edition-Phase1-2-Spec.md">
+            <div class="file-card-icon">📐</div>
+            <div class="file-info"><div class="file-name">Hospital Edition Spec</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="subsection">
+        <div class="sub-label">Legal</div>
+        <div class="file-grid">
+          <a class="file-card" href="product/Privacy-Policy.md">
+            <div class="file-card-icon">🔒</div>
+            <div class="file-info"><div class="file-name">Privacy Policy</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+          <a class="file-card" href="product/Terms-and-Conditions.md">
+            <div class="file-card-icon">📜</div>
+            <div class="file-info"><div class="file-name">Terms and Conditions</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTNERSHIPS -->
+  <div class="section" id="partnerships" data-keywords="apollo247 partnership integration plan">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fafaf0">🤝</div>
+      <span class="section-title">Partnerships</span>
+      <span class="section-count">3 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="file-grid">
+        <a class="file-card" href="partnerships/apollo247/Apollo247-Integration-Plan.md">
+          <div class="file-card-icon">📋</div>
+          <div class="file-info"><div class="file-name">Apollo 247 — Integration Plan</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+        </a>
+        <a class="file-card" href="partnerships/apollo247/Apollo247-Feature-Integration-Summary.md">
+          <div class="file-card-icon">📊</div>
+          <div class="file-info"><div class="file-name">Apollo 247 — Feature Integration Summary</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+        </a>
+        <a class="file-card" href="partnerships/apollo247/Apollo247 Presentation 04212026.pdf">
+          <div class="file-card-icon">📊</div>
+          <div class="file-info"><div class="file-name">Apollo 247 Presentation (Apr 2026)</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATENTS -->
+  <div class="section" id="patents" data-keywords="patent filing receipt form RFE acknowledgement">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef9ec">📜</div>
+      <span class="section-title">Patents</span>
+      <span class="section-count">2 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="file-grid">
+        <a class="file-card" href="patents/202641008047Patent-Filing-Receipt.pdf">
+          <div class="file-card-icon">📜</div>
+          <div class="file-info"><div class="file-name">Patent Filing Receipt (202641008047)</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+        <a class="file-card" href="patents/202641008047-Form18-RFE-Acknowledgement.html">
+          <div class="file-card-icon">📋</div>
+          <div class="file-info"><div class="file-name">Form 18 RFE Acknowledgement</div><div class="file-tags"><span class="tag tag-html">HTML</span><span class="tag tag-pdf">PDF</span></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECHSTARS -->
+  <div class="section" id="techstars" data-keywords="techstars pitch deck application startup accelerator">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fffbeb">⭐</div>
+      <span class="section-title">Techstars</span>
+      <span class="section-count">2 docs</span>
+      <span class="toggle-btn">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="file-grid">
+        <a class="file-card" href="techstars/Prakrit-AI-Pitch-Deck.html">
+          <div class="file-card-icon">📊</div>
+          <div class="file-info"><div class="file-name">Pitch Deck</div><div class="file-tags"><span class="tag tag-html">HTML</span></div></div>
+        </a>
+        <a class="file-card" href="techstars/Techstars-Application-Draft.md">
+          <div class="file-card-icon">📝</div>
+          <div class="file-info"><div class="file-name">Application Draft</div><div class="file-tags"><span class="tag tag-md">MD</span></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script>
+/* ── Sidebar navigation ── */
+function goTo(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ── Section toggle ── */
+function toggleSection(header){
+  const body = header.nextElementSibling;
+  const btn = header.querySelector('.toggle-btn');
+  const collapsed = body.classList.toggle('collapsed');
+  btn.style.transform = collapsed ? 'rotate(-90deg)' : '';
+}
+
+/* ── Search ── */
+function searchDocs(q){
+  q = q.toLowerCase().trim();
+  document.querySelectorAll('.section').forEach(section => {
+    if(!q){
+      section.classList.remove('hidden');
+      section.querySelectorAll('.file-card, .file-row').forEach(c => c.classList.remove('hidden'));
+      return;
+    }
+    const kw = (section.dataset.keywords||'').toLowerCase();
+    let anyMatch = false;
+    section.querySelectorAll('.file-card, .file-row').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const href = (card.getAttribute('href')||'').toLowerCase();
+      const match = text.includes(q) || href.includes(q);
+      card.classList.toggle('hidden', !match);
+      if(match) anyMatch = true;
+    });
+    const titleMatch = kw.includes(q) || section.querySelector('.section-title').textContent.toLowerCase().includes(q);
+    if(titleMatch){
+      section.classList.remove('hidden');
+      section.querySelectorAll('.file-card, .file-row').forEach(c => c.classList.remove('hidden'));
+    } else {
+      section.classList.toggle('hidden', !anyMatch);
+    }
+  });
+}
+
+function filterNav(q){
+  q = q.toLowerCase().trim();
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.toggle('hidden', q && !item.textContent.toLowerCase().includes(q));
+  });
+}
+
+/* ── Markdown viewer modal ── */
+const modalHTML = `
+<div id="md-modal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);backdrop-filter:blur(3px)">
+  <div style="position:absolute;inset:40px 60px;background:var(--surface);border-radius:16px;border:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <div style="display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border);gap:12px;flex-shrink:0">
+      <span id="md-modal-title" style="font-weight:600;font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+      <button onclick="closeMdModal()" style="background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:5px 12px;cursor:pointer;color:var(--fg);font-size:12px">✕ Close</button>
+    </div>
+    <div id="md-modal-body" style="flex:1;overflow:auto;padding:28px 36px;font-size:14px;line-height:1.7">
+      <div id="md-modal-content"></div>
+    </div>
+  </div>
+</div>`;
+document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+// Markdown prose styles injected once
+const mdStyle = document.createElement('style');
+mdStyle.textContent = `
+#md-modal-content h1,#md-modal-content h2,#md-modal-content h3{font-weight:700;margin:1.4em 0 .5em;line-height:1.3}
+#md-modal-content h1{font-size:1.6em}#md-modal-content h2{font-size:1.3em}#md-modal-content h3{font-size:1.1em}
+#md-modal-content p{margin:.6em 0}
+#md-modal-content ul,#md-modal-content ol{padding-left:1.6em;margin:.6em 0}
+#md-modal-content li{margin:.25em 0}
+#md-modal-content code{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:.88em;font-family:monospace}
+#md-modal-content pre{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;overflow-x:auto;margin:.8em 0}
+#md-modal-content pre code{background:none;border:none;padding:0}
+#md-modal-content blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.4em 1em;color:var(--fg-soft)}
+#md-modal-content table{border-collapse:collapse;width:100%;margin:.8em 0}
+#md-modal-content th,#md-modal-content td{border:1px solid var(--border);padding:7px 12px;text-align:left}
+#md-modal-content th{background:var(--surface2);font-weight:600}
+#md-modal-content a{color:var(--accent);text-decoration:underline}
+#md-modal-content hr{border:none;border-top:1px solid var(--border);margin:1.2em 0}
+`;
+document.head.appendChild(mdStyle);
+
+function openMdModal(url, name){
+  document.getElementById('md-modal-title').textContent = name;
+  document.getElementById('md-modal-content').innerHTML = '<p style="color:var(--fg-muted)">Loading…</p>';
+  document.getElementById('md-modal').style.display = 'block';
+  fetch(url)
+    .then(r => { if(!r.ok) throw new Error('fetch failed'); return r.text(); })
+    .then(text => {
+      document.getElementById('md-modal-content').innerHTML = marked.parse(text);
+    })
+    .catch(() => {
+      document.getElementById('md-modal-content').innerHTML =
+        `<p style="color:var(--fg-muted);margin-bottom:12px">Cannot load file from <code>file://</code> origin directly. Serve via local server or open the file separately.</p>
+         <a href="${url}" target="_blank" style="color:var(--accent);text-decoration:underline">Open raw file in new tab →</a>`;
+    });
+}
+
+function closeMdModal(){
+  document.getElementById('md-modal').style.display = 'none';
+}
+
+document.getElementById('md-modal').addEventListener('click', function(e){
+  if(e.target === this) closeMdModal();
+});
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMdModal(); });
+
+/* Intercept all .md links */
+document.querySelectorAll('a[href$=".md"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const name = link.querySelector('.file-name')?.textContent || link.href.split('/').pop();
+    openMdModal(link.getAttribute('href'), name);
+  });
+});
+</script>
+</body>
+</html>
