@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Prakrit plaque - Sample Pharmacy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#0d3b2e;--forest-900:#061f18;--green:#145040;--mint:#3da07f;--mint-100:#d6f0e7;--mint-50:#edf8f3;--terra:#c85b2a;--sand:#f6f4f0;--ink:#1a1714;--muted:#5f594f;--line:#e3ded4}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#d9d5cc}
+body{font-family:"DM Sans","Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.ico{width:1em;height:1em;vertical-align:-.125em;flex:none}
+.wm{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:1.6mm}
+.wm .dot{color:var(--mint)}
+.qr{background:#fff;border-radius:2mm;display:block}
+.qr img{display:block;width:100%;height:100%}
+
+@page{size:108mm 158mm;margin:0}
+@media screen{body{padding:10px} .plaque{margin:0 auto;box-shadow:0 4px 16px rgba(0,0,0,.2)}}
+.plaque{width:108mm;height:158mm;position:relative;overflow:hidden;background:#fff}
+.top{background:radial-gradient(90% 120% at 95% 0%,rgba(61,160,127,.38),rgba(61,160,127,0) 60%),linear-gradient(135deg,var(--forest),var(--forest-900));color:#fff;padding:6mm 8mm 10mm}
+.top .row{display:flex;justify-content:space-between;align-items:center}
+.top .wm{font-size:5mm}
+.top .for{font-size:2.5mm;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mint-100);border:.25mm solid rgba(214,240,231,.45);border-radius:99mm;padding:1mm 3mm}
+.top h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:8.4mm;line-height:1.12;margin-top:6mm}
+.top h1 em{font-style:normal;color:#f0a37c}
+.top p{font-size:3.4mm;line-height:1.4;color:var(--mint-100);margin-top:2.6mm}
+.qrbox{margin:-6mm 8mm 0;position:relative;background:#fff;border:.3mm solid var(--line);border-radius:3mm;box-shadow:0 1.2mm 4mm rgba(13,59,46,.14);padding:4mm;display:flex;gap:4mm;align-items:center}
+.qrbox .qr{width:31mm;height:31mm;flex:none;border-radius:0}
+.qrbox b{display:block;font-size:4.4mm;color:var(--forest);line-height:1.15}
+.qrbox p{font-size:3mm;line-height:1.4;color:var(--muted);margin-top:1.6mm}
+.qrbox .code{margin-top:2mm;display:inline-block;background:var(--mint-50);border:.25mm solid var(--mint-100);color:var(--forest);font-weight:800;font-size:3.4mm;border-radius:1.6mm;padding:1mm 2.4mm}
+.pts{margin:4mm 8mm 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
+.pt{background:var(--sand);border-radius:2.4mm;padding:2.8mm 2.6mm}
+.pt i{display:grid;place-items:center;width:6.2mm;height:6.2mm;border-radius:50%;background:var(--green);color:#fff;font-size:3.2mm;margin-bottom:1.6mm}
+.pt b{display:block;font-size:3mm;color:var(--forest);line-height:1.2}
+.pt p{font-size:2.4mm;line-height:1.35;color:var(--muted);margin-top:.6mm}
+.promise{margin:3.5mm 8mm 0;font-size:2.5mm;line-height:1.4;color:var(--muted);text-align:center}
+.promise b{color:var(--terra)}
+.bottom{position:absolute;left:0;right:0;bottom:0;background:var(--forest);color:#fff;padding:3.6mm 8mm 6mm;display:flex;justify-content:space-between;align-items:center}
+.bottom .who{font-size:3.6mm;font-weight:700;line-height:1.2}
+.bottom .ph{font-size:2.6mm;color:var(--mint-100)}
+.bottom .web{font-size:3.2mm;color:var(--mint-100);font-weight:600}
+</style></head><body>
+<div class="plaque">
+  <div class="top">
+    <div class="row"><div class="wm"><svg viewBox="0 0 512 512" fill="currentColor" class="ico"><path d="M320.2 243.8l-49.7 99.4c-6 12.1-23.4 11.7-28.9-.6l-56.9-126.3-30 71.7H60.6l182.5 186.5c7.1 7.3 18.6 7.3 25.7 0L451.4 288H342.3l-22.1-44.2zM473.7 73.9l-2.4-2.5c-51.5-52.6-135.8-52.6-187.4 0L256 100l-27.9-28.5c-51.5-52.7-135.9-52.7-187.4 0l-2.4 2.4C-10.4 123.7-12.5 203 31 256h102.4l35.9-86.2c5.4-12.9 23.6-13.2 29.4-.4l58.2 129.3 49-97.9c5.9-11.8 22.7-11.8 28.6 0l27.6 55.2H481c43.5-53 41.4-132.3-7.3-182.1z"/></svg><span>prakrit<span class="dot">.</span>ai</span></div><div class="for">Customer health companion</div></div>
+    <h1>Know your medicines. <em>Never miss a refill.</em></h1>
+    <p>Prakrit explains each medicine on your prescription in plain language and sends refill reminders on WhatsApp.</p>
+  </div>
+  <div class="qrbox"><div class="qr"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27324%27%20height%3D%27324%27%20class%3D%27segno%27%3E%3Cg%20transform%3D%27scale%2812%29%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M0%200h27v27h-27z%27%2F%3E%3Cpath%20class%3D%27qrline%27%20stroke%3D%27%230d3b2e%27%20d%3D%27M1%201.5h7m7%200h1m3%200h7m-25%201h1m5%200h1m5%200h1m3%200h1m1%200h1m5%200h1m-25%201h1m1%200h3m1%200h1m2%200h3m1%200h1m1%200h2m1%200h1m1%200h3m1%200h1m-25%201h1m1%200h3m1%200h1m1%200h5m5%200h1m1%200h3m1%200h1m-25%201h1m1%200h3m1%200h1m3%200h1m1%200h3m3%200h1m1%200h3m1%200h1m-25%201h1m5%200h1m1%200h1m2%200h2m5%200h1m5%200h1m-25%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-17%201h3m4%200h2m-16%201h2m3%200h1m6%200h2m1%200h1m1%200h2m1%200h1m-22%201h1m2%200h1m3%200h1m1%200h3m1%200h1m1%200h1m1%200h3m1%200h1m1%200h2m-23%201h2m1%200h2m5%200h1m2%200h8m1%200h1m-24%201h1m2%200h2m3%200h1m1%200h1m1%200h1m2%200h1m1%200h1m2%200h1m-21%201h1m2%200h4m1%200h1m3%200h1m1%200h1m2%200h1m5%200h1m-24%201h1m2%200h2m1%200h3m1%200h3m1%200h2m1%200h2m3%200h2m-25%201h5m1%200h1m1%200h3m1%200h2m1%200h1m1%200h2m2%200h2m1%200h1m-22%201h2m4%200h1m1%200h1m1%200h2m2%200h1m1%200h3m-22%201h2m2%200h5m1%200h1m1%200h3m1%200h5m2%200h1m-16%201h1m1%200h2m1%200h1m2%200h1m3%200h1m3%200h1m-25%201h7m6%200h1m2%200h1m1%200h1m1%200h1m3%200h1m-25%201h1m5%200h1m2%200h2m1%200h2m1%200h2m3%200h1m3%200h1m-25%201h1m1%200h3m1%200h1m3%200h11m2%200h2m-25%201h1m1%200h3m1%200h1m5%200h2m2%200h2m2%200h1m1%200h2m-24%201h1m1%200h3m1%200h1m1%200h3m2%200h5m1%200h3m1%200h2m-25%201h1m5%200h1m1%200h3m1%200h5m1%200h3m-21%201h7m2%200h1m1%200h1m1%200h2m1%200h1m4%200h1m2%200h1%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="QR"></div>
+    <div><b>Scan to join Sample Pharmacy</b><p>Or open this link on your phone:</p><span class="code">prakrit.ai</span></div></div>
+  <div class="pts">
+    <div class="pt"><i>&#128138;</i><b>Medicines explained</b><p>What each one is for, in plain words.</p></div>
+    <div class="pt"><i>&#128276;</i><b>Refill reminders</b><p>On WhatsApp, before you run out.</p></div>
+    <div class="pt"><i>&#128172;</i><b>Your language</b><p>16 languages supported.</p></div>
+  </div>
+  <div class="promise"><b>Your choice, always.</b> Nothing is shared without your approval. Leave any time. No promotions. Explanations support your pharmacist or doctor, not replace them.</div>
+  <div class="bottom"><div><div class="who">Sample Pharmacy</div><div class="ph">+91 98765 43210</div></div><div class="web">prakrit.ai</div></div>
+</div>
+</body></html>

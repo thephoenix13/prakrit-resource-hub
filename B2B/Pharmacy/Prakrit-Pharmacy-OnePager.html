@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prakrit for Pharmacies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:#0d3b2e; --forest-900:#061f18; --green:#145040; --mint:#3da07f; --mint-100:#d6f0e7; --mint-50:#edf8f3;
+    --terra:#c85b2a; --terra-50:#fdf4ef; --sand:#f6f4f0; --ink:#1a1714; --muted:#5f594f; --line:#e3ded4; --white:#fff;
+  }
+  @page { size:A4; margin:0; }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html,body { background:#d9d5cc; }
+  body { font-family:"DM Sans","Segoe UI",Calibri,Arial,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .page { width:210mm; height:297mm; margin:0 auto; background:var(--white); position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  @media screen { body { padding:18px 0; } .page { box-shadow:0 6px 30px rgba(0,0,0,.18); } }
+  .ico { width:1em; height:1em; vertical-align:-0.125em; flex:none; }
+
+  .hero { flex:none; background:radial-gradient(90% 120% at 92% 0%, rgba(61,160,127,.38) 0%, rgba(61,160,127,0) 58%), linear-gradient(135deg,var(--forest) 0%,var(--forest-900) 100%); color:#fff; padding:8mm 11mm 12mm; position:relative; overflow:hidden; }
+  .hero svg.ecg { position:absolute; left:0; right:0; top:0; width:100%; height:34mm; opacity:.5; }
+  .brand { position:relative; display:flex; justify-content:space-between; align-items:center; }
+  .wordmark { font-weight:800; font-size:20px; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; }
+  .wordmark .dot { color:var(--mint); }
+  .for { font-size:9.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--mint-100); border:1px solid rgba(214,240,231,.4); border-radius:999px; padding:5px 12px; }
+  h1 { position:relative; font-family:"Source Serif 4",Georgia,"Times New Roman",serif; font-weight:600; font-size:27px; line-height:1.14; letter-spacing:-.01em; margin-top:11mm; max-width:172mm; }
+  h1 em { font-style:normal; color:#f0a37c; }
+  .sub { position:relative; margin-top:10px; font-size:12.5px; line-height:1.5; color:var(--mint-100); max-width:158mm; }
+  .status { position:relative; display:inline-flex; align-items:center; gap:7px; margin-top:10px; font-size:10.5px; font-weight:700; color:#fff; background:rgba(255,255,255,.14); border:1px solid rgba(214,240,231,.35); border-radius:999px; padding:4px 11px; }
+  .status i { width:7px; height:7px; border-radius:50%; background:#7ee0a9; display:inline-block; }
+
+  .trust { flex:none; margin:-6mm 11mm 0; position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .tile { background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px 12px; display:flex; align-items:center; gap:10px; box-shadow:0 4px 14px rgba(13,59,46,.10); }
+  .tile .ti { width:28px; height:28px; border-radius:9px; background:var(--mint-50); color:var(--green); display:grid; place-items:center; font-size:14px; flex:none; }
+  .tile b { display:block; font-size:16px; line-height:1.05; font-weight:800; color:var(--forest); letter-spacing:-.02em; }
+  .tile span { display:block; font-size:9.3px; line-height:1.25; color:var(--muted); margin-top:2px; }
+  .tile.key { background:var(--forest); border-color:var(--forest); }
+  .tile.key .ti { background:rgba(255,255,255,.14); color:#fff; }
+  .tile.key b { color:#fff; } .tile.key span { color:var(--mint-100); }
+
+  .body { padding:5mm 11mm 3mm; display:flex; flex-direction:column; justify-content:space-between; gap:2.5mm; flex:1; }
+  h2 { font-size:10px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; color:var(--terra); margin-bottom:5px; }
+  .gap3 { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+  .gap3 div { background:var(--sand); border-radius:10px; padding:7px 11px; }
+  .gap3 b { display:block; font-size:11.5px; color:var(--forest); margin-bottom:2px; }
+  .gap3 p { font-size:10.3px; line-height:1.4; color:var(--muted); }
+
+  .portals { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .portal { border:1px solid var(--line); border-radius:12px; padding:9px 10px; }
+  .portal .pi { width:28px; height:28px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:13px; margin-bottom:6px; }
+  .portal b { display:block; font-size:11.5px; color:var(--forest); margin-bottom:2px; }
+  .portal p { font-size:9.8px; line-height:1.4; color:var(--muted); }
+
+  .feat { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .f { background:var(--mint-50); border:1px solid var(--mint-100); border-radius:12px; padding:9px 11px; }
+  .f .fi { width:26px; height:26px; border-radius:8px; background:var(--forest); color:#fff; display:grid; place-items:center; font-size:12.5px; margin-bottom:5px; }
+  .f b { display:block; font-size:11.3px; line-height:1.2; color:var(--forest); margin-bottom:2px; }
+  .f p { font-size:9.9px; line-height:1.4; color:var(--muted); }
+
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .step { position:relative; background:var(--terra-50); border-radius:12px; padding:8px 10px 8px 42px; }
+  .step .si { position:absolute; left:9px; top:9px; width:25px; height:25px; border-radius:50%; background:var(--terra); color:#fff; display:grid; place-items:center; font-size:12px; }
+  .step b { display:block; font-size:11px; color:var(--forest); }
+  .step p { font-size:9.6px; line-height:1.35; color:var(--muted); margin-top:1px; }
+  .step:not(:last-child)::after { content:""; position:absolute; right:-12px; top:50%; width:8px; height:8px; border-top:2px solid var(--terra); border-right:2px solid var(--terra); transform:translateY(-50%) rotate(45deg); }
+
+  .foot { flex:none; background:var(--forest); color:#fff; padding:4.5mm 11mm; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .foot .who { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--mint-100); font-weight:700; }
+  .foot .nm { font-size:15px; font-weight:700; margin-top:2px; }
+  .foot .ph { font-size:15px; font-weight:700; display:flex; align-items:center; justify-content:flex-end; gap:7px; }
+  .foot .ph .ico { color:var(--mint); }
+  .foot .web { font-size:12px; color:var(--mint-100); text-align:right; }
+  .disc { font-size:8.5px; color:var(--mint-100); opacity:.85; margin-top:3px; }
+  .trust { grid-template-columns:repeat(6,1fr); }
+  .trust .tile { grid-column:span 2; }
+  .trust .tile:nth-child(n+4) { grid-column:span 3; }
+  .cta { background:var(--forest); border-radius:12px; padding:9px 13px; color:#fff; }
+  .cta b { display:block; font-size:12.5px; margin-bottom:3px; color:#fff; }
+  .cta p { font-size:10.2px; line-height:1.4; color:var(--mint-100); }
+  .cta .num { display:block; margin-top:5px; font-size:17px; font-weight:800; color:#f0a37c; letter-spacing:-.01em; }
+  .two { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+  .two div { border:1px solid var(--line); border-radius:12px; padding:8px 12px; }
+  .two b { display:block; font-size:11.5px; color:var(--forest); margin-bottom:2px; }
+  .two p { font-size:10px; line-height:1.4; color:var(--muted); }
+  .consent { background:var(--forest); color:#fff; border-radius:12px; padding:8px 14px; font-size:10.5px; line-height:1.45; display:flex; gap:10px; align-items:center; }
+  .consent .ci { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.14); display:grid; place-items:center; font-size:14px; flex:none; }
+  .consent b { color:#f0a37c; }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="hero">
+    <svg class="ecg" viewBox="0 0 800 130" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 62 L110 62 L122 55 L134 68 L148 22 L166 100 L180 62 L206 56 L226 62 L420 62 L432 55 L444 68 L458 22 L476 100 L490 62 L516 56 L536 62 L680 62 L692 55 L704 68 L718 22 L736 100 L750 62 L800 62" fill="none" stroke="#3da07f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <div class="brand">
+      <div class="wordmark"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M320.2 243.8l-49.7 99.4c-6 12.1-23.4 11.7-28.9-.6l-56.9-126.3-30 71.7H60.6l182.5 186.5c7.1 7.3 18.6 7.3 25.7 0L451.4 288H342.3l-22.1-44.2zM473.7 73.9l-2.4-2.5c-51.5-52.6-135.8-52.6-187.4 0L256 100l-27.9-28.5c-51.5-52.7-135.9-52.7-187.4 0l-2.4 2.4C-10.4 123.7-12.5 203 31 256h102.4l35.9-86.2c5.4-12.9 23.6-13.2 29.4-.4l58.2 129.3 49-97.9c5.9-11.8 22.7-11.8 28.6 0l27.6 55.2H481c43.5-53 41.4-132.3-7.3-182.1z"></path></svg><span>prakrit<span class="dot">.</span>ai</span></div>
+      <div class="for">For Pharmacies</div>
+    </div>
+    <h1>Know every regular's prescriptions. Keep them on their medicines, and <em>coming back</em></h1>
+    <p class="sub">Prakrit explains each customer's medicines in plain language, keeps a running prescription history, and reminds them on WhatsApp when a refill is due. Built for private and generic pharmacies, including Jan Aushadhi Kendras. Customers consent first, and it costs you nothing.</p>
+    <div class="status"><i></i>Free to start</div>
+  </section>
+
+  <section class="trust" aria-label="Credentials">
+    <div class="tile key"><div class="ti"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M96 224c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm448 0c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm32 32h-64c-17.6 0-33.5 7.1-45.1 18.6 40.3 22.1 68.9 62 75.1 109.4h66c17.7 0 32-14.3 32-32v-32c0-35.3-28.7-64-64-64zm-256 0c61.9 0 112-50.1 112-112S381.9 32 320 32 208 82.1 208 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C179.6 288 128 339.6 128 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zm-223.7-13.4C161.5 263.1 145.6 256 128 256H64c-35.3 0-64 28.7-64 64v32c0 17.7 14.3 32 32 32h65.9c6.3-47.4 34.9-87.3 75.2-109.4z"></path></svg></div><div><b>300K+</b><span>users on the app</span></div></div><div class="tile"><div class="ti"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M152.1 236.2c-3.5-12.1-7.8-33.2-7.8-33.2h-.5s-4.3 21.1-7.8 33.2l-11.1 37.5H163zM616 96H336v320h280c13.3 0 24-10.7 24-24V120c0-13.3-10.7-24-24-24zm-24 120c0 6.6-5.4 12-12 12h-11.4c-6.9 23.6-21.7 47.4-42.7 69.9 8.4 6.4 17.1 12.5 26.1 18 5.5 3.4 7.3 10.5 4.1 16.2l-7.9 13.9c-3.4 5.9-10.9 7.8-16.7 4.3-12.6-7.8-24.5-16.1-35.4-24.9-10.9 8.7-22.7 17.1-35.4 24.9-5.8 3.5-13.3 1.6-16.7-4.3l-7.9-13.9c-3.2-5.6-1.4-12.8 4.2-16.2 9.3-5.7 18-11.7 26.1-18-7.9-8.4-14.9-17-21-25.7-4-5.7-2.2-13.6 3.7-17.1l6.5-3.9 7.3-4.3c5.4-3.2 12.4-1.7 16 3.4 5 7 10.8 14 17.4 20.9 13.5-14.2 23.8-28.9 30-43.2H412c-6.6 0-12-5.4-12-12v-16c0-6.6 5.4-12 12-12h64v-16c0-6.6 5.4-12 12-12h16c6.6 0 12 5.4 12 12v16h64c6.6 0 12 5.4 12 12zM0 120v272c0 13.3 10.7 24 24 24h280V96H24c-13.3 0-24 10.7-24 24zm58.9 216.1L116.4 167c1.7-4.9 6.2-8.1 11.4-8.1h32.5c5.1 0 9.7 3.3 11.4 8.1l57.5 169.1c2.6 7.8-3.1 15.9-11.4 15.9h-22.9a12 12 0 0 1-11.5-8.6l-9.4-31.9h-60.2l-9.1 31.8c-1.5 5.1-6.2 8.7-11.5 8.7H70.3c-8.2 0-14-8.1-11.4-15.9z"></path></svg></div><div><b>16 languages</b><span>supported, as part of Sarvam</span></div></div><div class="tile"><div class="ti"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M528 32H48C21.5 32 0 53.5 0 80v16h576V80c0-26.5-21.5-48-48-48zM0 432c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V128H0v304zm352-232c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zm0 64c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zm0 64c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zM176 192c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zM67.1 396.2C75.5 370.5 99.6 352 128 352h8.2c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h8.2c28.4 0 52.5 18.5 60.9 44.2 3.2 9.9-5.2 19.8-15.6 19.8H82.7c-10.4 0-18.8-10-15.6-19.8z"></path></svg></div><div><b>ABHA &amp; DPDP</b><span>compliant</span></div></div><div class="tile"><div class="ti"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M218.17 424.14c-2.95-5.92-8.09-6.52-10.17-6.52s-7.22.59-10.02 6.19l-7.67 15.34c-6.37 12.78-25.03 11.37-29.48-2.09L144 386.59l-10.61 31.88c-5.89 17.66-22.38 29.53-41 29.53H80c-8.84 0-16-7.16-16-16s7.16-16 16-16h12.39c4.83 0 9.11-3.08 10.64-7.66l18.19-54.64c3.3-9.81 12.44-16.41 22.78-16.41s19.48 6.59 22.77 16.41l13.88 41.64c19.75-16.19 54.06-9.7 66 14.16 1.89 3.78 5.49 5.95 9.36 6.26v-82.12l128-127.09V160H248c-13.2 0-24-10.8-24-24V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24v-40l-128-.11c-16.12-.31-30.58-9.28-37.83-23.75zM384 121.9c0-6.3-2.5-12.4-7-16.9L279.1 7c-4.5-4.5-10.6-7-17-7H256v128h128v-6.1zm-96 225.06V416h68.99l161.68-162.78-67.88-67.88L288 346.96zm280.54-179.63l-31.87-31.87c-9.94-9.94-26.07-9.94-36.01 0l-27.25 27.25 67.88 67.88 27.25-27.25c9.95-9.94 9.95-26.07 0-36.01z"></path></svg></div><div><b>Patent filed</b><span>status awaited</span></div></div><div class="tile"><div class="ti"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M505.12019,19.09375c-1.18945-5.53125-6.65819-11-12.207-12.1875C460.716,0,435.507,0,410.40747,0,307.17523,0,245.26909,55.20312,199.05238,128H94.83772c-16.34763.01562-35.55658,11.875-42.88664,26.48438L2.51562,253.29688A28.4,28.4,0,0,0,0,264a24.00867,24.00867,0,0,0,24.00582,24H127.81618l-22.47457,22.46875c-11.36521,11.36133-12.99607,32.25781,0,45.25L156.24582,406.625c11.15623,11.1875,32.15619,13.15625,45.27726,0l22.47457-22.46875V488a24.00867,24.00867,0,0,0,24.00581,24,28.55934,28.55934,0,0,0,10.707-2.51562l98.72834-49.39063c14.62888-7.29687,26.50776-26.5,26.50776-42.85937V312.79688c72.59753-46.3125,128.03493-108.40626,128.03493-211.09376C512.07526,76.5,512.07526,51.29688,505.12019,19.09375ZM384.04033,168A40,40,0,1,1,424.05,128,40.02322,40.02322,0,0,1,384.04033,168Z"></path></svg></div><div><b>Backed by</b><span>Microsoft for Founders</span></div></div>
+  </section>
+
+  <main class="body">
+    <section>
+      <h2>The gap</h2>
+      <div class="gap3"><div><b>No prescription continuity</b><p>Reading a prescription is easy. Knowing what changed since the last one, or what was bought elsewhere, is not.</p></div><div><b>Refills lapse silently</b><p>A customer forgets or feels better and stops. The pharmacy only finds out when they stop coming.</p></div><div><b>Regulars live in memory</b><p>The owner knows them by face. That knowledge leaves when a staff member does.</p></div></div>
+    </section>
+    <section>
+      <h2>Two ways to connect, one approval</h2>
+      <div class="portals" style="grid-template-columns:repeat(3,1fr)">
+        <div class="portal"><div class="pi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M0 224h192V32H0v192zM64 96h64v64H64V96zm192-64v192h192V32H256zm128 128h-64V96h64v64zM0 480h192V288H0v192zm64-128h64v64H64v-64zm352-64h32v128h-96v-32h-32v96h-64V288h96v32h64v-32zm0 160h32v32h-32v-32zm-64 0h32v32h-32v-32z"></path></svg></div><b>Customer starts</b><p>Scans the pharmacy QR code or messages it on WhatsApp, and picks the pharmacy as theirs.</p></div>
+        <div class="portal"><div class="pi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg></div><b>Pharmacy starts</b><p>Enters the customer’s number at the counter. The customer gets a WhatsApp message to review.</p></div>
+        <div class="portal"><div class="pi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3zM256.1 446.3l-.1-381 175.9 73.3c-3.3 151.4-82.1 261.1-175.8 307.7z"></path></svg></div><b>Customer always approves</b><p>Nothing is shared until the customer says yes. They choose what to share and can withdraw any time.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>What your pharmacy gets</h2>
+      <div class="feat">
+        <div class="f"><div class="fi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 384 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M377 105L279.1 7c-4.5-4.5-10.6-7-17-7H256v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-153 31V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm64 160v48c0 4.4-3.6 8-8 8h-56v56c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8v-56h-56c-4.4 0-8-3.6-8-8v-48c0-4.4 3.6-8 8-8h56v-56c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v56h56c4.4 0 8 3.6 8 8z"></path></svg></div><b>Prescription history</b><p>Each customer’s medicines over time, with changes in drug or dose flagged.</p></div>
+        <div class="f"><div class="fi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M0 464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V192H0v272zm320-196c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12h-40c-6.6 0-12-5.4-12-12v-40zm0 128c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12h-40c-6.6 0-12-5.4-12-12v-40zM192 268c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12h-40c-6.6 0-12-5.4-12-12v-40zm0 128c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12h-40c-6.6 0-12-5.4-12-12v-40zM64 268c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12H76c-6.6 0-12-5.4-12-12v-40zm0 128c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12H76c-6.6 0-12-5.4-12-12v-40zM400 64h-48V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H160V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H48C21.5 64 0 85.5 0 112v48h448v-48c0-26.5-21.5-48-48-48z"></path></svg></div><b>Refill-due list</b><p>Who is due this week, ready to nudge or to keep an order aside.</p></div>
+        <div class="f"><div class="fi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path></svg></div><b>WhatsApp nudges</b><p>Short reminders and check-ins in the customer’s language. No promotions.</p></div>
+        <div class="f"><div class="fi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M332.8 320h38.4c6.4 0 12.8-6.4 12.8-12.8V172.8c0-6.4-6.4-12.8-12.8-12.8h-38.4c-6.4 0-12.8 6.4-12.8 12.8v134.4c0 6.4 6.4 12.8 12.8 12.8zm96 0h38.4c6.4 0 12.8-6.4 12.8-12.8V76.8c0-6.4-6.4-12.8-12.8-12.8h-38.4c-6.4 0-12.8 6.4-12.8 12.8v230.4c0 6.4 6.4 12.8 12.8 12.8zm-288 0h38.4c6.4 0 12.8-6.4 12.8-12.8v-70.4c0-6.4-6.4-12.8-12.8-12.8h-38.4c-6.4 0-12.8 6.4-12.8 12.8v70.4c0 6.4 6.4 12.8 12.8 12.8zm96 0h38.4c6.4 0 12.8-6.4 12.8-12.8V108.8c0-6.4-6.4-12.8-12.8-12.8h-38.4c-6.4 0-12.8 6.4-12.8 12.8v198.4c0 6.4 6.4 12.8 12.8 12.8zM496 384H64V80c0-8.84-7.16-16-16-16H16C7.16 64 0 71.16 0 80v336c0 17.67 14.33 32 32 32h464c8.84 0 16-7.16 16-16v-32c0-8.84-7.16-16-16-16z"></path></svg></div><b>Chronic-care follow-up</b><p>Regulars with BP or sugar can log readings. You see who has gone quiet.</p></div>
+        <div class="f"><div class="fi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M96 224c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm448 0c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm32 32h-64c-17.6 0-33.5 7.1-45.1 18.6 40.3 22.1 68.9 62 75.1 109.4h66c17.7 0 32-14.3 32-32v-32c0-35.3-28.7-64-64-64zm-256 0c61.9 0 112-50.1 112-112S381.9 32 320 32 208 82.1 208 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C179.6 288 128 339.6 128 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zm-223.7-13.4C161.5 263.1 145.6 256 128 256H64c-35.3 0-64 28.7-64 64v32c0 17.7 14.3 32 32 32h65.9c6.3-47.4 34.9-87.3 75.2-109.4z"></path></svg></div><b>Customer profile</b><p>Family links, refill pattern, language and your own notes. Plus a list of regulars who have lapsed.</p></div>
+        <div class="f"><div class="fi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M528 32H48C21.5 32 0 53.5 0 80v16h576V80c0-26.5-21.5-48-48-48zM0 432c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V128H0v304zm352-232c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zm0 64c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zm0 64c0-4.4 3.6-8 8-8h144c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H360c-4.4 0-8-3.6-8-8v-16zM176 192c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zM67.1 396.2C75.5 370.5 99.6 352 128 352h8.2c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h8.2c28.4 0 52.5 18.5 60.9 44.2 3.2 9.9-5.2 19.8-15.6 19.8H82.7c-10.4 0-18.8-10-15.6-19.8z"></path></svg></div><b>Medicines explained</b><p>Customers see what each medicine is for, in their language. Includes "same salt" generic explanations. You confirm every substitute.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Start free</h2>
+      <div class="feat">
+        <div class="f"><div class="fi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M32 448c0 17.7 14.3 32 32 32h160V320H32v128zm256 32h160c17.7 0 32-14.3 32-32V320H288v160zm192-320h-42.1c6.2-12.1 10.1-25.5 10.1-40 0-48.5-39.5-88-88-88-41.6 0-68.5 21.3-103 68.3-34.5-47-61.4-68.3-103-68.3-48.5 0-88 39.5-88 88 0 14.5 3.8 27.9 10.1 40H32c-17.7 0-32 14.3-32 32v80c0 8.8 7.2 16 16 16h480c8.8 0 16-7.2 16-16v-80c0-17.7-14.3-32-32-32zm-326.1 0c-22.1 0-40-17.9-40-40s17.9-40 40-40c19.9 0 34.6 3.3 86.1 80h-86.1zm206.1 0h-86.1c51.4-76.5 65.7-80 86.1-80 22.1 0 40 17.9 40 40s-17.9 40-40 40z"></path></svg></div><b>Free to start</b><p>No charge and no contract. Try it for 60 to 90 days and see the results: customers enrolled, refills on time, lapsed customers who came back.</p></div>
+        <div class="f"><div class="fi"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3zM256.1 446.3l-.1-381 175.9 73.3c-3.3 151.4-82.1 261.1-175.8 307.7z"></path></svg></div><b>You and your customers stay in control</b><p>Consent per customer, easy opt-out, and no sale or sharing of customer data. Pause or stop any time.</p></div>
+        <div class="cta"><b>See it at your counter</b><p>Call or WhatsApp us for a 15-minute walkthrough.</p><span class="num">+91-9860430568</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <div class="who">Contact</div>
+      <div class="nm">Shailesh</div>
+      <div class="disc">Prakrit AI supports professional medical advice. It does not replace it. Customer data is shared only with the customer's consent.</div>
+    </div>
+    <div>
+      <div class="ph"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="currentColor" class="ico" style="color:currentColor" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M497.39 361.8l-112-48a24 24 0 0 0-28 6.9l-49.6 60.6A370.66 370.66 0 0 1 130.6 204.11l60.6-49.6a23.94 23.94 0 0 0 6.9-28l-48-112A24.16 24.16 0 0 0 122.6.61l-104 24A24 24 0 0 0 0 48c0 256.5 207.9 464 464 464a24 24 0 0 0 23.4-18.6l24-104a24.29 24.29 0 0 0-14.01-27.6z"></path></svg><span>+91-9860430568</span></div>
+      <div class="web">prakrit.ai</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
