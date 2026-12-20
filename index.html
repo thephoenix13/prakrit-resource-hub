@@ -59,12 +59,10 @@ a{color:inherit;text-decoration:none}
 @media(max-width:900px){.sidebar{display:none}.layout{margin-left:0;padding:24px 16px 60px}.hdr{padding:0 14px;gap:10px}.brand small,.hdr-right{display:none}}
 
 /* Page head */
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
 .page-title{font-family:'Source Serif 4',Georgia,serif;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-.015em;color:var(--forest)}
 .page-sub{color:var(--fg-soft);font-size:15.5px;margin-top:8px;max-width:620px}
 .page-head{margin-bottom:32px}
-h2.h{font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:600;color:var(--forest);margin:44px 0 6px;letter-spacing:-.01em}
-.h-sub{color:var(--fg-soft);margin-bottom:16px;font-size:14px}
+h2.h{font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:600;color:var(--forest);margin:44px 0 14px;letter-spacing:-.01em}
 
 /* Path cards */
 .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -148,10 +146,10 @@ body.on-overview #view-overview{display:block}
     <a class="brand" href="#overview" title="Overview"><svg viewBox="0 0 512 512" fill="currentColor" class="ico" style="font-size:22px"><path d="M320.2 243.8l-49.7 99.4c-6 12.1-23.4 11.7-28.9-.6l-56.9-126.3-30 71.7H60.6l182.5 186.5c7.1 7.3 18.6 7.3 25.7 0L451.4 288H342.3l-22.1-44.2zM473.7 73.9l-2.4-2.5c-51.5-52.6-135.8-52.6-187.4 0L256 100l-27.9-28.5c-51.5-52.7-135.9-52.7-187.4 0l-2.4 2.4C-10.4 123.7-12.5 203 31 256h102.4l35.9-86.2c5.4-12.9 23.6-13.2 29.4-.4l58.2 129.3 49-97.9c5.9-11.8 22.7-11.8 28.6 0l27.6 55.2H481c43.5-53 41.4-132.3-7.3-182.1z"/></svg><span>prakrit<span class="dot">.</span>ai</span><small>Resource Hub</small></a>
     <div class="search">
       <svg class="ico s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3"/></svg>
-      <input type="text" id="main-search" placeholder="Search all documents…" autocomplete="off" oninput="searchDocs(this.value)">
+      <input type="text" id="main-search" placeholder="Search documents" autocomplete="off" oninput="searchDocs(this.value)">
       <kbd>/</kbd>
     </div>
-    <div class="hdr-right"><div class="deploy-stamp" id="deploy-stamp" title="Time of the latest deployment of this site" hidden>Last deployed: loading…</div></div>
+    <div class="hdr-right"><div class="deploy-stamp" id="deploy-stamp" title="When this site was last deployed" hidden>Last deployed: loading…</div></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="Audience"></nav>
 </div>
@@ -164,22 +162,18 @@ body.on-overview #view-overview{display:block}
 
   <div id="view-overview">
     <div class="page-head">
-      <div class="eyebrow">Overview</div>
       <h1 class="page-title">Prakrit Resource Hub</h1>
-      <p class="page-sub" id="hub-sub">Every sales deck, launch kit, product doc and partner guide in one place.</p>
+      <p class="page-sub" id="hub-sub">Everything we have made to sell, launch and build Prakrit.</p>
     </div>
 
-    <h2 class="h" id="ov-paths" style="margin-top:0">Choose your path</h2>
-    <p class="h-sub">Start from what you're trying to do.</p>
+    <h2 class="h" id="ov-paths" style="margin-top:0">Where to start</h2>
     <div class="paths" id="paths"></div>
 
-    <h2 class="h" id="ov-segments">Browse by segment</h2>
-    <p class="h-sub">Jump straight to a customer segment or document group.</p>
+    <h2 class="h" id="ov-segments">All sections</h2>
     <div class="segs" id="segs"></div>
 
     <div id="recent-wrap" hidden>
-      <h2 class="h" id="ov-recent">Recently updated</h2>
-      <p class="h-sub">The latest changes to this hub.</p>
+      <h2 class="h" id="ov-recent">Recent changes</h2>
       <div class="recent" id="recent"></div>
     </div>
   </div>
@@ -428,15 +422,15 @@ body.on-overview #view-overview{display:block}
         <div class="file-grid">
           <a class="file-card" href="B2B/Pharmacy/pharmacy-collateral/out/SAMPLE01/cards.pdf">
             <div class="file-card-icon">🪪</div>
-            <div class="file-info"><div class="file-name">Customer Card — Front + Back</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
+            <div class="file-info"><div class="file-name">Customer Card (front and back)</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
           </a>
           <a class="file-card" href="B2B/Pharmacy/pharmacy-collateral/out/SAMPLE01/card-front.pdf">
             <div class="file-card-icon">🪪</div>
-            <div class="file-info"><div class="file-name">Customer Card — Front</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
+            <div class="file-info"><div class="file-name">Customer Card (front)</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
           </a>
           <a class="file-card" href="B2B/Pharmacy/pharmacy-collateral/out/SAMPLE01/card-backs.pdf">
             <div class="file-card-icon">🌿</div>
-            <div class="file-info"><div class="file-name">Customer Card — Health-Tip Backs (4)</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
+            <div class="file-info"><div class="file-name">Customer Card (4 health-tip backs)</div><div class="file-tags"><span class="tag tag-pdf">PDF</span></div></div>
           </a>
           <a class="file-card" href="B2B/Pharmacy/pharmacy-collateral/out/SAMPLE01/plaque.pdf">
             <div class="file-card-icon">🪧</div>
@@ -444,7 +438,7 @@ body.on-overview #view-overview{display:block}
           </a>
           <a class="file-card" href="B2B/Pharmacy/pharmacy-collateral/make_collateral.py">
             <div class="file-card-icon">⚙️</div>
-            <div class="file-info"><div class="file-name">Collateral Generator (per pharmacy)</div><div class="file-tags"><span class="tag tag-md">PY</span></div></div>
+            <div class="file-info"><div class="file-name">Card and plaque generator</div><div class="file-tags"><span class="tag tag-md">PY</span></div></div>
           </a>
         </div>
       </div>
@@ -863,9 +857,9 @@ const ECG='<svg viewBox="0 0 800 130" preserveAspectRatio="none" aria-hidden="tr
 const TABS=[{id:'overview',label:'Overview'},{id:'sales',label:'Sales'},{id:'gtm',label:'Go-to-Market'},{id:'product',label:'Product'},{id:'partners',label:'Partners'},{id:'internal',label:'Internal'}];
 const SEC_ICON={'b2b-hospitals':'hospital','b2b-retirement':'retirement','b2b-pharmacy':'pharmacy','b2b-govt':'govt','b2b-other':'other','city-launch':'city','flyers':'flyers','social':'social','product':'product','partner':'partner','partnerships':'partnerships','techstars':'techstars'};
 const PATHS=[
-  {tab:'sales',art:'a1',title:'Selling Prakrit',text:'Decks, one-pagers and pilot kits for hospitals, retirement homes, pharmacies and government.'},
-  {tab:'gtm',art:'a2',title:'Launching a city',text:'The launch kit, flyers and social posts for going live in a new city.'},
-  {tab:'product',art:'a3',title:'Building and integrating',text:'Product docs, partner tech architecture and integration plans.'}
+  {tab:'sales',art:'a1',title:'Sales material',text:'Decks, one-pagers and pilot kits for hospitals, retirement homes, pharmacies and government.'},
+  {tab:'gtm',art:'a2',title:'City launches',text:'Launch kit, flyers and social posts for opening a new city.'},
+  {tab:'product',art:'a3',title:'Product and partners',text:'Product docs, tech architecture and partner integration plans.'}
 ];
 const svg=(name)=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+ICONS[name]+'"/></svg>';
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
@@ -885,7 +879,7 @@ $('#tabs').innerHTML=TABS.map(t=>'<a class="tab" data-tab="'+t.id+'" href="#'+t.
 function tabDocs(tab){return sections().filter(s=>s.dataset.tab===tab).reduce((n,s)=>n+secCount(s),0);}
 (function buildOverview(){
   const total=sections().reduce((n,s)=>n+secCount(s),0);
-  $('#hub-sub').textContent='Every sales deck, launch kit, product doc and partner guide in one place. '+total+' documents across '+sections().length+' sections.';
+  $('#hub-sub').textContent='Everything we have made to sell, launch and build Prakrit. '+total+' documents in '+sections().length+' sections.';
   const docsFor=p=>p.tab==='product'?tabDocs('product')+tabDocs('partners'):tabDocs(p.tab);
   $('#paths').innerHTML=PATHS.map(p=>'<a class="path" href="#'+p.tab+'"><div class="art '+p.art+'">'+ECG+'</div><div class="b"><b>'+p.title+'</b><p>'+p.text+'</p><span class="n">'+docsFor(p)+' docs</span></div></a>').join('');
   $('#segs').innerHTML=sections().slice().sort((x,y)=>TABS.findIndex(q=>q.id===x.dataset.tab)-TABS.findIndex(q=>q.id===y.dataset.tab)).map(s=>'<a class="seg" href="#'+s.id+'"><div class="si">'+svg(SEC_ICON[s.id]||'other')+'</div><div><b>'+secTitle(s)+'</b><span>'+secCount(s)+' docs · '+tabLabel(s.dataset.tab)+'</span></div></a>').join('');
@@ -969,7 +963,7 @@ function searchDocs(q){
     });
     section.classList.toggle('hidden',!any); total+=any;
   });
-  $('#search-note').textContent=total?total+' result'+(total===1?'':'s')+' for “'+q+'”':'No documents match “'+q+'”.';
+  $('#search-note').textContent=total?total+' result'+(total===1?'':'s')+' for “'+q+'”':'Nothing found for “'+q+'”.';
 
 }
 document.addEventListener('keydown',e=>{
